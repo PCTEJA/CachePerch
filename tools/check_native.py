@@ -31,6 +31,7 @@ def main():
     p.add_argument("--engine",required=True,type=Path)
     p.add_argument("--model",required=True,type=Path)
     p.add_argument("--out",required=True,type=Path)
+    p.add_argument("--compare", choices=("wait", "projections"), default="wait")
     a=p.parse_args()
     records=[]
     with tempfile.TemporaryDirectory() as directory:
@@ -41,6 +42,7 @@ def main():
                      SEED="1",Q36_MAXT="512",Q36_KV="f16",USAGE_SAVE="0",COLI_VULKAN="0",COLI_CUDA="0",
                      COLI_METAL="0",Q36_MTP="0",COLI_LOOKUP="0")
             env.pop("OMP_WAIT_POLICY",None)
+            env.update(CACHEPERCH_PROJECTIONS="0", CACHEPERCH_HEAP_BPE="0")
             prompt=root/"prompt.txt"
             prompt.write_bytes(b"<|im_start|>user\nGive one color.<|im_end|>\n<|im_start|>assistant\n")
             encoded=run([*cmd,str(prompt)],dict(env,TOK_ONLY="1"))
@@ -52,12 +54,18 @@ def main():
             base_ids=tokens(run([*cmd,str(ref)],env,expected=(0,1)),8)
             ref.write_text(json.dumps(dict(prompt_ids=ids,full_ids=ids+base_ids)))
             previous=None
-            for policy in ("stock","PASSIVE"):
+            for policy in ("stock", "grouped" if a.compare == "projections" else "PASSIVE"):
                 dump=root/(policy+".f32")
                 dump.unlink(missing_ok=True)
                 cfg=dict(env,DUMP=str(dump))
                 if policy=="PASSIVE": cfg["OMP_WAIT_POLICY"]=policy
+                if policy=="grouped": cfg.update(CACHEPERCH_PROJECTIONS="1", CACHEPERCH_TRACE="1")
                 proc=run([*cmd,str(ref)],cfg)
+                dispatch = [line for line in proc.stderr.decode(errors="replace").splitlines()
+                            if line.startswith("[cacheperch] grouped=")]
+                if policy == "grouped" and not all(any(f"grouped={n} " in line for line in dispatch)
+                                                    for n in (2, 3)):
+                    raise ValueError("Checkpoint must exercise both grouped projection call sites.")
                 measured=tokens(proc,8)
                 buf=dump.read_bytes()
                 logits=array.array("f")
@@ -71,7 +79,7 @@ def main():
                     raise ValueError("Token IDs or logits differ beyond the 1e-5 absolute tolerance.")
                 records.append(dict(threads=threads,policy=policy,greedy_ids=measured,
                                    logit_floats=len(logits),logit_sha256=hashlib.sha256(buf).hexdigest(),
-                                   max_absolute_difference=diff))
+                                   dispatch=dispatch, max_absolute_difference=diff))
                 previous=logits
     a.out.parent.mkdir(parents=True,exist_ok=True)
     with a.out.open("x",encoding="utf8") as f: json.dump(records,f,indent=2)

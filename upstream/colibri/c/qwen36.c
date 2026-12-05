@@ -6711,6 +6711,8 @@ static void attention_scores_ctx(Model *m, Layer *l, int layer,
     }
 }
 
+#include "cacheperch_projection.h"
+
 /* Gated Attention (GQA) matching HF Qwen3_5MoeAttention:
  *  - q_proj outputs query(head_dim) ++ attn_output_gate(head_dim); k/v are head_dim.
  *  - per-head q/k RMSNorm (weight [head_dim], 1.0+weight).
@@ -6734,9 +6736,15 @@ static void attention(Model *m, Layer *l, int layer, float *x, int S, int pos_ba
     float *vv= falloc((int64_t)S*kv_out);
     /* The projections the tier placed answer from VRAM for the whole batch,
      * with one backend call per matrix; unavailable handles use CPU matmul. */
-    if (!qtd_batch(l->qth_q, q, x, S, D, q_out))   matmul_d(q, x, &l->q, S, D, q_out);
-    if (!qtd_batch(l->qth_k, k, x, S, D, kv_out))  matmul_d(k, x, &l->k, S, D, kv_out);
-    if (!qtd_batch(l->qth_v, vv, x, S, D, kv_out)) matmul_d(vv, x, &l->v, S, D, kv_out);
+    const CpProjection qkv[] = {
+        {&l->q, q, q_out, l->qth_q}, {&l->k, k, kv_out, l->qth_k},
+        {&l->v, vv, kv_out, l->qth_v}
+    };
+    if (!cp_project(qkv, 3, x, S, D)) {
+        if (!qtd_batch(l->qth_q, q, x, S, D, q_out))   matmul_d(q, x, &l->q, S, D, q_out);
+        if (!qtd_batch(l->qth_k, k, x, S, D, kv_out))  matmul_d(k, x, &l->k, S, D, kv_out);
+        if (!qtd_batch(l->qth_v, vv, x, S, D, kv_out)) matmul_d(vv, x, &l->v, S, D, kv_out);
+    }
     /* split q into query (first hd) and gate (next gate_dim), both per head */
     float *query = falloc((int64_t)S*H*hd);
     float *gate  = gate_dim ? falloc((int64_t)S*H*gate_dim) : NULL;   /* qwen3_moe: no gate */
@@ -6878,8 +6886,11 @@ static void qwen_shared_experts_cpu(Model *m, Layer *l, const float *x, int S,
     if (B == 1) {
         for (int s=0;s<S;s++) {
             const float *xs=x+(int64_t)s*D;
-            if(!qtd(l->qth_shg,g,xs,D,I)) matmul_d(g,xs,&l->sh_g,1,D,I);
-            if(!qtd(l->qth_shu,u,xs,D,I)) matmul_d(u,xs,&l->sh_u,1,D,I);
+            const CpProjection gu[] = {{&l->sh_g,g,I,l->qth_shg}, {&l->sh_u,u,I,l->qth_shu}};
+            if (!cp_project(gu, 2, xs, 1, D)) {
+                if(!qtd(l->qth_shg,g,xs,D,I)) matmul_d(g,xs,&l->sh_g,1,D,I);
+                if(!qtd(l->qth_shu,u,xs,D,I)) matmul_d(u,xs,&l->sh_u,1,D,I);
+            }
             for(int i=0;i<I;i++){float sv=g[i];g[i]=(sv/(1.f+expf(-sv)))*u[i];}
             if(!qtd(l->qth_shd,hh,g,I,D)) matmul_d(hh,g,&l->sh_d,1,I,D);
             float sgate=1.f;
@@ -6892,8 +6903,12 @@ static void qwen_shared_experts_cpu(Model *m, Layer *l, const float *x, int S,
         float *bh=falloc((int64_t)B*D);
         for(int base=0;base<S;base+=B){
             int rows=S-base<B?S-base:B;
-            matmul_d(bg,x+(int64_t)base*D,&l->sh_g,rows,D,I);
-            matmul_d(bu,x+(int64_t)base*D,&l->sh_u,rows,D,I);
+            const float *xb = x + (int64_t)base * D;
+            const CpProjection gu[] = {{&l->sh_g,bg,I,l->qth_shg}, {&l->sh_u,bu,I,l->qth_shu}};
+            if (!cp_project(gu, 2, xb, rows, D)) {
+                matmul_d(bg,xb,&l->sh_g,rows,D,I);
+                matmul_d(bu,xb,&l->sh_u,rows,D,I);
+            }
             for(int64_t q=0;q<(int64_t)rows*I;q++){float sv=bg[q];bg[q]=(sv/(1.f+expf(-sv)))*bu[q];}
             matmul_d(bh,bg,&l->sh_d,rows,I,D);
             for(int s=0;s<rows;s++){
@@ -12581,6 +12596,8 @@ static void vk_tier_start(Model *m, const char *snap, int cap, int expert_is_int
 #endif
 
 int main(int argc, char **argv) {
+    cp_resident_projections = getenv("CACHEPERCH_PROJECTIONS") && !strcmp(getenv("CACHEPERCH_PROJECTIONS"), "1");
+    cp_trace_projections = getenv("CACHEPERCH_TRACE") && !strcmp(getenv("CACHEPERCH_TRACE"), "1");
     coli_env_check(CE_QWEN, "qwen36");
     coli_env_dump(CE_QWEN, "qwen36");
     /* Physical-core team sizing, as colibri/inkling/kimi_k3/olmoe/deepseek-v41
