@@ -572,14 +572,34 @@ static void flint_encode_span(const char *s,int a,int b,int **ids,int *n,int *ca
     }
     free(cp); free(off);
 }
+#include "cacheperch_bpe.h"
+static int cp_heap_bpe;
+static size_t cp_max_merge_key;
+typedef struct { int **ids, *count, *capacity; } CpBpeOutput;
+static int cp_rank_lookup(const char *s, void *ctx) { (void)ctx; return smap_get(&g_merge, s); }
+static int cp_token_lookup(const char *s, void *ctx) { (void)ctx; return smap_get(&g_rev, s); }
+static void cp_emit_token(int token, void *ctx) {
+    CpBpeOutput *o = ctx;
+    push_id(o->ids, o->count, o->capacity, token);
+}
 static void bpe_piece(const char *piece,int len,int **ids,int *n,int *cap){
     if(len<=0) return;
     if(g_ignore_merges){   /* the piece whole, when the vocabulary has it */
         size_t tl=0; for(int b=0;b<len;b++) tl+=strlen(byte_sym_utf8[(unsigned char)piece[b]]);
         char *whole=malloc(tl+1); if(!whole){ fprintf(stderr,"qwen36: OOM in BPE\n"); exit(1); }
-        whole[0]=0; for(int b=0;b<len;b++) strcat(whole,byte_sym_utf8[(unsigned char)piece[b]]);
+        char *end=whole;
+        for(int b=0;b<len;b++){
+            const char *sym=byte_sym_utf8[(unsigned char)piece[b]]; size_t bytes=strlen(sym);
+            memcpy(end,sym,bytes); end+=bytes;
+        }
+        *end=0;
         int id=smap_get(&g_rev,whole); free(whole);
         if(id>=0){ push_id(ids,n,cap,id); return; }
+    }
+    if (cp_heap_bpe && len >= 32) {
+        CpBpeOutput out = {ids, n, cap};
+        if (cp_heap_encode(piece, len, byte_sym_utf8, cp_max_merge_key,
+                           cp_rank_lookup, cp_token_lookup, cp_emit_token, &out)) return;
     }
     int sc=0,scap=16; char **syms=malloc(scap*sizeof(char*));
     for(int b=0;b<len;b++){
@@ -771,6 +791,7 @@ static void load_tokenizer(const char *path){
             char *key=malloc(la+1+lb+1);
             memcpy(key,a,la); key[la]=0x1F; memcpy(key+la+1,b,lb); key[la+1+lb]=0;
             smap_put(&g_merge, key, r);
+            if ((size_t)la + 1 + lb > cp_max_merge_key) cp_max_merge_key = (size_t)la + 1 + lb;
         }
     }
     if (adds && adds->t==J_ARR && g_nspecial==0){
@@ -837,6 +858,7 @@ static int load_tokenizer_gguf(const gguf_ctx *g){
             char *key = malloc((size_t)la + 1 + (size_t)lb + 1);
             memcpy(key, str, (size_t)la); key[la] = 0x1F; memcpy(key + la + 1, sp + 1, (size_t)lb); key[la + 1 + lb] = 0;
             smap_put(&g_merge, key, (int)r); nm++;
+            if ((size_t)la + 1 + lb > cp_max_merge_key) cp_max_merge_key = (size_t)la + 1 + lb;
         }
     }
     if (g_nspecial == 0 && nsp) {
@@ -12596,6 +12618,7 @@ static void vk_tier_start(Model *m, const char *snap, int cap, int expert_is_int
 #endif
 
 int main(int argc, char **argv) {
+    cp_heap_bpe = getenv("CACHEPERCH_HEAP_BPE") && !strcmp(getenv("CACHEPERCH_HEAP_BPE"), "1");
     cp_resident_projections = getenv("CACHEPERCH_PROJECTIONS") && !strcmp(getenv("CACHEPERCH_PROJECTIONS"), "1");
     cp_trace_projections = getenv("CACHEPERCH_TRACE") && !strcmp(getenv("CACHEPERCH_TRACE"), "1");
     coli_env_check(CE_QWEN, "qwen36");
