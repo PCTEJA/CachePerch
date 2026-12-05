@@ -1,0 +1,24 @@
+{
+  "colibri": {
+    "archive": "colibri-main.zip",
+    "sha256": "e04888d69348ebe0d401d3e0a0aee1f07cc48dbbdf7f35821843c0b7c9812034",
+    "commit": "2a89b1db88c2dac71d365c11385522da45e2e3b3",
+    "files": 2639,
+    "status": {
+      "not read": 2564,
+      "read": 4,
+      "classified": 71
+    }
+  },
+  "deepseek-harness": {
+    "archive": "deepseek-harness-master.zip",
+    "sha256": "3511404e46bc6cc32555410687dcaf677c67baf6c39997ad485958e7508b2df9",
+    "commit": "841f76d3c51966375ebed9b25512ebce4ac02079",
+    "files": 24539,
+    "status": {
+      "not read": 13440,
+      "classified": 11095,
+      "read": 4
+    }
+  }
+}

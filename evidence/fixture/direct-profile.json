@@ -1,0 +1,50 @@
+[
+  {
+    "condition": "short",
+    "complete_process_s": 0.13806450000265613,
+    "engine_counters": [
+      "TTFT: 0.016 s (time to first token)",
+      "[timers] decode: 1 tokens  (shared/router are subsets of moe_total)",
+      "[timers]   deltanet         0.4 ms      0.41 ms/token",
+      "[timers]   attention        0.3 ms      0.26 ms/token",
+      "[timers]   moe_total        0.3 ms      0.31 ms/token",
+      "[timers]   (shared)         0.3 ms      0.31 ms/token",
+      "[timers]   (router)         0.0 ms      0.00 ms/token",
+      "[timers]   lm_head          0.1 ms      0.11 ms/token",
+      "[timers]   TOTAL            1.1 ms      1.09 ms/token",
+      "[timers]   step() total: 34.0 ms/token (outside the phases: 32.9)",
+      "[timers]   dn-sub: proj 0.2 | conv 0.1 | l2n+rec 0.1 | norm+out 0.1 ms/token",
+      "[timers] prefill: 101 tokens  dn=14 attn=9 moe=11(sh=10 rt=0) head=2 ms",
+      "PEAK RSS: 0.01 GB",
+      "Speed: 318.19 tok/s (0.1s for 16 tokens)"
+    ],
+    "prompt_sha256": "cef1a60a69ae856d959cce9f0f97a408419a86de581d487e9779c1fa35ffe638",
+    "prefill_tokens": 101,
+    "prefill_counted_phase_ms": 36.0,
+    "counted_prefill_tok_s": 2805.5555555555557
+  },
+  {
+    "condition": "long",
+    "complete_process_s": 0.2049167999648489,
+    "engine_counters": [
+      "TTFT: 0.106 s (time to first token)",
+      "[timers] decode: 1 tokens  (shared/router are subsets of moe_total)",
+      "[timers]   deltanet         0.3 ms      0.32 ms/token",
+      "[timers]   attention        0.4 ms      0.39 ms/token",
+      "[timers]   moe_total        0.3 ms      0.30 ms/token",
+      "[timers]   (shared)         0.3 ms      0.30 ms/token",
+      "[timers]   (router)         0.0 ms      0.00 ms/token",
+      "[timers]   lm_head          0.0 ms      0.03 ms/token",
+      "[timers]   TOTAL            1.0 ms      1.04 ms/token",
+      "[timers]   step() total: 32.7 ms/token (outside the phases: 31.6)",
+      "[timers]   dn-sub: proj 0.1 | conv 0.1 | l2n+rec 0.0 | norm+out 0.1 ms/token",
+      "[timers] prefill: 523 tokens  dn=36 attn=45 moe=35(sh=35 rt=0) head=1 ms",
+      "PEAK RSS: 0.01 GB",
+      "Speed: 115.42 tok/s (0.1s for 16 tokens)"
+    ],
+    "prompt_sha256": "378c63ce138493c62137bc55bc578d3478e511505bda6bf6485baf8e40990266",
+    "prefill_tokens": 523,
+    "prefill_counted_phase_ms": 117.0,
+    "counted_prefill_tok_s": 4470.08547008547
+  }
+]

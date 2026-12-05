@@ -1,0 +1,118 @@
+{
+  "colibri": {
+    "Makefile": [
+      "read",
+      "Full four-line root build dispatcher"
+    ],
+    "c/argmax_first.h": [
+      "read",
+      "Full first-maximum scan and tie semantics"
+    ],
+    "c/Makefile": [
+      "not read",
+      "Reviewed target detection, CPU flags, qwen36 target, graph objects and fixture targets"
+    ],
+    "c/qwen36.c": [
+      "not read",
+      "Traced selected dense and routed entry points, loading, serving and generation; other backends and modes not read in full"
+    ],
+    "c/tools/gguf_import.py": [
+      "not read",
+      "Checked direct vs linked GGUF contracts and the dense Qwen3 manifest"
+    ],
+    "c/setup_catalog.py": [
+      "not read",
+      "Checked Bonsai entries, checkpoint filenames and attribution"
+    ],
+    "c/tests/test_convert_basalt_to_gguf.py": [
+      "not read",
+      "Inspected test setup, converter calls, model check and residual reference"
+    ],
+    "docs/gguf.md": [
+      "not read",
+      "Checked the documented Qwen3 and Bonsai families"
+    ],
+    "docs/windows.md": [
+      "not read",
+      "Checked native MinGW prerequisites and launch instructions"
+    ],
+    "c/expert_store.h": [
+      "read",
+      "Lease contract and failure cleanup"
+    ],
+    "c/qwen36_prefetch_ring.h": [
+      "read",
+      "Eight-entry ring, lock, ownership, wait and fallback"
+    ],
+    "c/kv_prefix.h": [
+      "not read",
+      "Token-prefix match, allocation invariants and fallback reviewed in sections"
+    ],
+    "c/omp_tune.h": [
+      "not read",
+      "Identified scheduling controls"
+    ],
+    "c/gguf.h": [
+      "not read",
+      "Inspected read and mapping entry"
+    ],
+    "c/openai_server.py": [
+      "not read",
+      "Located gateway process and HTTP entry points"
+    ],
+    "c/coli": [
+      "not read",
+      "Traced chat and serve command dispatch"
+    ],
+    "c/resource_plan.py": [
+      "not read",
+      "Located available physical RAM and container-limit handling"
+    ]
+  },
+  "deepseek-harness": {
+    "AGENTS.md": [
+      "not read",
+      "Inspected repository boundaries and application launch guidance"
+    ],
+    "package.json": [
+      "not read",
+      "Checked Node, pnpm, workspace and build requirements"
+    ],
+    "apps/cli/src/bin.ts": [
+      "read",
+      "Profile selection, startup and error dispatch"
+    ],
+    "apps/cli/src/profile-boot.ts": [
+      "not read",
+      "Located profile boot and context provision"
+    ],
+    "packages/core/agent-loop/src/agent.ts": [
+      "not read",
+      "Traced selected loop and cancellation sites"
+    ],
+    "packages/llm/llm/src/index.ts": [
+      "not read",
+      "Inspected model runtime and registration points"
+    ],
+    "packages/core/tools/src/pipeline.ts": [
+      "not read",
+      "Inspected tool dispatch and abort handling"
+    ],
+    "packages/session/session-persistence-jsonl/src/index.ts": [
+      "not read",
+      "Inspected persistence service and lease boundary"
+    ],
+    "packages/core/tools/src/native-registry.ts": [
+      "read",
+      "Scoped lookup and explicit registration"
+    ],
+    "packages/core/tool-registry-native/src/index.ts": [
+      "read",
+      "Cordis registration and scope lifetime"
+    ],
+    "packages/core/agent-loop/src/assistant-stream.ts": [
+      "read",
+      "Start, chunk, terminal commit and abandonment"
+    ]
+  }
+}
