@@ -6,11 +6,11 @@ Run a local Qwen chat on an x86-64 CPU with the Colibri C engine. The optional P
 
 Extract the release ZIP, open PowerShell in the `CachePerch` folder and use Python 3.10 or later for the client. The ZIP includes the portable Windows x86-64 executables in `build`. Source-only checkouts can build them with the commands below.
 
-1. Acquire the **Qwen3-0.6B Q4_0** GGUF once. The model repository lists a 382 MB download. Its architecture and quantization have upstream CPU paths. CachePerch's completed end-to-end tests used a synthetic GGUF. The trained checkpoint smoke is still pending. [Pinned download](https://huggingface.co/unsloth/Qwen3-0.6B-GGUF/resolve/233b3855f89029f46416b3e8fe5970c79b2ad25d/Qwen3-0.6B-Q4_0.gguf) · [Model card and Apache-2.0 license](https://huggingface.co/Qwen/Qwen3-0.6B)
+1. Acquire the **Qwen3-0.6B Q4_0** GGUF once. The tested file is 382,156,480 bytes. The offline model test validated its 310 tensors and tokenizer. A two-turn chat on the test laptop answered “Tokyo” and “Japan,” and repeating the first prompt after `/reset` reproduced its output. [Pinned download](https://huggingface.co/unsloth/Qwen3-0.6B-GGUF/resolve/233b3855f89029f46416b3e8fe5970c79b2ad25d/Qwen3-0.6B-Q4_0.gguf?download=true) · [Recorded conversation](evidence/qwen3-06b-q4_0-run1/smoke.json) · [Model card and license](https://huggingface.co/Qwen/Qwen3-0.6B)
 2. Set the local path and verify the full SHA-256.
 
 ```powershell
-$model = (Resolve-Path 'C:\models\Qwen3-0.6B-Q4_0.gguf').Path
+$model = (Resolve-Path '..\models\Qwen3-0.6B-Q4_0.gguf').Path
 $expected = 'b7b25e3da47d2ed5dadb412377bf82f29414b379c87e6404e808dd29f1cf06bd'
 if ((Get-FileHash $model -Algorithm SHA256).Hash -ne $expected) { throw 'Checkpoint hash mismatch' }
 ```
@@ -18,7 +18,7 @@ if ((Get-FileHash $model -Algorithm SHA256).Hash -ne $expected) { throw 'Checkpo
 3. Ask a question or start an interactive session. Type `/reset` to clear the current conversation and `/exit` to quit.
 
 ```powershell
-python cacheperch.py ask "Name one gas that plants absorb." --model "$model" --threads 2 --ctx 1024 --max-tokens 64
+python cacheperch.py ask "What is the capital of Japan? Give only the city name. /no_think" --model "$model" --threads 2 --ctx 1024 --max-tokens 96
 python cacheperch.py chat --model "$model" --threads 2 --ctx 1024 --max-tokens 64
 ```
 
@@ -29,7 +29,7 @@ The CLI renders Qwen ChatML and defaults to greedy generation. A small output ca
 This path needs a rendered UTF-8 text file, the executable and the GGUF. Run in a fresh PowerShell session.
 
 ```powershell
-$env:SNAP = (Resolve-Path 'C:\models\Qwen3-0.6B-Q4_0.gguf').Path
+$env:SNAP = (Resolve-Path '..\models\Qwen3-0.6B-Q4_0.gguf').Path
 $env:OMP_NUM_THREADS = '2'
 $env:COLI_NO_OMP_TUNE = '1'
 $env:Q36_MAXT = '1024'
@@ -64,6 +64,6 @@ Exit 0 means estimated fit, 2 means insufficient available memory, 3 indicates i
 
 ## Evidence and continuation
 
-The fixture completed 90 paired-condition turns with matching output digests. At two threads the passive policy lowered median short-request time from 25.30 to 21.03 ms, but raised follow-up time from 48.96 to 57.20 ms. CachePerch keeps the stock wait policy. [Results and limitations](docs/RESULTS.md)
+The trained checkpoint completed 90 of 90 benchmark requests. At two threads the median short request took 0.708 s with stock and 0.908 s with passive waiting (+28.2%). CachePerch keeps stock. [Results, release thresholds and raw measurements](docs/RESULTS.md)
 
 Read [the architecture](01-ARCHITECTURE.md), [execution steps](02-STEPS.md), and [handoff](03-HANDOFF.md). The archive also includes `history.bundle`, which restores the local branch and its history. The full Colibri source and notices are under `upstream/colibri`. The selected DeepSeek Harness source and MIT license are under `upstream/deepseek-harness`. New CachePerch code uses Apache-2.0. Model weights are obtained separately.

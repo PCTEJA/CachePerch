@@ -1,6 +1,60 @@
 # CPU results and release decision
 
-**Keep Colibri's stock OpenMP wait policy.** The two-thread short fixture request improved under passive waiting, while the two-thread follow-up regressed. The trained-checkpoint comparison is still open.
+**Keep the stock OpenMP wait policy.** At two threads the median short request took 0.708 s with stock and 0.908 s with passive waiting (+28.2%). The primary requirement was a reduction of at least 10%.
+
+## Trained Qwen3-0.6B Q4_0 on Windows
+
+The experiment used the pinned 382,156,480-byte GGUF on an Intel Core i7-1165G7. Both policies used the same GCC 13.2 host-tuned executable as the fixture benchmark. The worker ran offline, with one slot, greedy sampling, a 1,024-token context and a 16-token output cap. Stock ran first in blocks 1, 3 and 5, and passive ran first in blocks 2 and 4. All 90 measured requests completed. Each group below has five observations.
+
+| Release criterion | Observed | Result |
+|---|---|---|
+| Two-thread short median decreases by at least 10% | +28.2% | Fail |
+| Other resident medians increase by at most 5% | Largest change +28.4%, 2 threads, long | Fail |
+| Engine peak working set increases by at most 5% | Largest change +0.21% | Pass |
+| Equivalent greedy output and maximum absolute logit difference ≤ 1e-5 | 45/45 matching reply digests. Eight greedy IDs and 1,215,488 float logits per policy at each thread count. Largest absolute difference 0 | Pass |
+
+Memory compares the largest observed engine working set in each group. Reply times run from SUBMIT to the matching DONE. First text is the first decoded nonempty chunk and can include a thinking marker. Chunk-gap p95 pools the intervals between native DATA frames. With five requests, nearest-rank p95 equals the observed maximum for first text and reply time.
+
+| Threads | Prompt | Policy | First text p50 / p95 (s) | Reply p50 / p95 (s) | Gap p95 (ms) | Native rate p50 (tok/s) | Engine peak max (MiB) |
+|---:|---|---|---:|---:|---:|---:|---:|
+| 1 | short | stock | 0.243 / 0.301 | 0.857 / 1.105 | 56.5 | 26.32 | 528.9 |
+| 1 | short | passive | 0.261 / 0.362 | 0.876 / 0.950 | 57.5 | 26.79 | 528.9 |
+| 1 | long | stock | 3.458 / 3.862 | 4.960 / 5.325 | 115.3 | 10.65 | 541.2 |
+| 1 | long | passive | 3.424 / 4.873 | 4.793 / 6.506 | 114.2 | 10.78 | 541.2 |
+| 1 | followup | stock | 1.233 / 1.417 | 3.039 / 3.363 | 136.4 | 8.90 | 542.8 |
+| 1 | followup | passive | 1.309 / 1.543 | 3.024 / 5.234 | 358.5 | 9.33 | 543.9 |
+| 2 | short | stock | 0.224 / 0.260 | 0.708 / 0.871 | 43.0 | 32.62 | 528.9 |
+| 2 | short | passive | 0.235 / 0.315 | 0.908 / 0.987 | 57.2 | 24.69 | 528.9 |
+| 2 | long | stock | 2.335 / 3.447 | 3.808 / 4.937 | 114.3 | 10.81 | 541.0 |
+| 2 | long | passive | 3.464 / 4.772 | 4.890 / 6.172 | 107.0 | 11.22 | 540.9 |
+| 2 | followup | stock | 1.172 / 1.207 | 2.733 / 2.878 | 150.6 | 10.21 | 544.0 |
+| 2 | followup | passive | 1.147 / 1.232 | 2.644 / 2.947 | 170.4 | 10.48 | 544.0 |
+| 4 | short | stock | 0.211 / 0.252 | 0.707 / 0.783 | 37.1 | 32.23 | 529.0 |
+| 4 | short | passive | 0.211 / 0.258 | 0.713 / 0.819 | 42.0 | 31.89 | 529.0 |
+| 4 | long | stock | 1.941 / 2.852 | 3.322 / 4.269 | 105.6 | 10.87 | 541.0 |
+| 4 | long | passive | 1.689 / 3.095 | 3.208 / 4.527 | 109.3 | 10.66 | 540.9 |
+| 4 | followup | stock | 1.003 / 1.029 | 2.547 / 2.625 | 149.6 | 10.36 | 544.0 |
+| 4 | followup | passive | 1.014 / 1.021 | 2.527 / 2.585 | 152.1 | 10.34 | 543.0 |
+
+The longest measured request took 6.506 s (1 threads, passive, long). 90 of 90 benchmark replies reached the 16-token cap. These timings describe bounded generation. The separate conversation below evaluated answer completion.
+
+[Raw observations](../evidence/qwen3-06b-q4_0-run1/runs.jsonl) · [Group statistics](../evidence/qwen3-06b-q4_0-run1/summary.json) · [Release arithmetic](../evidence/qwen3-06b-q4_0-run1/release-decision.json) · [Direct oracle](../evidence/qwen3-06b-q4_0-run1/oracle.json) · [Build and model identity](../evidence/qwen3-06b-q4_0-run1/manifest.json)
+
+### Startup, native counters and client cost
+
+Across five two-thread stock launches, process creation to READY had median 0.440 s and p95 0.630 s. The OS page cache was uncontrolled. On separate short and long one-shot launches the complete native process took 1.500 and 2.553 s. The native prefill counters recorded 18 tokens across 272 ms of timed phases for short and 105 tokens across 1506 ms for long.
+
+The already-running Python pipe caller and fresh CLI each started a new native engine. Their median end-to-end wall times were 1.311 s and 1.564 s over five paired blocks, with identical output digests. The CLI measurement includes interpreter startup, argument parsing, printing and shutdown. [Direct counters](../evidence/qwen3-06b-q4_0-run1/direct-profile.json) · [Client pairs](../evidence/qwen3-06b-q4_0-run1/client-profile.json)
+
+Before the portable checkpoint test, Windows reported 15.77 GiB physical RAM and 2.42 GiB available for an estimated 1.25 GiB budget. The probe returned uncertain because visibility into job limits was incomplete. No controlled memory limit was imposed by this experiment. Peak working sets above cover the native engine. [Preflight](../evidence/qwen3-06b-q4_0-run1/preflight.json)
+
+### Trained-model conversation
+
+The portable CTest verified the exact model digest, GGUF header, 310 tensors, tokenizer and a native text return. Its 64-token color response and the initial 96-token plain Japan question ended during generation. The separate terse chat reached model EOS on all three turns. It named Tokyo, identified Japan on the follow-up and returned the original text and token count after reset (25, 60, 25 prompt tokens). The follow-up text included an unmatched opening thinking marker. The raw transcript preserves it.
+
+With a 512-token allowance and ordinary prompts, the first answer reached EOS after 168 tokens and ended with “The capital of Japan is **Tokyo**.” The follow-up reached EOS after 112 tokens and identified Japan. It also left its thinking marker open. Consumers that hide text inside those markers could hide the follow-up answer.
+
+[Portable checkpoint CTest](../evidence/qwen3-06b-q4_0-run1/checkpoint-ctest.log) · [Terse conversation, reset and binary hashes](../evidence/qwen3-06b-q4_0-run1/smoke.json) · [Plain two-turn chat with 512-token cap](../evidence/qwen3-06b-q4_0-run1/plain-chat.json)
 
 ## Resident fixture latency
 
@@ -37,5 +91,3 @@ On two-thread stock short requests, median first visible text arrived at 15.63 m
 Start with step 2 in [the runbook](../02-STEPS.md) to generate the fixture. Build a separate `-DCACHEPERCH_NATIVE=ON` Release target for the host-tuned benchmark executable. Run the four step 4 commands against that binary and the generated fixture, using `--kind fixture` and a new output directory. The clean release ZIP carries the independently validated portable build. The two builds have separate hashes.
 
 The first Windows static link failed to resolve libgomp's dynamic-loader symbols. The static CMake configuration now resolves MinGW's libdl archive and links the thread runtime after libgomp. The clean build passed five default CTest suites. The generated fixture also passed eight upstream converter tests, including a residual check against an F32 reference. [Native correctness](../evidence/fixture/native-correctness.json) · [Portable correctness](../evidence/fixture/portable-correctness.json)
-
-The trained Qwen checkpoint was unavailable on this host. No trained-model quality, production speedup, routed I/O result or cross-engine comparison has been established. The next measurement and the conditions for changing the default are in [the execution steps](../02-STEPS.md).

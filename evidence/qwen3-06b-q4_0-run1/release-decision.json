@@ -1,0 +1,146 @@
+{
+  "success": 90,
+  "failures": 0,
+  "complete_pairs": 45,
+  "memory_method": "Maximum observed engine peak working set of five rows per policy and condition",
+  "cap_limited_by_condition": {
+    "short": 30,
+    "long": 30,
+    "followup": 30
+  },
+  "native_equivalence": true,
+  "process_to_ready": {
+    "1/stock": {
+      "median_s": 0.61612530000275,
+      "p95_s": 0.7361655999557115
+    },
+    "1/PASSIVE": {
+      "median_s": 0.559556899999734,
+      "p95_s": 0.8719576000003144
+    },
+    "2/stock": {
+      "median_s": 0.43996520002838224,
+      "p95_s": 0.6296415000106208
+    },
+    "2/PASSIVE": {
+      "median_s": 0.5155878000077792,
+      "p95_s": 0.668550799950026
+    },
+    "4/stock": {
+      "median_s": 0.43367709999438375,
+      "p95_s": 0.5268536999938078
+    },
+    "4/PASSIVE": {
+      "median_s": 0.4408627000520937,
+      "p95_s": 0.5925393999787048
+    }
+  },
+  "measured": [
+    {
+      "threads": 1,
+      "workload": "short",
+      "stock_median_s": 0.8571659000008367,
+      "passive_median_s": 0.8757449999684468,
+      "elapsed_change_pct": 2.167503393169512,
+      "stock_peak_bytes": 554569728,
+      "passive_peak_bytes": 554598400,
+      "peak_change_pct": 0.005170134349641309,
+      "matching_pairs": 5
+    },
+    {
+      "threads": 1,
+      "workload": "long",
+      "stock_median_s": 4.960175200016238,
+      "passive_median_s": 4.792650200019125,
+      "elapsed_change_pct": -3.3774008627067142,
+      "stock_peak_bytes": 567529472,
+      "passive_peak_bytes": 567508992,
+      "peak_change_pct": -0.0036086231659182566,
+      "matching_pairs": 5
+    },
+    {
+      "threads": 1,
+      "workload": "followup",
+      "stock_median_s": 3.0390721000148915,
+      "passive_median_s": 3.024043600016739,
+      "elapsed_change_pct": -0.4945094918306969,
+      "stock_peak_bytes": 569176064,
+      "passive_peak_bytes": 570372096,
+      "peak_change_pct": 0.21013392439497292,
+      "matching_pairs": 5
+    },
+    {
+      "threads": 2,
+      "workload": "short",
+      "stock_median_s": 0.7083952000248246,
+      "passive_median_s": 0.9081753000500612,
+      "elapsed_change_pct": 28.201786237150618,
+      "stock_peak_bytes": 554606592,
+      "passive_peak_bytes": 554635264,
+      "peak_change_pct": 0.005169790697334697,
+      "matching_pairs": 5
+    },
+    {
+      "threads": 2,
+      "workload": "long",
+      "stock_median_s": 3.8082586999516934,
+      "passive_median_s": 4.890036600001622,
+      "elapsed_change_pct": 28.406103295021712,
+      "stock_peak_bytes": 567250944,
+      "passive_peak_bytes": 567226368,
+      "peak_change_pct": -0.00433247405930981,
+      "matching_pairs": 5
+    },
+    {
+      "threads": 2,
+      "workload": "followup",
+      "stock_median_s": 2.7326875000144355,
+      "passive_median_s": 2.64399729995057,
+      "elapsed_change_pct": -3.2455302724295088,
+      "stock_peak_bytes": 570437632,
+      "passive_peak_bytes": 570388480,
+      "peak_change_pct": -0.008616542325179388,
+      "matching_pairs": 5
+    },
+    {
+      "threads": 4,
+      "workload": "short",
+      "stock_median_s": 0.7070381999947131,
+      "passive_median_s": 0.7125358000048436,
+      "elapsed_change_pct": 0.777553463189351,
+      "stock_peak_bytes": 554680320,
+      "passive_peak_bytes": 554737664,
+      "peak_change_pct": 0.010338207059512605,
+      "matching_pairs": 5
+    },
+    {
+      "threads": 4,
+      "workload": "long",
+      "stock_median_s": 3.322196100023575,
+      "passive_median_s": 3.208322299993597,
+      "elapsed_change_pct": -3.427666417077846,
+      "stock_peak_bytes": 567271424,
+      "passive_peak_bytes": 567144448,
+      "peak_change_pct": -0.02238364116856628,
+      "matching_pairs": 5
+    },
+    {
+      "threads": 4,
+      "workload": "followup",
+      "stock_median_s": 2.547451300022658,
+      "passive_median_s": 2.526535899960436,
+      "elapsed_change_pct": -0.8210323809540898,
+      "stock_peak_bytes": 570429440,
+      "passive_peak_bytes": 569380864,
+      "peak_change_pct": -0.1838222094567965,
+      "matching_pairs": 5
+    }
+  ],
+  "passes": {
+    "primary_10pct_improvement": false,
+    "other_medians_within_5pct": false,
+    "peak_memory_within_5pct": true,
+    "greedy_equivalence": true
+  },
+  "decision": "stock"
+}

@@ -41,10 +41,10 @@ The native prompt-file command prints its own output and exits. Request IDs, com
 
 **During a conversation.** Each chat process owns one model worker and one KV slot. A follow-up includes completed history, letting Colibri reuse the matching token prefix. `/reset` clears the client history. Colibri still checks token equality before reusing a cached prefix. Closing the client closes the worker. Local `--stats` and explicitly invoked benchmark scripts are the reporting surfaces.
 
-**Routed models.** Colibri already implements router selection, demand reads, expert leases and bounded asynchronous prefetch. CachePerch has preserved those paths. The release experiment uses a dense fixture. Changes to routed prefetch require a routed checkpoint, evidence of disk stalls, ownership tests and separate measurement.
+**Routed models.** Colibri already implements router selection, demand reads, expert leases and bounded asynchronous prefetch. CachePerch has preserved those paths. The release experiment uses a dense fixture and a dense trained Qwen3 checkpoint. Changes to routed prefetch require a routed checkpoint, evidence of disk stalls, ownership tests and separate measurement.
 
 ## Release decision
 
-The native scheduling experiment compares the normal OpenMP wait policy with `OMP_WAIT_POLICY=PASSIVE` on the same executable. The latter improved a two-thread short fixture request and slowed a two-thread follow-up. Stock remains the default. The next evidence needed is a smoke test and paired measurements on the pinned Qwen3-0.6B Q4_0 checkpoint.
+The native scheduling experiment compares the normal OpenMP wait policy with `OMP_WAIT_POLICY=PASSIVE` on the same executable. At two threads the median short request took 0.708 s with stock and 0.908 s with passive waiting (+28.2%). The release keeps stock. [Measured conditions and decision](docs/RESULTS.md)
 
 For the exact source revisions and call sites, read [the upstream audit](docs/UPSTREAM-AUDIT.md). For the preregistered decision rule, read [the design](docs/DESIGN.md). Continue with [the execution steps](02-STEPS.md) and [the model handoff](03-HANDOFF.md).

@@ -1,0 +1,46 @@
+[OUTPUT] 
+Internal ctest changing into directory: C:/Users/pctej/Documents/ChatGPT/cacheperch/CachePerch/build
+
+[HANDLER_VERBOSE_OUTPUT] 
+UpdateCTestConfiguration  from :C:/Users/pctej/Documents/ChatGPT/cacheperch/CachePerch/build/DartConfiguration.tcl
+
+Parse Config file:C:/Users/pctej/Documents/ChatGPT/cacheperch/CachePerch/build/DartConfiguration.tcl
+UpdateCTestConfiguration  from :C:/Users/pctej/Documents/ChatGPT/cacheperch/CachePerch/build/DartConfiguration.tcl
+Parse Config file:C:/Users/pctej/Documents/ChatGPT/cacheperch/CachePerch/build/DartConfiguration.tcl
+[HANDLER_OUTPUT] 
+Test project C:/Users/pctej/Documents/ChatGPT/cacheperch/CachePerch/build
+
+[HANDLER_VERBOSE_OUTPUT] 
+Constructing a list of tests
+
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 6
+[HANDLER_OUTPUT] 
+    Start 6: pinned-checkpoint
+
+[HANDLER_VERBOSE_OUTPUT] 
+
+6: Test command: C:\Python313\python.exe "C:/Users/pctej/Documents/ChatGPT/cacheperch/CachePerch/tests/checkpoint.py" "C:/Users/pctej/Documents/ChatGPT/cacheperch/CachePerch/build/qwen36.exe" "C:/Users/pctej/Documents/ChatGPT/cacheperch/models/Qwen3-0.6B-Q4_0.gguf"
+
+6: Working Directory: C:/Users/pctej/Documents/ChatGPT/cacheperch/CachePerch/build
+6: Test timeout computed to be: 600
+6: [OMP] qwen36: 4 physical-core threads instead of 8 logical CPUs; SMT can halve decode throughput on some CPUs (#718); set OMP_NUM_THREADS=<n> to override
+6: [gguf] qwen3 (dense): 28 layers (all attention), hidden 1024, MLP 3072, vocab 151936
+6: [tok] loaded 151936 pieces, 151387 merges, 26 added tokens from the GGUF
+6: GGUF CHECK OK: C:\Users\pctej\Documents\ChatGPT\cacheperch\models\Qwen3-0.6B-Q4_0.gguf | 28 layers, 0 experts top-0 | 310 tensors, 0.38 GB of weights | tokenizer ok
+6: <think>
+6: Okay, the user asked me to name one color. Let me think. First, I need to recall the different colors in the world. There's the primary colors: red, blue, and yellow. But wait, there are other colors too. Like, maybe some secondary colors? For example, orange and
+[HANDLER_OUTPUT] 
+1/1 Test #6: pinned-checkpoint ................
+   Passed  102.62 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Label Time Summary:
+model    = 102.62 sec*proc (1 test)
+
+Total Test time (real) = 102.67 sec

@@ -1,0 +1,76 @@
+{
+  "engine_sha256": "a3f25e987a769fa2f8db8c2edd48d0967aab7b2d3d540e85881452b6dad70313",
+  "model_sha256": "b7b25e3da47d2ed5dadb412377bf82f29414b379c87e6404e808dd29f1cf06bd",
+  "runs": [
+    {
+      "repeat": 0,
+      "mode": "pipe",
+      "wall_s": 1.3407932000118308,
+      "request_s": 0.7676747000077739,
+      "output_sha256": "bb969260acf4c017431c6f49331cf4b687eefea39d8eeadf4c0d0a42231dc4fe"
+    },
+    {
+      "repeat": 0,
+      "mode": "cli",
+      "wall_s": 1.7474388999980874,
+      "request_s": 0.9934156999806874,
+      "output_sha256": "bb969260acf4c017431c6f49331cf4b687eefea39d8eeadf4c0d0a42231dc4fe"
+    },
+    {
+      "repeat": 1,
+      "mode": "cli",
+      "wall_s": 1.6195490999962203,
+      "request_s": 0.9255624999641441,
+      "output_sha256": "bb969260acf4c017431c6f49331cf4b687eefea39d8eeadf4c0d0a42231dc4fe"
+    },
+    {
+      "repeat": 1,
+      "mode": "pipe",
+      "wall_s": 1.2509855999960564,
+      "request_s": 0.7824503000010736,
+      "output_sha256": "bb969260acf4c017431c6f49331cf4b687eefea39d8eeadf4c0d0a42231dc4fe"
+    },
+    {
+      "repeat": 2,
+      "mode": "pipe",
+      "wall_s": 1.2338738000253215,
+      "request_s": 0.7554320999770425,
+      "output_sha256": "bb969260acf4c017431c6f49331cf4b687eefea39d8eeadf4c0d0a42231dc4fe"
+    },
+    {
+      "repeat": 2,
+      "mode": "cli",
+      "wall_s": 1.4667437999742106,
+      "request_s": 0.7492140000103973,
+      "output_sha256": "bb969260acf4c017431c6f49331cf4b687eefea39d8eeadf4c0d0a42231dc4fe"
+    },
+    {
+      "repeat": 3,
+      "mode": "cli",
+      "wall_s": 1.5644156000344083,
+      "request_s": 0.8661022000014782,
+      "output_sha256": "bb969260acf4c017431c6f49331cf4b687eefea39d8eeadf4c0d0a42231dc4fe"
+    },
+    {
+      "repeat": 3,
+      "mode": "pipe",
+      "wall_s": 1.336450300004799,
+      "request_s": 0.8495217000017874,
+      "output_sha256": "bb969260acf4c017431c6f49331cf4b687eefea39d8eeadf4c0d0a42231dc4fe"
+    },
+    {
+      "repeat": 4,
+      "mode": "pipe",
+      "wall_s": 1.31052900000941,
+      "request_s": 0.8252229999634437,
+      "output_sha256": "bb969260acf4c017431c6f49331cf4b687eefea39d8eeadf4c0d0a42231dc4fe"
+    },
+    {
+      "repeat": 4,
+      "mode": "cli",
+      "wall_s": 1.3930528999771923,
+      "request_s": 0.7581237999838777,
+      "output_sha256": "bb969260acf4c017431c6f49331cf4b687eefea39d8eeadf4c0d0a42231dc4fe"
+    }
+  ]
+}

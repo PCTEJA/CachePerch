@@ -1,10 +1,10 @@
 # CachePerch continuation steps
 
-**Start at step 3 when the existing branch and its evidence are available.** Steps 1 and 2 restore and verify the handoff on a new machine. The trained-model test is the first open acceptance item.
+The first trained-model run is in [the checkpoint evidence](evidence/qwen3-06b-q4_0-run1). Use steps 1 and 2 on a new machine. Steps 3 and 4 reproduce the smoke test and scheduling comparison. The [handoff](03-HANDOFF.md) identifies remaining work.
 
 ## 1. Open the implementation
 
-On the original machine the working repository is `C:\Users\pctej\Documents\Codex\2026-12-04\new-chat-3\work\cacheperch`. The release ZIP extracts to `CachePerch` with the code, evidence, executables and Git bundle. To restore the branch on another machine, open PowerShell in the extracted folder and run:
+The continuation checkout on the test laptop is `C:\Users\pctej\Documents\ChatGPT\cacheperch\CachePerch`. The release ZIP extracts to `CachePerch` with the code, evidence, executables and Git bundle. To restore the branch on another machine, open PowerShell in the extracted folder and run:
 
 ```powershell
 git clone -b cacheperch/cpu .\history.bundle ..\CachePerch-checkout
@@ -47,12 +47,12 @@ python tools/check_native.py --engine .\build\qwen36.exe --model "$fixture" --ou
 
 **Exit condition:** CTest passes, the smoke reaches a terminal native completion, and the oracle passes at 1, 2 and 4 threads. Random fixture text validates computation and plumbing. It cannot demonstrate instruction following.
 
-## 3. Run the first missing test on the trained Qwen3 checkpoint
+## 3. Verify the trained Qwen3 checkpoint and run a conversation
 
-Obtain the exact `Qwen3-0.6B-Q4_0.gguf` from the pinned revision. It can be downloaded on another machine and copied locally. On the original machine the source input folder is `work\inputs` beside the repository. The two extracted source trees are already present there. [Pinned checkpoint](https://huggingface.co/unsloth/Qwen3-0.6B-GGUF/resolve/233b3855f89029f46416b3e8fe5970c79b2ad25d/Qwen3-0.6B-Q4_0.gguf)
+The test laptop has the verified file in `..\models` beside the checkout. On another machine, place the pinned file there or substitute its local path below. [Pinned checkpoint](https://huggingface.co/unsloth/Qwen3-0.6B-GGUF/resolve/233b3855f89029f46416b3e8fe5970c79b2ad25d/Qwen3-0.6B-Q4_0.gguf?download=true)
 
 ```powershell
-$model = (Resolve-Path 'C:\models\Qwen3-0.6B-Q4_0.gguf').Path
+$model = (Resolve-Path '..\models\Qwen3-0.6B-Q4_0.gguf').Path
 $sha = 'b7b25e3da47d2ed5dadb412377bf82f29414b379c87e6404e808dd29f1cf06bd'
 if ((Get-FileHash $model -Algorithm SHA256).Hash -ne $sha) { throw 'Checkpoint hash mismatch' }
 .\build\cacheperch-preflight.exe --weights-mib 512 --kv-mib 64 --scratch-mib 128 --gateway-mib 64 --reserve-mib 512
@@ -68,11 +68,11 @@ Adjust the example memory budgets to the machine and measured allocations. On a 
 
 ## 4. Measure trained-model performance against stock
 
-Use one executable for both policies and a new evidence directory per run. Keep the host, model, compiler, thread count, context, greedy sampling, warm-up and output caps fixed. Run the timing tools sequentially with no competing builds or benchmarks.
+Run 1 reused the host-tuned executable from the fixture benchmark. The ZIP includes that binary for the test laptop in `build-native`; it requires the MinGW runtimes on PATH. On other hosts, configure a new Release build with `-DCACHEPERCH_NATIVE=ON` to tune for the local CPU. Use the same binary for both policies and a fresh evidence directory. Keep model, context, sampling, warm-up and output caps fixed. Run the timing tools sequentially with no competing builds or benchmarks.
 
 ```powershell
-$engine = (Resolve-Path .\build\qwen36.exe).Path
-$out = 'evidence/qwen3-06b-q4_0-run1'
+$engine = (Resolve-Path .\build-native\qwen36.exe).Path
+$out = 'evidence/qwen3-06b-q4_0-run2'
 python tools/bench.py --engine "$engine" --model "$model" --kind checkpoint --threads 1 2 4 --repeats 5 --ctx 1024 --cap 16 --out "$out"
 python tools/check_native.py --engine "$engine" --model "$model" --out "$out/oracle.json"
 python tools/profile_cpu.py --engine "$engine" --model "$model" --out "$out/direct-profile.json"

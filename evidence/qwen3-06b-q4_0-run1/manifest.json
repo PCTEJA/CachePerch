@@ -1,0 +1,27 @@
+{
+  "kind": "checkpoint",
+  "engine_sha256": "a3f25e987a769fa2f8db8c2edd48d0967aab7b2d3d540e85881452b6dad70313",
+  "model_sha256": "b7b25e3da47d2ed5dadb412377bf82f29414b379c87e6404e808dd29f1cf06bd",
+  "model": "Qwen3-0.6B-Q4_0.gguf",
+  "engine": "qwen36.exe",
+  "system": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+  "threads": [
+    1,
+    2,
+    4
+  ],
+  "context": 1024,
+  "output_cap": 16,
+  "repeats": 5,
+  "sampler": "greedy; top_p=1; SEED=1",
+  "slot": 0,
+  "prompt_sha256": [
+    "455151fa4fded9d973f6b1d1b2de649b989d0804713c4ad327efe1a560693cd1",
+    "dce506655dd68527ca8277b0739013049786ab017db6a586eeac04e3a3f19f79",
+    "42c64287b260212bccf01fe821a71d4f9c31aaa6998b1870877dc900b968f4a4"
+  ],
+  "affinity": "OS default, inherited by each member of each pair",
+  "page_cache": "No OS cache flush; process start to READY includes loading",
+  "peak_scope": "engine only; Win32 peak working set or Linux VmHWM"
+}

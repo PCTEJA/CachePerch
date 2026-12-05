@@ -1,0 +1,104 @@
+[
+  {
+    "threads": 1,
+    "policy": "stock",
+    "greedy_ids": [
+      151667,
+      198,
+      32313,
+      11,
+      279,
+      1196,
+      4588,
+      752
+    ],
+    "logit_floats": 1215488,
+    "logit_sha256": "525ffd6ffb40960323e05e44aa27ebea34a270c61ec4604d57fd933ee8522db1",
+    "max_absolute_difference": null
+  },
+  {
+    "threads": 1,
+    "policy": "PASSIVE",
+    "greedy_ids": [
+      151667,
+      198,
+      32313,
+      11,
+      279,
+      1196,
+      4588,
+      752
+    ],
+    "logit_floats": 1215488,
+    "logit_sha256": "525ffd6ffb40960323e05e44aa27ebea34a270c61ec4604d57fd933ee8522db1",
+    "max_absolute_difference": 0.0
+  },
+  {
+    "threads": 2,
+    "policy": "stock",
+    "greedy_ids": [
+      151667,
+      198,
+      32313,
+      11,
+      279,
+      1196,
+      4588,
+      752
+    ],
+    "logit_floats": 1215488,
+    "logit_sha256": "525ffd6ffb40960323e05e44aa27ebea34a270c61ec4604d57fd933ee8522db1",
+    "max_absolute_difference": null
+  },
+  {
+    "threads": 2,
+    "policy": "PASSIVE",
+    "greedy_ids": [
+      151667,
+      198,
+      32313,
+      11,
+      279,
+      1196,
+      4588,
+      752
+    ],
+    "logit_floats": 1215488,
+    "logit_sha256": "525ffd6ffb40960323e05e44aa27ebea34a270c61ec4604d57fd933ee8522db1",
+    "max_absolute_difference": 0.0
+  },
+  {
+    "threads": 4,
+    "policy": "stock",
+    "greedy_ids": [
+      151667,
+      198,
+      32313,
+      11,
+      279,
+      1196,
+      4588,
+      752
+    ],
+    "logit_floats": 1215488,
+    "logit_sha256": "525ffd6ffb40960323e05e44aa27ebea34a270c61ec4604d57fd933ee8522db1",
+    "max_absolute_difference": null
+  },
+  {
+    "threads": 4,
+    "policy": "PASSIVE",
+    "greedy_ids": [
+      151667,
+      198,
+      32313,
+      11,
+      279,
+      1196,
+      4588,
+      752
+    ],
+    "logit_floats": 1215488,
+    "logit_sha256": "525ffd6ffb40960323e05e44aa27ebea34a270c61ec4604d57fd933ee8522db1",
+    "max_absolute_difference": 0.0
+  }
+]
