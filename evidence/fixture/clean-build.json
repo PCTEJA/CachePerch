@@ -1,0 +1,47 @@
+{
+  "fixture_header": "GGUF CHECK OK: tiny.gguf | 2 layers, 0 experts top-0 | 56 tensors, 0.00 GB of weights | tokenizer ok",
+  "ask": {
+    "load_s": 0.04293689999030903,
+    "request_s": 0.03327240003272891,
+    "accepted_s": 0.00020940002286806703,
+    "first_text_s": 0.024294900009408593,
+    "prompt_tokens": 34,
+    "generated_tokens": 8,
+    "engine_decode_tok_s": 472.836,
+    "engine_decode_s": 0.016919,
+    "chunk_gaps_s": [],
+    "output_sha256": "6ae981b326fc26ad904b1bfcb8a320c3de29793cd595dd71d23e7131f7bd4fe5",
+    "limited": true
+  },
+  "chat_prompt_tokens": [
+    29,
+    67,
+    29
+  ],
+  "chat_reset_matches_first_reply": true,
+  "live_preflight": {
+    "status": "uncertain",
+    "required_bytes": 1342177280,
+    "os_total_physical_bytes": 16936132608,
+    "host_available_bytes": 4113551360,
+    "effective_available_upper_bound_bytes": 4113551360,
+    "limits_complete": false
+  },
+  "launch_blocked_on_known_shortage": true,
+  "short_file_check_exit": 1,
+  "source_commit": "ab1548071ecfc0e4ee8236ea13d03cda0b1afc32",
+  "engine_sha256": "e7b5b7d656a5bd4acab034dfa562673c46f8cf109b96fb87c138efb5eb532168",
+  "preflight_sha256": "8886c92728401b75188e292a65fea997e791f667d3f6e54a193b6655b3a55efb",
+  "fixture_sha256": "28013a90800b4cbb45c489052aac3002b2e7a4b4780addd9dd0c4f385a369f30",
+  "compiler": "MinGW-w64 GCC 13.2.0",
+  "native_tuning": false,
+  "static_windows": true,
+  "ctest_passed": [
+    "capacity",
+    "prefetch-ring",
+    "sampler",
+    "cli-and-cgroups",
+    "client-protocol"
+  ],
+  "system": "Windows-11-10.0.26300-SP0"
+}
