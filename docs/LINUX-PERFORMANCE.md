@@ -22,9 +22,11 @@ registered gate returned `retain_stock`; do not make grouping the default.
 ## Portable correctness and timing
 
 The Linux portable direct oracle matched greedy IDs and logits (maximum
-absolute difference 0) for all three team sizes. The separate portable timing
-matrix was still running when this checkpoint was packaged. Do not infer a
-portable latency result from the tuned matrix.
+absolute difference 0) for all three team sizes. For a durable separate timing
+run, dispatch the CPU correctness workflow with both `checkpoint` and
+`portable_benchmark` enabled. The portable job runs the full matrix against
+its own stock arm and attaches all observations, both oracle arms and the
+gate result. Do not infer a portable latency result from the tuned matrix.
 
 ## Tokenizer result
 

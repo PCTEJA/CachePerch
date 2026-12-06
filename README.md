@@ -71,3 +71,9 @@ Exit 0 means estimated fit, 2 means insufficient available memory, 3 indicates i
 The trained checkpoint completed 90 of 90 benchmark requests. At two threads the median short request took 0.708 s with stock and 0.908 s with passive waiting (+28.2%). CachePerch keeps stock. [Results, release thresholds and raw measurements](docs/RESULTS.md)
 
 Read [the architecture](01-ARCHITECTURE.md), [execution steps](02-STEPS.md), and [handoff](03-HANDOFF.md). The archive also includes `history.bundle`, which restores the local branch and its history. The full Colibri source and notices are under `upstream/colibri`. The selected DeepSeek Harness source and MIT license are under `upstream/deepseek-harness`. New CachePerch code uses Apache-2.0. Model weights are obtained separately.
+
+### Linux replication
+
+- [Linux correctness, offline chat, and memory limits](docs/LINUX-VALIDATION.md)
+- [Matched CPU comparison with llama.cpp](docs/LINUX-LLAMA-COMPARISON.md)
+- [Projection and tokenizer benchmark settings and evidence](docs/LINUX-PERFORMANCE.md)

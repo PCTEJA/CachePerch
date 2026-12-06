@@ -8,6 +8,10 @@ on:
         description: Download and verify the pinned Qwen checkpoint
         type: boolean
         default: false
+      portable_benchmark:
+        description: Run the full portable projection timing matrix (requires checkpoint)
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -66,7 +70,15 @@ jobs:
               cat /sys/fs/cgroup/memory.events > /evidence/memory.events
               grep -Eq "^oom_kill 0$" /evidence/memory.events
             '
-      - name: Upload CPU validation evidence
+      - name: Benchmark stock and grouped on the portable build
+        if: github.event_name == 'workflow_dispatch' && inputs.portable_benchmark && matrix.native == 'OFF'
+        run: |
+          set -euo pipefail
+          test -n "${TEST_MODEL:-}" || { echo 'Enable the checkpoint input to run the benchmark.' >&2; exit 1; }
+          python3 tools/bench.py --compare projections --kind checkpoint --engine build/qwen36 --model "$TEST_MODEL" --threads 1 2 4 --repeats 5 --ctx 1024 --cap 16 --out evidence-ci/portable-matrix
+          cp evidence-ci/oracle.json evidence-ci/portable-matrix/oracle.json
+          python3 tools/projection_gate.py evidence-ci/portable-matrix
+      - name: Upload all CPU validation evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
