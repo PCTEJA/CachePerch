@@ -1,5 +1,7 @@
 # CachePerch handoff
 
+This document records the earlier trained-checkpoint release. For the current kit, use [the agent handoff](CACHEPERCH-AGENT-HANDOFF.md).
+
 **The December 5, 2026 release keeps stock.** The trained-checkpoint smoke, follow-up, reset, paired benchmark, oracle and profiles are complete on Windows. At two threads the median short request took 0.708 s with stock and 0.908 s with passive waiting (+28.2%).
 
 | Item | Verified result | Evidence |

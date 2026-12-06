@@ -1,5 +1,7 @@
 # CachePerch continuation steps
 
+These commands reproduce the earlier CPU scheduling experiment. For current archive names, restore steps, staged Git refs and resident algorithms, use [the agent handoff](CACHEPERCH-AGENT-HANDOFF.md).
+
 The first trained-model run is in [the checkpoint evidence](evidence/qwen3-06b-q4_0-run1). Use steps 1 and 2 on a new machine. Steps 3 and 4 reproduce the smoke test and scheduling comparison. The [handoff](03-HANDOFF.md) identifies remaining work.
 
 ## 1. Open the implementation

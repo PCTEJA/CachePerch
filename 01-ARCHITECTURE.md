@@ -1,5 +1,7 @@
 # CachePerch architecture flow
 
+The resident CPU extension adds grouped Q4_0 projections and an indexed BPE merge heap to the engine shown below. [Implementation, selection rules and invariants](docs/ALGORITHMS-AND-RESEARCH.md)
+
 CachePerch runs one local conversation on a CPU. Colibri owns checkpoint loading, tokenization, prefill, inference and sampling. A small optional client renders a Qwen chat prompt, streams a response, and keeps conversation history in memory. DeepSeek Harness contributed the rule for when a turn is complete. TinyColibri is outside the current scope.
 
 ## From a question to a completed turn

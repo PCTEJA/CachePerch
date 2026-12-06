@@ -1,5 +1,13 @@
 # CPU results and release decision
 
+## Grouped projections and indexed BPE
+
+On the Intel Core i7-1165G7 Windows host, the two-thread short-request median was 0.7401 s stock and 0.7250 s grouped. All 45 response pairs matched. The primary reduction was 2.04% against a 10% requirement. One-thread follow-ups took 13.90% longer. Both Windows builds matched stock greedy IDs and logits at 1, 2 and 4 threads. Keep grouped projections opt-in. [Decision and all nine workload cells](../evidence/resident-v2/decision.json) · [Trained-model runs](../evidence/resident-v2/runs.jsonl)
+
+On a 4,096-byte repeated-character input, whole-process tokenizer medians were 0.6773 s for the legacy scan and 0.0841 s for the heap. All 54 native tokenizer runs matched across nine inputs. The scope includes model tokenizer loading and excludes text generation. [Tokenizer observations](../evidence/resident-v2/tokenizer.json) · [Runtime coverage and open measurements](../evidence/resident-v2/coverage.json)
+
+## Earlier scheduling experiment
+
 **Keep the stock OpenMP wait policy.** At two threads the median short request took 0.708 s with stock and 0.908 s with passive waiting (+28.2%). The primary requirement was a reduction of at least 10%.
 
 ## Trained Qwen3-0.6B Q4_0 on Windows

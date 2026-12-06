@@ -1,10 +1,14 @@
 # CachePerch
 
+**Starting from the agent kit?** Extract the outer ZIP and run `python kit/restore_kit.py checkout` as shown in the [current handoff](CACHEPERCH-AGENT-HANDOFF.md). The checkout includes a portable Windows runtime. Linux users can build from source.
+
+The resident CPU branch adds two opt-in native paths. Use `--group-projections` to share quantized activations between Q4_0 projections, and `--heap-bpe` to accelerate long tokenizer pieces. All 45 trained-model response pairs matched. Grouped projections missed the 10% latency threshold, so stock remains the default. [Algorithm details](docs/ALGORITHMS-AND-RESEARCH.md) · [Raw runs and decision](evidence/resident-v2)
+
 Run a local Qwen chat on an x86-64 CPU with the Colibri C engine. The optional Python client supports streaming and multi-turn conversations. Once the model and executables are present, both entry points operate offline.
 
 ## Quickstart on Windows
 
-Extract the release ZIP, open PowerShell in the `CachePerch` folder and use Python 3.10 or later for the client. The ZIP includes the portable Windows x86-64 executables in `build`. Source-only checkouts can build them with the commands below.
+Open PowerShell in the restored checkout and use Python 3.10 or later for the client. The portable Windows x86-64 executables are in `build`. Source-only checkouts can build them with the commands below.
 
 1. Acquire the **Qwen3-0.6B Q4_0** GGUF once. The tested file is 382,156,480 bytes. The offline model test validated its 310 tensors and tokenizer. A two-turn chat on the test laptop answered “Tokyo” and “Japan,” and repeating the first prompt after `/reset` reproduced its output. [Pinned download](https://huggingface.co/unsloth/Qwen3-0.6B-GGUF/resolve/233b3855f89029f46416b3e8fe5970c79b2ad25d/Qwen3-0.6B-Q4_0.gguf?download=true) · [Recorded conversation](evidence/qwen3-06b-q4_0-run1/smoke.json) · [Model card and license](https://huggingface.co/Qwen/Qwen3-0.6B)
 2. Set the local path and verify the full SHA-256.
