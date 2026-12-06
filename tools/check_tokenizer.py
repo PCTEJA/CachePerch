@@ -18,7 +18,11 @@ def main():
     parser.add_argument("--engine", type=Path, required=True)
     parser.add_argument("--model", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--document", type=Path, action="append", default=[],
+                        help="Add a public or authorized UTF-8 document (up to 1 MiB); can be repeated.")
     args = parser.parse_args()
+    if args.out.exists():
+        parser.error("Use a fresh output file.")
     rng = random.Random(41)
     cases = {
         "below_threshold": "x" * 31, "threshold": "x" * 32, "over_threshold": "x" * 33,
@@ -27,6 +31,20 @@ def main():
         "special": "<|im_start|>user\n" + "abc" * 69 + "<|im_end|>\n",
         "random_letters": "".join(rng.choices("abcdef", k=2048)), "long_repeat": "m" * 4096,
     }
+    documents = {}
+    for document in args.document:
+        name = f"document:{document.name}"
+        if name in cases:
+            parser.error(f"Duplicate document name: {document.name}")
+        with document.open("rb") as source:
+            data = source.read((1 << 20) + 1)
+        if not data or len(data) > (1 << 20) or b"\x00" in data:
+            parser.error(f"Expected a nonempty UTF-8 document of at most 1 MiB: {document.name}")
+        try:
+            cases[name] = data.decode("utf8")
+        except UnicodeDecodeError:
+            parser.error(f"Document isn't UTF-8: {document.name}")
+        documents[name] = dict(bytes=len(data), sha256=hashlib.sha256(data).hexdigest())
     rows = []
     with tempfile.TemporaryDirectory() as directory:
         path = Path(directory) / "input.txt"
@@ -49,9 +67,14 @@ def main():
                                      ids_sha256=hashlib.sha256(str(ids).encode()).hexdigest(),
                                      process_s=elapsed))
     data = dict(model_sha256=digest(args.model), engine_sha256=digest(args.engine), rows=rows,
+                documents=documents,
                 timing_scope="process start through TOK_ONLY exit, includes GGUF tokenizer load",
                 long_repeat_median_s={str(i): statistics.median(r["process_s"] for r in rows
                                        if r["case"] == "long_repeat" and r["heap"] == i) for i in (0, 1)})
+    for name, info in documents.items():
+        info["median_s"] = {str(mode): statistics.median(
+            row["process_s"] for row in rows if row["case"] == name and row["heap"] == mode)
+            for mode in (0, 1)}
     args.out.parent.mkdir(parents=True, exist_ok=True)
     with args.out.open("x", encoding="utf8") as out:
         json.dump(data, out, indent=2)
