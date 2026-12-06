@@ -13,6 +13,7 @@ import context
 import qwen4_cpu as cpu
 from lookup import LookupError, encode, exact_lookup
 from benchmark import score, summarize
+from prefix_benchmark import score_trial
 
 
 class TestExperiment(unittest.TestCase):
@@ -152,6 +153,49 @@ class TestExperiment(unittest.TestCase):
             response.readline = stream([payload]).readline
             with self.assertRaisesRegex(RuntimeError, "Incomplete"):
                 runner.ask("question", "", 1, got.append)
+
+    def test_prefix_mode_uses_same_layout_and_rejects_changed_attachment(self):
+        lazy = cpu.LocalServer(Path("unused"), Path("unused"), reuse_prefix=True)
+        control = cpu.LocalServer(Path("unused"), Path("unused"), attachment_first=True)
+        response = Mock(status=200)
+        client = Mock()
+        client.getresponse.return_value = response
+        request_bodies = []
+        for runner in (lazy, control):
+            runner.load_s = 0
+            response.readline = io.BytesIO(
+                b'data: {"choices":[{"delta":{"content":"ok"},"finish_reason":"stop"}],'
+                b'"timings":{"cache_n":12,"prompt_n":3}}\ndata: [DONE]\n').readline
+            with patch.object(runner, "connect", return_value=client):
+                metrics = runner.ask("Which value?", "A fixed artifact", 8, lambda _: None)
+            request_bodies.append(json.loads(client.request.call_args.args[2]))
+            self.assertEqual(metrics["cached_prompt_tokens"], 12)
+            self.assertEqual(metrics["evaluated_prompt_tokens"], 3)
+        self.assertEqual(request_bodies[0]["messages"], request_bodies[1]["messages"])
+        self.assertTrue(request_bodies[0]["cache_prompt"])
+        self.assertFalse(request_bodies[1]["cache_prompt"])
+        self.assertLess(request_bodies[0]["messages"][0]["content"].index("A fixed artifact"),
+                        request_bodies[0]["messages"][0]["content"].index("Which value?"))
+        with patch.object(lazy, "connect") as connect:
+            with self.assertRaisesRegex(ValueError, "fixed nonempty attachment"):
+                lazy.ask("Which value?", "a different artifact", 8, lambda _: None)
+            connect.assert_not_called()
+
+    def test_prefix_gate_preserves_strict_format_and_canary(self):
+        trial = {"label": "Maple", "records": [
+            {"id": "attachment", "status": "ok", "answer": "Maple"},
+            {"id": "python", "status": "ok", "answer": "3"},
+            {"id": "math", "status": "ok", "answer": "2 + 3 = 5"},
+        ]}
+        score_trial(trial)
+        self.assertTrue(trial["answers_correct"])
+        self.assertFalse(trial["format_correct"])
+        trial["records"][2]["answer"] = "5"
+        score_trial(trial)
+        self.assertTrue(trial["format_correct"])
+        trial["records"][0]["answer"] = "Cedar"
+        score_trial(trial)
+        self.assertFalse(trial["answers_correct"])
 
     def test_server_child_does_not_inherit_flags(self):
         with patch.dict(cpu.os.environ, {"LLAMA_ARG_AGENT":"1", "HTTP_PROXY":"http://example.org",

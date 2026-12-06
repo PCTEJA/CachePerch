@@ -32,3 +32,13 @@ independently verified cold cache. Collect device read deltas and cgroup
 memory/swap alongside it. Do not promote Headroom or speculative
 expert/embedding prefetch unless correct answers hold and the gain
 replicates within a predeclared memory and I/O budget.
+
+## Repeated-context optimization
+
+Astra recommended reusing only the attachment prefix within a single
+isolated worker before attempting cross-batch caching or changing model
+weights. Validate the current layout, then isolate cache effect using
+byte-identical prompts with reuse off and on. Track the first request,
+warm TTFT, evaluated input tokens, answer parity and a conflicting
+attachment in a fresh batch. Cache evidence from a dense smoke model does
+not validate Qwen4's hybrid model state.

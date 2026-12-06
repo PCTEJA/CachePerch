@@ -85,6 +85,16 @@ gets a fresh context with prompt caching disabled. Output is one JSON object
 per ID. A context overflow is isolated to that question; a broken worker
 marks remaining requests unrun.
 
+For two or more questions about the **same fixed attachment**, add
+`--reuse-prefix --compress off`. This places the attachment before each
+question and lets the local server reuse the attention state for unchanged
+leading tokens instead of recomputing them. It is opt-in, uses one slot,
+does not enable the auxiliary host cache or disk snapshots, and ends when
+the batch worker exits. It does not share state across attachments or
+independent batches. Per-question metrics include cached and freshly
+evaluated token counts. Leave it off for unrelated questions or if it
+changes answer quality. See the [three-arm prefix benchmark](../evidence/prefix-reuse/README.md).
+
 [Architecture and promotion gates](PLAN.md) ·
 [Reproducible paired quality and latency checks](../evidence/qwen4-iteration/README.md).
 
