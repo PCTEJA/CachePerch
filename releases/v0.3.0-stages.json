@@ -1,0 +1,14 @@
+{
+  "version": "v0.3.0",
+  "stages": {
+    "cacheperch-v2-stage-1": "7abd5839871d89b9de04a2980404db77e4e2df0e",
+    "cacheperch-v2-stage-2": "faa35c2c1d9aaa313b24d2b2e912a5f248891b20",
+    "cacheperch-v2-stage-3": "1bc5b52b6886994143346b0524cf84c5ebf51add",
+    "cacheperch-v2-stage-4": "16e20e41a7d4130f4445b684eea849034e289059",
+    "cacheperch-v3-linux": "1bc8293ea92e5e4eda986191ff79ef6e83b5278b",
+    "cacheperch-v3-llama": "154dce83ad032ca261026a688a1ddac41f91b9bc",
+    "cacheperch-v3-tuned": "7cf729507a400a09285d9fcb3f46d46eeddd7ee0",
+    "cacheperch-v3-hosted": "ad71045eb03434eff82a19e60bc04ab39addb66f",
+    "cacheperch-v3-readme": "c2e6c8a19bacfe4aeb7dc5c9064905e781e403d3"
+  }
+}

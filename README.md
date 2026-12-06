@@ -141,7 +141,7 @@ flowchart LR
 ```
 
 - [Architecture and native entry point](01-ARCHITECTURE.md) · [Execution steps](02-STEPS.md) · [Continuation handoff](CACHEPERCH-AGENT-HANDOFF.md)
-- [Algorithms and experimental invariants](docs/ALGORITHMS-AND-RESEARCH.md) · [Raw evidence](evidence) · [Upstream audit](docs/UPSTREAM-AUDIT.md) · [Contributing](CONTRIBUTING.md)
+- [Algorithms and experimental invariants](docs/ALGORITHMS-AND-RESEARCH.md) · [Raw evidence](evidence) · [Upstream audit](docs/UPSTREAM-AUDIT.md) · [Release and stage status](docs/RELEASE-CLOSURE.md) · [Contributing](CONTRIBUTING.md)
 
 ## Credits and licensing
 
