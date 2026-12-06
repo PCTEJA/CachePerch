@@ -32,9 +32,9 @@ CachePerch builds on Colibri v2.3.0 and focuses on a reproducible, single-user d
 On Linux, install Git, Python 3.10+, CMake 3.20+, Ninja, and a GCC toolchain with OpenMP and pthreads. From a terminal:
 
 ```bash
-git clone --branch cacheperch/qwen3-cpu https://github.com/PCTEJA/CachePerch.git
-cd CachePerch
-cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release &&
+git clone --branch cacheperch/qwen3-cpu https://github.com/PCTEJA/CachePerch.git &&
+  cd CachePerch &&
+  cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release &&
   cmake --build build --parallel 2 &&
   ctest --test-dir build --output-on-failure
 ```
@@ -62,9 +62,9 @@ if ($LASTEXITCODE -ne 0) { throw 'Source tests failed' }
 The [pinned Unsloth GGUF](https://huggingface.co/unsloth/Qwen3-0.6B-GGUF/blob/233b3855f89029f46416b3e8fe5970c79b2ad25d/Qwen3-0.6B-Q4_0.gguf) is **382,156,480 bytes**. It is distributed separately under the [model's terms](https://huggingface.co/Qwen/Qwen3-0.6B). The helper uses Python's standard library and does not need a Hugging Face login.
 
 ```bash
-model="$(python3 tools/model_setup.py --fetch)" || exit 1
-cmake -S . -B build -DCACHEPERCH_TEST_MODEL="$model" || exit 1
-ctest --test-dir build --output-on-failure || exit 1
+model="$(python3 tools/model_setup.py --fetch)" &&
+  cmake -S . -B build -DCACHEPERCH_TEST_MODEL="$model" &&
+  ctest --test-dir build --output-on-failure
 ```
 
 `--fetch` contacts Hugging Face only if the file is missing; the helper checks

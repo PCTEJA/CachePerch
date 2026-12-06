@@ -26,8 +26,8 @@ allowed to advance without changing that tag, ZIP, or older observations.
 Run this from the checkout root after the portable build:
 
 ```bash
-model="$(python3 tools/model_setup.py)" || exit 1
-python3 tools/check_chat.py --bin-dir build --model "$model" --out chat-proof.json
+model="$(python3 tools/model_setup.py)" &&
+  python3 tools/check_chat.py --bin-dir build --model "$model" --out chat-proof.json
 ```
 
 Provide a new output filename on each run. The check independently verifies

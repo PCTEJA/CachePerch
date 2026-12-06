@@ -1,10 +1,13 @@
 """Offline unit checks of the pinned-model installer."""
 from hashlib import sha256
+from http.client import IncompleteRead
 from io import BytesIO
 from pathlib import Path
 import sys
 import tempfile
 import unittest
+from contextlib import redirect_stderr
+from io import StringIO
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
@@ -63,6 +66,21 @@ class ModelSetup(unittest.TestCase):
                 model.prepare(self.path, fetch=True)
         self.assertEqual(self.path.read_bytes(), b"other")
         self.assertEqual(list(self.path.parent.iterdir()), [self.path])
+
+    def test_interrupted_http_transfer_is_cleaned_up_and_explained(self):
+        class Interrupted(BytesIO):
+            def read(self, size=-1):
+                if self.tell():
+                    raise IncompleteRead(b"fragment", 100)
+                return super().read(4)
+
+        with patch.object(model, "urlopen", return_value=Interrupted(self.good)), \
+                patch.object(sys, "argv", ["model_setup.py", "--fetch", "--path", str(self.path)]), \
+                redirect_stderr(StringIO()) as error, self.assertRaises(SystemExit) as status:
+            model.main()
+        self.assertEqual(status.exception.code, 1)
+        self.assertIn("IncompleteRead", error.getvalue())
+        self.assertEqual(list(self.path.parent.iterdir()), [])
 
 
 if __name__ == "__main__":

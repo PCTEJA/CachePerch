@@ -12,20 +12,20 @@ CachePerch 使用 Colibri 的 C 推理引擎，在 x86‑64 CPU 上运行固定�
 准备 Git、Python 3.10 或更新版本、CMake 3.20 或更新版本、Ninja，以及支持 OpenMP 和 pthreads 的 GCC 工具链：
 
 ```bash
-git clone --branch cacheperch/qwen3-cpu https://github.com/PCTEJA/CachePerch.git
-cd CachePerch
-cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
-cmake --build build --parallel 2
-ctest --test-dir build --output-on-failure
+git clone --branch cacheperch/qwen3-cpu https://github.com/PCTEJA/CachePerch.git &&
+  cd CachePerch &&
+  cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release &&
+  cmake --build build --parallel 2 &&
+  ctest --test-dir build --output-on-failure
 ```
 
 通过内置工具下载并校验固定的 GGUF。已有文件时只校验，不覆盖；校验失败请停止运行。
 
 ```bash
-model="$(python3 tools/model_setup.py --fetch)" || exit 1
-cmake -S . -B build -DCACHEPERCH_TEST_MODEL="$model" || exit 1
-ctest --test-dir build --output-on-failure || exit 1
-python3 cacheperch.py chat --model "$model" --threads 2 --ctx 1024 --max-tokens 96
+model="$(python3 tools/model_setup.py --fetch)" &&
+  cmake -S . -B build -DCACHEPERCH_TEST_MODEL="$model" &&
+  ctest --test-dir build --output-on-failure &&
+  python3 cacheperch.py chat --model "$model" --threads 2 --ctx 1024 --max-tokens 96
 ```
 
 `Q4_0` 指 Qwen3 权重的 4 位量化格式，不是 Qwen4。此分支验证 Qwen3-0.6B；

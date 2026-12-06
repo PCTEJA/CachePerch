@@ -1,6 +1,7 @@
 """Verify or explicitly fetch the supported CachePerch checkpoint."""
 import argparse
 import hashlib
+from http.client import HTTPException
 import os
 from pathlib import Path
 import sys
@@ -78,8 +79,10 @@ def main():
     args = parser.parse_args()
     try:
         verified = prepare(args.path, args.fetch)
-    except (OSError, ValueError) as exc:
+    except (OSError, ValueError, HTTPException) as exc:
         parser.exit(1, f"CachePerch checkpoint: {exc}\n")
+    except KeyboardInterrupt:
+        parser.exit(130, "CachePerch checkpoint: interrupted.\n")
     print(verified)
     return 0
 
