@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; img-src data:; object-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-wOHXKNur/edrbU9W3iMqr/S2xwceUJoZtW38gpjrbn8='; style-src 'sha256-BRZKDnot1cOuTiBSmdzshERYj0CjohMmf4D4+q8+6qw='">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>CachePerch · Local trace inspector</title>
+<style>
+:root {
+  color-scheme:dark;
+  --ink:#0d151d; --panel:#131e28; --well:#0e1821; --line:#344550;
+  --text:#eef3f2; --muted:#afbec5; --teal:#82e3cd; --orange:#ffad78;
+  --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:var(--ink); color:var(--text);
+}
+* {box-sizing:border-box}
+body {margin:0}
+.wrap {width:min(1240px,calc(100% - 80px));margin:auto}
+header {border-bottom:1px solid var(--line)}
+.bar {min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand,.privacy,.section-title,.actions,.examples,.navigator-head,.inspector-head,.copy-row {
+  display:flex;align-items:center;gap:10px
+}
+.brand {font-size:21px;font-weight:720;letter-spacing:-1px}
+.brand svg {width:39px;height:34px;color:var(--orange)}
+.privacy {font:12px var(--mono);color:var(--muted)}
+.dot {height:7px;width:7px;border-radius:50%;background:var(--teal)}
+.hero {padding:36px 0 28px}
+.eyebrow,.micro {font:650 11px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.eyebrow {color:var(--teal);margin:0 0 10px}
+h1 {font-size:clamp(38px,5.4vw,72px);letter-spacing:-.065em;line-height:1.03;margin:0;font-weight:650}
+h1 span {color:var(--teal)}
+.hero p:last-child {margin:12px 0 0;color:var(--muted);font-size:16px;line-height:1.5}
+.workspace {display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}
+.editor,.inspection {min-width:0;padding:22px}
+.editor {border-right:1px solid var(--line)}
+h2,h3,p {margin:0}
+h2 {font-size:20px;font-weight:650;letter-spacing:-.035em}
+.section-title svg {width:20px;height:20px;color:var(--teal)}
+.examples {margin:18px 0 14px;gap:6px;flex-wrap:wrap}
+.micro {color:var(--muted)}
+.examples .micro {margin-right:4px;font-size:10px}
+button,.upload {background:#1a2833;border:1px solid #485b67;color:var(--text);border-radius:5px;padding:8px 12px;font:600 13px/1.25 inherit;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}
+button:hover:enabled,.upload:hover {background:#243641;border-color:#8aa3ad}
+.examples button {font:12px var(--mono);padding:6px 9px}
+.examples button[aria-pressed=true] {background:#203934;color:var(--teal);border-color:#5b9b8d}
+label.field {display:block;font-size:13px;font-weight:600;margin:14px 0 7px}
+.optional {font:12px var(--mono);color:var(--muted);margin-left:5px}
+textarea,input[type=text] {display:block;width:100%;background:var(--well);color:var(--text);border:1px solid #435560;border-radius:6px;font:13px/1.65 var(--mono);padding:10px 12px}
+textarea {height:172px;min-height:108px;resize:vertical;tab-size:4}
+::placeholder {color:#9cabb5;opacity:1}
+:focus-visible,.upload:focus-within {outline:3px solid var(--teal);outline-offset:2px}
+.actions {margin-top:16px;flex-wrap:wrap;gap:8px}
+.primary {background:var(--teal);border-color:var(--teal);color:#0e2924}
+.primary:hover:enabled {background:#b0f1df;border-color:#b0f1df}
+.upload {position:relative}
+.upload input {position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.quiet {background:transparent}
+.hint,.status,.filter-note {color:var(--muted);font-size:12px;line-height:1.5}
+.hint {margin-top:5px}
+.status {margin-top:10px;min-height:18px}
+.status:empty {min-height:0;margin:0}
+.status[data-tone=error] {color:#ffc295}
+.inspector-head,.navigator-head,.copy-row {justify-content:space-between;flex-wrap:wrap}
+.count {font:12px var(--mono);color:var(--teal)}
+.filter-note {margin:10px 0 16px}
+.navigator-head {margin-bottom:8px}
+.frames {max-height:205px;overflow:auto;border:1px solid var(--line);border-radius:6px;background:var(--well);padding:4px}
+.frame {display:grid;grid-template-columns:26px minmax(0,1fr) auto;align-items:center;text-align:left;width:100%;gap:7px;background:transparent;border:1px solid transparent;border-radius:3px;padding:8px;color:var(--text);font:13px var(--mono)}
+.frame:focus-visible {outline-offset:-3px}
+.frame[aria-pressed=true] {background:#203732;border-color:#496b61}
+.frame[aria-pressed=true] .idx {color:var(--teal)}
+.idx,.loc {font:11px var(--mono);color:var(--muted)}
+.symbol {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.loc {max-width:16ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.empty {padding:17px;color:var(--muted);font-size:14px;line-height:1.5}
+.detail {margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+.copy {font:12px var(--mono);padding:6px 9px}
+button:disabled {color:#9cabb5;background:transparent;cursor:default}
+dl {display:grid;grid-template-columns:60px minmax(0,1fr);gap:8px;margin:14px 0 0;font:13px/1.45 var(--mono)}
+dt {color:var(--muted)}
+dd {margin:0;overflow-wrap:anywhere}
+.source {margin:12px 0 0;border-left:2px solid var(--teal);padding:9px 12px;background:var(--well);white-space:pre-wrap;overflow-wrap:anywhere;color:#d0ecdd;font:13px/1.5 var(--mono)}
+footer {display:flex;align-items:baseline;justify-content:space-between;gap:24px;padding:19px 0 30px;color:var(--muted);font-size:12px;line-height:1.55}
+details {max-width:650px}
+summary {color:var(--text);cursor:pointer;font-weight:600;width:fit-content}
+details p {margin-top:6px}
+@media(max-width:840px) {
+  .wrap {width:calc(100% - 40px)}
+  .workspace {grid-template-columns:1fr}
+  .editor {border-right:0;border-bottom:1px solid var(--line)}
+}
+@media(max-width:500px) {
+  .wrap {width:calc(100% - 28px)} .bar {min-height:57px;gap:7px}
+  .brand {font-size:18px;gap:5px}.brand svg {width:29px}
+  .privacy {font-size:10px;gap:5px}.hero {padding:26px 0 21px}
+  h1 span {display:block}.hero p:last-child {font-size:14px}
+  .editor,.inspection {padding:16px}.examples {gap:5px}
+  .examples .micro {width:100%;margin-bottom:3px}
+  textarea,input[type=text] {font-size:16px}
+  footer {flex-direction:column;gap:12px}
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {scroll-behavior:auto!important;animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div class="brand">
+      <svg viewBox="0 0 44 36" fill="none" aria-hidden="true">
+        <path d="M3 14l11 4 7-6 4-6 6-2 5 4 6 2-7 3c-1 9-7 14-16 14H9l6-5z" fill="currentColor"/>
+        <circle cx="30.5" cy="8.5" r="1.4" fill="#182028"/>
+        <path d="m18 27-2 4m8-5-1 5M8 32h25" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <path d="m17 18 4 2-4 3m6 0h4" stroke="#482d24" stroke-width="1.8" stroke-linejoin="round"/>
+      </svg>
+      CachePerch
+    </div>
+    <div class="privacy"><span class="dot" aria-hidden="true"></span>Processed in this browser</div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero" aria-labelledby="headline">
+    <p class="eyebrow">Local trace inspector</p>
+    <h1 id="headline">Find the frame. <span>Keep the code.</span></h1>
+    <p>Inspect a Python traceback, narrow it to your project, and copy the exact file location.</p>
+  </section>
+  <div class="workspace">
+    <section class="editor" aria-labelledby="input-heading">
+      <div class="section-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="m6 9 3 3-3 3m6 0h5"/></svg>
+        <h2 id="input-heading">Trace input</h2>
+      </div>
+      <div class="examples" role="group" aria-label="Load and inspect a synthetic example">
+        <span class="micro">Synthetic examples</span>
+        <button type="button" id="iterator" aria-pressed="false">Iterator EOF</button>
+        <button type="button" id="growing" aria-pressed="false">Growing traceback</button>
+      </div>
+      <label class="field" for="trace-input">Python traceback</label>
+      <textarea id="trace-input" spellcheck="false" autocapitalize="off" placeholder="Paste your traceback here…" aria-describedby="trace-limit"></textarea>
+      <p class="hint" id="trace-limit">Up to 256 KiB of UTF-8 text.</p>
+      <label class="field" for="project-input">Project path prefix <span class="optional">optional</span></label>
+      <input id="project-input" type="text" placeholder="/workspace/demo" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="prefix-help">
+      <p id="prefix-help" class="hint">Use an absolute directory path to filter by component.</p>
+      <div class="actions">
+        <button class="primary" id="inspect" type="button">Inspect <span aria-hidden="true">↵</span></button>
+        <label class="upload">Open text file<input id="upload" type="file" accept=".txt,.log,.trace,text/plain" aria-label="Open local UTF-8 text file"></label>
+        <button class="quiet" type="button" id="clear">Clear</button>
+      </div>
+      <p class="status" id="input-status" role="status" aria-live="polite"></p>
+    </section>
+    <section class="inspection" aria-labelledby="inspection-heading">
+      <div class="inspector-head">
+        <h2 id="inspection-heading">Frame inspector</h2>
+        <span id="count" class="count">0 frames</span>
+      </div>
+      <p id="filter-note" class="filter-note"></p>
+      <h3 class="micro navigator-head" id="nav-label">Frame navigator</h3>
+      <div id="results" class="frames" role="group" aria-labelledby="nav-label"></div>
+      <section class="detail" aria-labelledby="detail-heading">
+        <div class="copy-row">
+          <h3 id="detail-heading" class="micro">Frame detail</h3>
+          <button type="button" id="copy-frame" class="copy" disabled>Copy path:line</button>
+        </div>
+        <div id="frame-detail"></div>
+        <p id="copy-status" class="status" role="status" aria-live="polite"></p>
+      </section>
+    </section>
+  </div>
+</main>
+<footer class="wrap">
+  <details>
+    <summary>About the pilot</summary>
+    <p>In initial tests, Gemma 4 E2B fixed 0/2 offline regressions. This experimental, read-only locator runs no model and contains no model or redistributed weights.</p>
+  </details>
+  <span>No account · Network disabled · Read-only</span>
+</footer>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const trace = $('trace-input'), project = $('project-input');
+const limit = 256 * 1024, encoder = new TextEncoder();
+const examples = {
+  iterator: `Traceback (most recent call last):
+  File "/workspace/demo/src/lab/session.py", line 24, in run
+    first = read_first(records)
+  File "/workspace/demo/src/lab/stream.py", line 11, in read_first
+    return next(records)
+StopIteration`,
+  growing: `Traceback (most recent call last):
+  File "/workspace/demo/src/lab/session.py", line 39, in run
+    collect(branch)
+  File "/workspace/demo/src/lab/tree.py", line 18, in collect
+    collect(branch.child)
+  File "/workspace/demo/src/lab/tree.py", line 18, in collect
+    collect(branch.child)
+  File "/workspace/demo/src/lab/tree.py", line 15, in collect
+    raise ValueError("depth budget exhausted")
+ValueError: depth budget exhausted`
+};
+let frames = [], selected = -1, revision = 0, copyVersion = 0;
+function node(tag, value, css) {
+  const el = document.createElement(tag);
+  if (value !== undefined) el.textContent = value;
+  if (css) el.className = css;
+  return el;
+}
+function status(id, message, error = false) {
+  $(id).textContent = message;
+  $(id).dataset.tone = error ? 'error' : 'normal';
+}
+function exampleState(active) {
+  for (const key of Object.keys(examples))
+    $(key).setAttribute('aria-pressed', String(key === active));
+}
+// Preserve the printed path for display. Compare directory components separately.
+function pathInfo(raw, directory = false) {
+  if (!raw || /[\x00-\x1f\x7f<>]/.test(raw)) return null;
+  const windows = /^[A-Za-z]:[\\/]/.test(raw);
+  const absolute = windows || raw.startsWith('/');
+  if ((!windows && /^[A-Za-z]:/.test(raw)) || /^[\\/]{2}/.test(raw) || raw.startsWith('\\')) return null;
+  const root = windows ? raw.slice(0,2).toLowerCase() : absolute ? '/' : '';
+  const body = windows ? raw.slice(3) : raw;
+  const parts = body.split(windows || !absolute ? /[\\/]/ : '/').filter(Boolean);
+  if (parts.some(part => part.startsWith('.') && part !== '.')) return null;
+  if (!directory && (!parts.length || /[\\/]$/.test(raw) ||
+      !(windows ? /\.py$/i : /\.py$/).test(parts[parts.length-1]))) return null;
+  const normalized = parts.filter(part => part !== '.').map(part => windows ? part.toLowerCase() : part);
+  return {root, parts:normalized, absolute};
+}
+function filterNote(prefix, inspected) {
+  const scope = prefix ? (inspected ? 'Strict lexical prefix filter.' : 'Prefix pending inspection.') : 'Unfiltered paths.';
+  $('filter-note').textContent = scope + ' No filesystem access to verify files or symlinks.';
+}
+function reset(message) {
+  frames = []; selected = -1; copyVersion++;
+  $('copy-frame').disabled = true;
+  $('results').replaceChildren(node('p',message,'empty'));
+  $('frame-detail').replaceChildren(node('p','Select an inspected frame to see its location.','hint'));
+  $('count').textContent = '0 frames';
+  status('copy-status','');
+  filterNote(project.value.trim(),false);
+}
+function choose(index) {
+  selected = index; copyVersion++;
+  const frame = frames[index];
+  Array.from($('results').children).forEach((btn,i) => btn.setAttribute('aria-pressed',String(i === index)));
+  const dl = node('dl');
+  for (const [label,value] of [['Path',frame.path],['Line',frame.line],['Symbol',frame.symbol || '(not provided)']])
+    dl.append(node('dt',label),node('dd',value));
+  $('frame-detail').replaceChildren(dl);
+  if (frame.source !== null) {
+    const pre = node('pre',frame.source,'source');
+    pre.setAttribute('aria-label','Source line printed in traceback');
+    $('frame-detail').append(pre);
+  }
+  $('copy-frame').disabled = false;
+  status('copy-status','');
+}
+function inspect() {
+  revision++;
+  reset('No frames to display.');
+  const value = trace.value, rawPrefix = project.value.trim();
+  if (value.length > limit || encoder.encode(value).length > limit)
+    return status('input-status','Trace exceeds 256 KiB. Shorten it and inspect again.',true);
+  const prefix = rawPrefix ? pathInfo(rawPrefix,true) : null;
+  if (rawPrefix && (!prefix || !prefix.absolute))
+    return status('input-status','Enter an absolute project directory without hidden or parent components.',true);
+  filterNote(rawPrefix,true);
+  const lines = value.split(/\r\n|\n|\r/);
+  const unique = new Map();
+  let valid = 0, matched = 0;
+  for (let i = 0; i < lines.length; i++) {
+    const header = /^\s*File "([^"]+)", line (\d+)(?:, in (.+?))?\s*$/.exec(lines[i]);
+    if (!header) continue;
+    const [,path,lineText,symbol = ''] = header;
+    const info = pathInfo(path), line = Number(lineText);
+    if (!info || !Number.isSafeInteger(line) || line < 1) continue;
+    valid++;
+    if (prefix && (info.root !== prefix.root || info.parts.length <= prefix.parts.length ||
+        !prefix.parts.every((part,j) => part === info.parts[j]))) continue;
+    matched++;
+    const key = JSON.stringify([info.root,info.parts,line,symbol]);
+    const next = lines[i+1] || '';
+    const source = /^(?: {4}|\t)\S.*$/.test(next) && !/^\s*(?:File "|[\^~]+\s*$|\[Previous line repeated )/.test(next)
+      ? next.replace(/^(?: {4}|\t)/,'') : null;
+    const previous = unique.get(key);
+    if (previous) {
+      if (previous.source === null) previous.source = source;
+    } else unique.set(key,{path,line,symbol,source});
+  }
+  frames = Array.from(unique.values()).slice(0,64);
+  if (!frames.length) {
+    const message = valid && prefix ? 'No frames match the project prefix.' : 'No eligible Python frames found.';
+    $('results').replaceChildren(node('p',message,'empty'));
+    return status('input-status',message + (valid ? ` ${valid} eligible before filtering.` : ' Check for a File entry with a .py path and positive line number.'));
+  }
+  $('results').replaceChildren();
+  frames.forEach((frame,i) => {
+    const btn = node('button',undefined,'frame');
+    btn.type = 'button';
+    const leaf = frame.path.split(/[\\/]/).pop();
+    btn.append(node('span',String(i+1).padStart(2,'0'),'idx'),node('span',frame.symbol || leaf,'symbol'),node('span',leaf+':'+frame.line,'loc'));
+    btn.setAttribute('aria-label',`Frame ${i+1}, ${frame.symbol || 'symbol unavailable'}, ${frame.path}, line ${frame.line}`);
+    btn.addEventListener('click',() => choose(i));
+    $('results').append(btn);
+  });
+  $('count').textContent = frames.length + (frames.length === 1 ? ' frame' : ' frames');
+  choose(0);
+  status('input-status',`${matched} of ${valid} eligible entries matched · ${unique.size} unique` +
+    (unique.size > 64 ? ' · Showing the first 64.' : '.'));
+}
+function dirty() {
+  revision++;
+  reset('Inspect the current input to list its frames.');
+  status('input-status','');
+}
+trace.addEventListener('input',() => { exampleState(null); dirty(); });
+project.addEventListener('input',dirty);
+$('inspect').addEventListener('click',inspect);
+trace.addEventListener('keydown',event => {
+  if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') {
+    event.preventDefault(); inspect();
+  }
+});
+for (const [key,value] of Object.entries(examples)) {
+  $(key).addEventListener('click',() => {
+    trace.value = value; exampleState(key); inspect();
+  });
+}
+$('clear').addEventListener('click',() => {
+  trace.value = ''; project.value = ''; $('upload').value = '';
+  exampleState(null); dirty(); status('input-status','Input and results cleared.'); trace.focus();
+});
+$('upload').addEventListener('change',async event => {
+  const file = event.target.files[0];
+  event.target.value = '';
+  if (!file) return;
+  const ticket = ++revision;
+  if (file.size > limit) return status('input-status','File exceeds 256 KiB. Current input was retained.',true);
+  try {
+    const data = await file.arrayBuffer();
+    if (ticket !== revision) return;
+    const decoded = new TextDecoder('utf-8',{fatal:true}).decode(data);
+    if (encoder.encode(decoded).length > limit) throw new Error();
+    trace.value = decoded; exampleState(null); dirty();
+    status('input-status','File loaded locally. Select Inspect to list frames.');
+  } catch {
+    if (ticket === revision) status('input-status','Could not read this file as UTF-8 text. Current input was retained.',true);
+  }
+});
+$('copy-frame').addEventListener('click',async () => {
+  const frame = frames[selected];
+  if (!frame) return;
+  const ticket = ++copyVersion, location = `${frame.path}:${frame.line}`;
+  try {
+    await navigator.clipboard.writeText(location);
+    if (ticket === copyVersion) status('copy-status','Copied ' + location);
+  } catch {
+    if (ticket === copyVersion) status('copy-status','Clipboard unavailable. Copy manually: ' + location,true);
+  }
+});
+reset('Inspect a traceback or choose a synthetic example.');
+</script>
+</body>
+</html>
