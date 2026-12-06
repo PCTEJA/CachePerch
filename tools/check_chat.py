@@ -47,8 +47,10 @@ def main():
          "--model", str(args.model.resolve()), "--threads", "2", "--ctx", "1024",
          "--max-tokens", "96", "--stats"],
         input="\n".join([FIRST, FOLLOW, "/reset", FIRST, "/exit", ""]),
-        capture_output=True, encoding="utf8", env=env, timeout=240, check=True,
+        capture_output=True, encoding="utf8", env=env, timeout=240,
     )
+    if run.returncode:
+        raise RuntimeError(f"Chat exited {run.returncode}: {run.stderr.strip()[-4000:]}")
     stats = [json.loads(line) for line in run.stderr.splitlines() if line.startswith("{")]
     turns = [x.strip() for x in re.split(r"(?m)^(?:> )+", run.stdout) if x.strip()]
     if len(turns) != 3 or len(stats) != 3:

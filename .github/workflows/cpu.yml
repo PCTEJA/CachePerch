@@ -57,18 +57,26 @@ jobs:
         if: github.event_name == 'workflow_dispatch' && inputs.checkpoint
         run: |
           set -euo pipefail
-          image=python:3.12-slim-trixie
-          docker pull "$image"
-          docker image inspect "$image" --format '{{json .RepoDigests}}' > evidence-ci/container-image.json
+          base=ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
+          image=cacheperch-cpu-check
+          docker build --build-arg "BASE=$base" -t "$image" - <<'DOCKERFILE'
+          ARG BASE
+          FROM ${BASE}
+          RUN apt-get update && apt-get install -y --no-install-recommends python3 libgomp1 && rm -rf /var/lib/apt/lists/*
+          DOCKERFILE
+          printf '%s\n' "$base" > evidence-ci/container-base.txt
+          docker image inspect "$image" --format '{{.Id}}' > evidence-ci/container-image.txt
           docker run --rm --network=none --memory=1g --memory-swap=1g --user "$(id -u):$(id -g)" \
             -e PYTHONDONTWRITEBYTECODE=1 -v "$PWD:/checkout:ro" -v "$TEST_MODEL:/checkpoint.gguf:ro" \
             -v "$PWD/evidence-ci:/evidence" "$image" sh -ec '
               cat /sys/fs/cgroup/memory.max > /evidence/memory.max
               test "$(cat /evidence/memory.max)" = 1073741824
-              python /checkout/tools/check_chat.py --bin-dir /checkout/build --model /checkpoint.gguf --out /evidence/chat.json
-              cat /sys/fs/cgroup/memory.peak > /evidence/memory.peak
-              cat /sys/fs/cgroup/memory.events > /evidence/memory.events
-              grep -Eq "^oom_kill 0$" /evidence/memory.events
+              trap "cat /sys/fs/cgroup/memory.peak > /evidence/memory.peak; cat /sys/fs/cgroup/memory.events > /evidence/memory.events" EXIT
+              ldd /checkout/build/qwen36 > /evidence/runtime-libs.txt
+              if grep -q "not found" /evidence/runtime-libs.txt; then cat /evidence/runtime-libs.txt; exit 1; fi
+              dpkg-query -W python3 libgomp1 > /evidence/container-packages.txt
+              python3 /checkout/tools/check_chat.py --bin-dir /checkout/build --model /checkpoint.gguf --out /evidence/chat.json
+              grep -Eq "^oom_kill 0$" /sys/fs/cgroup/memory.events
             '
       - name: Benchmark stock and grouped on the portable build
         if: github.event_name == 'workflow_dispatch' && inputs.portable_benchmark && matrix.native == 'OFF'
