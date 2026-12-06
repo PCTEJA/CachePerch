@@ -16,7 +16,8 @@ import sys
 import tempfile
 import time
 
-from context import MAX_ATTACHMENT_BYTES, headroom_transform, prepare
+from context import headroom_transform, prepare
+from lookup import read_utf8
 
 LOCK = json.loads(Path(__file__).with_name("qwen4-model.json").read_text(encoding="utf-8"))
 
@@ -51,6 +52,61 @@ def check_server(binary):
     if (not version or int(version[1]) != LOCK["server_build"]
             or not LOCK["server_revision"].startswith(version[2])):
         raise ValueError(f"Expected official llama.cpp build {LOCK['server_build']}.")
+
+
+def load_questions(path):
+    from context import _decode
+    questions, ids = [], set()
+    for line in read_utf8(path).split("\n"):
+        if not line.strip():
+            continue
+        item = _decode(line)
+        if (not isinstance(item, dict) or set(item) != {"id", "question"}
+                or any(type(item[k]) is not str or not item[k].strip() for k in item)
+                or item["id"] in ids):
+            raise ValueError("Expected unique string ids and nonempty questions in JSONL.")
+        ids.add(item["id"])
+        questions.append((item["id"], item["question"]))
+    if not 1 <= len(questions) <= 1024:
+        raise ValueError("Use between 1 and 1024 batch questions.")
+    return questions
+
+
+def prepare_attachment(original, mode):
+    start = time.perf_counter()
+    if mode == "headroom":
+        os.environ["HEADROOM_TELEMETRY_DISABLED"] = "1"
+        os.environ["HF_HUB_OFFLINE"] = "1"
+        attachment, changed = prepare(original, headroom_transform())
+    else:
+        attachment, changed = original, 0
+    return attachment, {"compression_s": time.perf_counter() - start,
+                        "compressed_blocks": changed,
+                        "original_context_bytes": len(original.encode("utf-8")),
+                        "sent_context_bytes": len(attachment.encode("utf-8"))}
+
+
+def run_batch(runner, questions, attachment, cap):
+    failed = False
+    for ident, question in questions:
+        if failed:
+            yield {"id": ident, "status": "unrun"}
+            continue
+        answer = []
+        try:
+            metrics = runner.ask(question, attachment, cap, answer.append)
+            yield {"id": ident, "status": "ok" if metrics["finish_reason"] == "stop"
+                   else "nonstop_finish", "answer": "".join(answer), "metrics": metrics}
+        except ContextOverflow:
+            yield {"id": ident, "status": "context_overflow"}
+        except (OSError, HTTPException, ValueError, RuntimeError) as exc:
+            failed = True
+            yield {"id": ident, "status": "timeout" if isinstance(exc, TimeoutError)
+                   else "worker_error"}
+
+
+class ContextOverflow(ValueError):
+    pass
 
 
 class LocalServer(AbstractContextManager):
@@ -131,8 +187,11 @@ class LocalServer(AbstractContextManager):
             conn.request("POST", "/v1/chat/completions", json.dumps(request), self.headers())
             response = conn.getresponse()
             if response.status != 200:
-                raise RuntimeError(f"llama-server returned HTTP {response.status}: "
-                                   + response.read(4096).decode(errors="replace"))
+                details = response.read(4096).decode(errors="replace")
+                if (response.status in (400, 413) and any(term in details.lower() for term in
+                        ("context size", "context length", "context window", "context_length_exceeded"))):
+                    raise ContextOverflow("Prompt and output do not fit the execution context.")
+                raise RuntimeError(f"llama-server returned HTTP {response.status}: {details}")
             while line := response.readline(2 * 1024 * 1024):
                 now = time.perf_counter()
                 if now - start > self.timeout:
@@ -173,7 +232,9 @@ def main():
     p.add_argument("--model-dir", type=Path, required=True)
     p.add_argument("--verify", action="store_true", help="Verify all shard hashes and exit.")
     p.add_argument("--llama-server", type=Path)
-    p.add_argument("--question")
+    form = p.add_mutually_exclusive_group()
+    form.add_argument("--question")
+    form.add_argument("--questions", type=Path, help="JSONL batch; each row has id and question.")
     p.add_argument("--attachment", type=Path, help="Optional UTF-8 external context file.")
     p.add_argument("--compress", choices=("off", "headroom"), default="off")
     p.add_argument("--threads", type=int, default=2)
@@ -191,7 +252,7 @@ def main():
             p.exit(1, f"{e}\n")
         print("All pinned Qwen4 shards match SHA-256.")
         return
-    if (not args.llama_server or not args.question or not 1 <= args.threads <= 64
+    if (not args.llama_server or not (args.question or args.questions) or not 1 <= args.threads <= 64
             or not 256 <= args.ctx <= 32768 or not 1 <= args.max_tokens < args.ctx
             or not 0 < args.timeout <= 86400
             or (args.preverified_cold_trial and not args.stats)
@@ -201,30 +262,30 @@ def main():
         model = model_path(args.model_dir, verify=args.stats and not args.preverified_cold_trial)
         server = args.llama_server.resolve(strict=True)
         check_server(server)
-        original = ""
-        if args.attachment:
-            with args.attachment.open("rb") as source:
-                raw = source.read(MAX_ATTACHMENT_BYTES + 1)
-            if len(raw) > MAX_ATTACHMENT_BYTES:
-                raise ValueError("External attachment exceeds 8 MiB.")
-            original = raw.decode("utf-8")
+        questions = load_questions(args.questions) if args.questions else None
+        begun = time.perf_counter()
+        original = read_utf8(args.attachment) if args.attachment else ""
+        attachment_read_s = time.perf_counter() - begun
         with LocalServer(server, model, args.threads, args.ctx, args.timeout) as runner:
-            t0 = time.perf_counter()
-            if args.compress == "headroom":
-                os.environ["HEADROOM_TELEMETRY_DISABLED"] = "1"
-                os.environ["HF_HUB_OFFLINE"] = "1"
-                attachment, changed = prepare(original, headroom_transform())
-            else:
-                attachment, changed = original, 0
-            elapsed = time.perf_counter() - t0
+            attachment, prep = prepare_attachment(original, args.compress)
+            if questions is not None:
+                ok = True
+                for record in run_batch(runner, questions, attachment, args.max_tokens):
+                    ok = record["status"] == "ok" and ok
+                    print(json.dumps(record), flush=True)
+                if args.stats:
+                    print(json.dumps(dict(prep, attachment_read_s=attachment_read_s,
+                                          server_load_s=runner.load_s, requests=len(questions),
+                                          shards_rehashed=not args.preverified_cold_trial,
+                                          batch_s=time.perf_counter() - begun)), file=sys.stderr)
+                return 0 if ok else 2
             buffered = []
             emit = buffered.append if args.stats else lambda piece: print(piece, end="", flush=True)
-            stats = runner.ask(args.question, attachment, args.max_tokens, emit, elapsed)
+            stats = runner.ask(args.question, attachment, args.max_tokens, emit, prep["compression_s"])
         print("".join(buffered))
         if args.stats:
-            stats.update(shards_rehashed=not args.preverified_cold_trial,
-                         compressed_blocks=changed, original_context_bytes=len(original.encode("utf-8")),
-                         sent_context_bytes=len(attachment.encode("utf-8")))
+            stats.update(prep, shards_rehashed=not args.preverified_cold_trial,
+                         attachment_read_s=attachment_read_s)
             print(json.dumps(stats), file=sys.stderr)
     except (OSError, ValueError, RuntimeError, HTTPException, ImportError,
             subprocess.SubprocessError) as error:
@@ -232,4 +293,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

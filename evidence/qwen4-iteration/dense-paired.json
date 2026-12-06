@@ -1,0 +1,310 @@
+{
+  "quality_gate": "failed",
+  "timing_gate": "blocked_by_quality",
+  "measurements": {
+    "off": {
+      "correct": 0,
+      "total": 4,
+      "received": 4,
+      "timed": 4,
+      "median_ttft_s": 4.917051043999891,
+      "p95_ttft_s": 5.757031293999717
+    },
+    "headroom": {
+      "correct": 0,
+      "total": 4,
+      "received": 4,
+      "timed": 4,
+      "median_ttft_s": 1.9201068949998898,
+      "p95_ttft_s": 2.0727961639995556
+    }
+  },
+  "trials": [
+    {
+      "pair": 1,
+      "mode": "off",
+      "batch_request_s": 12.059130702999937,
+      "process_read_bytes": 0,
+      "process_peak_rss_kib": 1037972,
+      "preparation": {
+        "compression_s": 4.4999978854320943e-07,
+        "compressed_blocks": 0,
+        "original_context_bytes": 3365,
+        "sent_context_bytes": 3365
+      },
+      "records": [
+        {
+          "id": "rare-status",
+          "status": "ok",
+          "answer": "```json\n{\n  \"answer\": \"F-3\",\n  \"record_id\": \"F-03\"\n}\n```",
+          "metrics": {
+            "server_load_s": 1.3660938789998909,
+            "compression_s": 0,
+            "request_ttft_s": 4.8840473459999885,
+            "ready_to_first_text_s": 4.8840473459999885,
+            "request_s": 5.863820187999863,
+            "prompt_tokens": 883,
+            "generated_tokens": 27,
+            "finish_reason": "stop",
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 883,
+              "prompt_ms": 4880.786,
+              "prompt_per_token_ms": 5.5275039637599095,
+              "prompt_per_second": 180.91348401671368,
+              "predicted_n": 27,
+              "predicted_ms": 979.686,
+              "predicted_per_token_ms": 37.68023076923077,
+              "predicted_per_second": 26.539115594180178
+            }
+          },
+          "correct": false
+        },
+        {
+          "id": "last-record",
+          "status": "ok",
+          "answer": "```json\n{\n  \"answer\": \"F-19 has a scheduled_status of open\",\n  \"record_id\": \"F-19\"\n}\n```",
+          "metrics": {
+            "server_load_s": 1.3660938789998909,
+            "compression_s": 0,
+            "request_ttft_s": 4.880496747000052,
+            "ready_to_first_text_s": 4.880496747000052,
+            "request_s": 6.194997233999857,
+            "prompt_tokens": 883,
+            "generated_tokens": 34,
+            "finish_reason": "stop",
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 883,
+              "prompt_ms": 4804.565,
+              "prompt_per_token_ms": 5.441183465458663,
+              "prompt_per_second": 183.78354752199212,
+              "predicted_n": 34,
+              "predicted_ms": 1314.168,
+              "predicted_per_token_ms": 39.82327272727272,
+              "predicted_per_second": 25.11094471939661
+            }
+          },
+          "correct": false
+        }
+      ]
+    },
+    {
+      "pair": 1,
+      "mode": "headroom",
+      "batch_request_s": 5.255323499000042,
+      "process_read_bytes": 0,
+      "process_peak_rss_kib": 1182376,
+      "preparation": {
+        "compression_s": 0.17243764999966515,
+        "compressed_blocks": 1,
+        "original_context_bytes": 3365,
+        "sent_context_bytes": 1142
+      },
+      "records": [
+        {
+          "id": "rare-status",
+          "status": "ok",
+          "answer": "```json\n{\n  \"answer\": \"The scheduled_status of facility F-03 is closed.\",\n  \"record_id\": \"Documentation Operations,F-03\"\n}\n```",
+          "metrics": {
+            "server_load_s": 1.3660938789998909,
+            "compression_s": 0,
+            "request_ttft_s": 1.805261635000079,
+            "ready_to_first_text_s": 1.805261635000079,
+            "request_s": 2.8921451040000647,
+            "prompt_tokens": 335,
+            "generated_tokens": 37,
+            "finish_reason": "stop",
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 335,
+              "prompt_ms": 1752.812,
+              "prompt_per_token_ms": 5.232274626865672,
+              "prompt_per_second": 191.12146653491646,
+              "predicted_n": 37,
+              "predicted_ms": 1086.556,
+              "predicted_per_token_ms": 30.182111111111112,
+              "predicted_per_second": 33.13220855620879
+            }
+          },
+          "correct": false
+        },
+        {
+          "id": "last-record",
+          "status": "ok",
+          "answer": "```json\n{\n  \"answer\": \"open\",\n  \"record_id\": \"F-19\"\n}\n```",
+          "metrics": {
+            "server_load_s": 1.3660938789998909,
+            "compression_s": 0,
+            "request_ttft_s": 1.687777332999758,
+            "ready_to_first_text_s": 1.687777332999758,
+            "request_s": 2.362892663999901,
+            "prompt_tokens": 335,
+            "generated_tokens": 25,
+            "finish_reason": "stop",
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 335,
+              "prompt_ms": 1661.902,
+              "prompt_per_token_ms": 4.960901492537314,
+              "prompt_per_second": 201.576266229898,
+              "predicted_n": 25,
+              "predicted_ms": 674.923,
+              "predicted_per_token_ms": 28.121791666666667,
+              "predicted_per_second": 35.55961198536722
+            }
+          },
+          "correct": false
+        }
+      ]
+    },
+    {
+      "pair": 2,
+      "mode": "headroom",
+      "batch_request_s": 5.566144581999652,
+      "process_read_bytes": 0,
+      "process_peak_rss_kib": 1222188,
+      "preparation": {
+        "compression_s": 0.17243764999966515,
+        "compressed_blocks": 1,
+        "original_context_bytes": 3365,
+        "sent_context_bytes": 1142
+      },
+      "records": [
+        {
+          "id": "rare-status",
+          "status": "ok",
+          "answer": "```json\n{\n  \"answer\": \"The scheduled_status of facility F-03 is closed.\",\n  \"record_id\": \"Documentation Operations,F-03\"\n}\n```",
+          "metrics": {
+            "server_load_s": 1.3660938789998909,
+            "compression_s": 0,
+            "request_ttft_s": 1.986577338999723,
+            "ready_to_first_text_s": 1.986577338999723,
+            "request_s": 3.047299441999712,
+            "prompt_tokens": 335,
+            "generated_tokens": 37,
+            "finish_reason": "stop",
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 335,
+              "prompt_ms": 1954.177,
+              "prompt_per_token_ms": 5.8333641791044775,
+              "prompt_per_second": 171.42766494539643,
+              "predicted_n": 37,
+              "predicted_ms": 1060.461,
+              "predicted_per_token_ms": 29.457250000000002,
+              "predicted_per_second": 33.947500190954685
+            }
+          },
+          "correct": false
+        },
+        {
+          "id": "last-record",
+          "status": "ok",
+          "answer": "```json\n{\n  \"answer\": \"open\",\n  \"record_id\": \"F-19\"\n}\n```",
+          "metrics": {
+            "server_load_s": 1.3660938789998909,
+            "compression_s": 0,
+            "request_ttft_s": 1.8625145050000356,
+            "ready_to_first_text_s": 1.8625145050000356,
+            "request_s": 2.518636330999925,
+            "prompt_tokens": 335,
+            "generated_tokens": 25,
+            "finish_reason": "stop",
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 335,
+              "prompt_ms": 1838.96,
+              "prompt_per_token_ms": 5.489432835820896,
+              "prompt_per_second": 182.168182015922,
+              "predicted_n": 25,
+              "predicted_ms": 656.158,
+              "predicted_per_token_ms": 27.339916666666667,
+              "predicted_per_second": 36.576556256267544
+            }
+          },
+          "correct": false
+        }
+      ]
+    },
+    {
+      "pair": 2,
+      "mode": "off",
+      "batch_request_s": 13.079987431000063,
+      "process_read_bytes": 0,
+      "process_peak_rss_kib": 1222600,
+      "preparation": {
+        "compression_s": 4.4999978854320943e-07,
+        "compressed_blocks": 0,
+        "original_context_bytes": 3365,
+        "sent_context_bytes": 3365
+      },
+      "records": [
+        {
+          "id": "rare-status",
+          "status": "ok",
+          "answer": "```json\n{\n  \"answer\": \"F-3\",\n  \"record_id\": \"F-03\"\n}\n```",
+          "metrics": {
+            "server_load_s": 1.3660938789998909,
+            "compression_s": 0,
+            "request_ttft_s": 5.757031068999822,
+            "ready_to_first_text_s": 5.757031068999822,
+            "request_s": 6.829688279999573,
+            "prompt_tokens": 883,
+            "generated_tokens": 27,
+            "finish_reason": "stop",
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 883,
+              "prompt_ms": 5725.964,
+              "prompt_per_token_ms": 6.484670441676104,
+              "prompt_per_second": 154.20984134723864,
+              "predicted_n": 27,
+              "predicted_ms": 1073.63,
+              "predicted_per_token_ms": 41.29346153846154,
+              "predicted_per_second": 24.216908990993172
+            }
+          },
+          "correct": false
+        },
+        {
+          "id": "last-record",
+          "status": "ok",
+          "answer": "```json\n{\n  \"answer\": \"F-19 has a scheduled_status of open\",\n  \"record_id\": \"F-19\"\n}\n```",
+          "metrics": {
+            "server_load_s": 1.3660938789998909,
+            "compression_s": 0,
+            "request_ttft_s": 4.950054292000004,
+            "ready_to_first_text_s": 4.950054292000004,
+            "request_s": 6.2494006369997805,
+            "prompt_tokens": 883,
+            "generated_tokens": 34,
+            "finish_reason": "stop",
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 883,
+              "prompt_ms": 4806.236,
+              "prompt_per_token_ms": 5.443075877689694,
+              "prompt_per_second": 183.71965088688947,
+              "predicted_n": 34,
+              "predicted_ms": 1300.017,
+              "predicted_per_token_ms": 39.39445454545455,
+              "predicted_per_second": 25.384283436293522
+            }
+          },
+          "correct": false
+        }
+      ]
+    }
+  ],
+  "profile": "qwen3-dense-smoke",
+  "server_load_s": 1.3660938789998909,
+  "seed": 1,
+  "threads": 2,
+  "ctx": 2048,
+  "output_cap": 48,
+  "cache_state": "resident-server/os-cache-uncontrolled",
+  "prompt_cache": false,
+  "attachment_sha256": "456b7f39108b09a9358eb4f48b76271e044c9c78891f6f4b18f199565a667ab5",
+  "suite_sha256": "c2588546ad054d6f7e6fbf352ee1c9e67a51ebb66e234b54697cb8a09a95b911"
+}

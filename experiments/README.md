@@ -67,6 +67,27 @@ attachment file is never modified. Lossless records do **not** guarantee
 equivalent model answers. Arbitrary prose, code, chat history and system
 prompts are deliberately not transformed.
 
+## Exact lookup and resident batches
+
+For a known record ID and field, use exact lookup instead of asking an LLM:
+
+    python experiments/lookup.py evidence/qwen4-iteration/records.json \
+      --key facility_identifier --id-json '"F-03"' --field scheduled_status --type string
+
+It returns the typed original value and zero-based row number without loading
+weights. Missing, ambiguous, malformed and wrong-type inputs return a
+structured error and a nonzero exit. It does not interpret natural language.
+
+For independent generative questions, replace `--question` with
+`--questions prompts.jsonl` (each line is `{"id":"one","question":"..." }`).
+The server is started once, the attachment prepared once, and each question
+gets a fresh context with prompt caching disabled. Output is one JSON object
+per ID. A context overflow is isolated to that question; a broken worker
+marks remaining requests unrun.
+
+[Architecture and promotion gates](PLAN.md) ·
+[Reproducible paired quality and latency checks](../evidence/qwen4-iteration/README.md).
+
 ## Measure before promoting it
 
 - Run matched `--compress off` and `--compress headroom` trials with the

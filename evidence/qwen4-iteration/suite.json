@@ -1,0 +1,18 @@
+[
+  {
+    "id": "rare-status",
+    "question": "What is the scheduled_status of facility F-03? Give the status and cite its facility_identifier.",
+    "expected": {
+      "answer": "closed",
+      "record_id": "F-03"
+    }
+  },
+  {
+    "id": "last-record",
+    "question": "What is the scheduled_status of facility F-19? Give the status and cite its facility_identifier.",
+    "expected": {
+      "answer": "open",
+      "record_id": "F-19"
+    }
+  }
+]

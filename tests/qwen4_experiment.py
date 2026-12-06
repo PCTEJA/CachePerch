@@ -11,9 +11,71 @@ from unittest.mock import Mock, patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "experiments"))
 import context
 import qwen4_cpu as cpu
+from lookup import LookupError, encode, exact_lookup
+from benchmark import score, summarize
 
 
 class TestExperiment(unittest.TestCase):
+    def test_exact_lookup_does_not_coerce_type_or_round(self):
+        rows = ('[{"id":"001","answer":"zero"},{"id":"1","answer":"text"},'
+                '{"id":1,"answer":9007199254740993456789},{"id":true,"answer":null},'
+                '{"id":"float","answer":0.123456789012345678901}]')
+        cases = [('"001"', '"zero"'), ('"1"', '"text"'), ('1', '9007199254740993456789'),
+                 ('true', 'null'), ('"float"', '0.123456789012345678901')]
+        for needle, answer in cases:
+            self.assertEqual(encode(exact_lookup(rows, "id", needle, "answer")["value"]), answer)
+        for needle, code in [('1.0', 'unsupported_key_type'), ('2', 'record_not_found')]:
+            with self.assertRaisesRegex(LookupError, code):
+                exact_lookup(rows, "id", needle, "answer")
+        with self.assertRaisesRegex(LookupError, 'field_type_mismatch'):
+            exact_lookup(rows, "id", '"float"', "answer", "integer")
+
+    def test_exact_lookup_abstains_on_bad_tail_or_ambiguous_id(self):
+        for source, expected in [('[{"id":1,"x":"a"},{} trailing]', 'invalid_json'),
+                                 ('[{"id":1,"x":"a"},{"id":1}]','ambiguous_key'),
+                                 ('[{"id":1,"id":2}]','invalid_json'),
+                                 ('[{"id":1}]','field_not_found')]:
+            with self.assertRaisesRegex(LookupError, expected):
+                exact_lookup(source, "id", "1", "x")
+
+    def test_batch_overflow_keeps_worker_and_timeout_stops_batch(self):
+        runner = Mock()
+        def ask(question, attachment, cap, emit):
+            self.assertEqual(attachment, 'fixed context')
+            if question == 'long':
+                raise cpu.ContextOverflow('overflow')
+            if question == 'hang':
+                raise TimeoutError('timeout')
+            emit(question)
+            return {"finish_reason": "stop"}
+        runner.ask.side_effect = ask
+        result = list(cpu.run_batch(runner, [('1','long'), ('2','go'), ('3','hang'), ('4','skip')],
+                                    'fixed context', 16))
+        self.assertEqual([r['status'] for r in result], ['context_overflow', 'ok', 'timeout', 'unrun'])
+        self.assertEqual(result[1]['answer'], 'go')
+        self.assertEqual(runner.ask.call_count, 3)
+
+    def test_benchmark_never_promotes_an_incorrect_faster_answer(self):
+        gold = context._decode('{"answer":1,"record_id":"F"}')
+        wrong = {"status":"ok","answer":'{"answer":true,"record_id":"F"}'}
+        self.assertFalse(score(wrong, gold))
+        self.assertTrue(score(dict(wrong, answer='{"record_id":"F","answer":1}'), gold))
+        self.assertFalse(score(dict(wrong, status='nonstop_finish',
+                                    answer='{"record_id":"F","answer":1}'), gold))
+        trials = [{"mode":mode, "pair":1,
+                   "records":[{"id":"id", "correct":correct, "metrics":{"request_ttft_s":ttft}}],
+                   "preparation":{"compression_s":0.01}}
+                  for mode, correct, ttft in [('off',True,2), ('headroom',False,1)]]
+        self.assertEqual(summarize(trials, ['id'], 1)['timing_gate'], 'blocked_by_quality')
+        trials[1]['records'][0]['correct'] = True
+        self.assertEqual(summarize(trials, ['id'], 1)['timing_gate'], 'eligible_for_followup')
+        trials[1]['records'][0]['metrics']['request_ttft_s'] = float('nan')
+        self.assertEqual(summarize(trials, ['id'], 1)['timing_gate'], 'incomplete_timing')
+        self.assertEqual(summarize(trials[:1], ['id'], 1)['quality_gate'], 'failed')
+        self.assertEqual(summarize(trials + trials[:1], ['id'], 1)['quality_gate'], 'failed')
+        self.assertTrue(score(dict(wrong, answer='{"answer":{"b":2,"a":1},"record_id":"F"}'),
+                              context._decode('{"answer":{"a":1,"b":2},"record_id":"F"}')))
+
     def test_context_preserves_records_and_order(self):
         rows = [{"case_identifier": i, "region_name": "東京"} for i in range(80)]
         source = json.dumps(rows, ensure_ascii=False, indent=2)

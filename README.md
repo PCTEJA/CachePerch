@@ -18,7 +18,7 @@ CachePerch runs a pinned **Qwen3-0.6B Q4_0 GGUF** on an **x86‑64 CPU** using t
 
 > **中文简介**：CachePerch 是一个面向 x86‑64 CPU 的本地推理项目。下载模型并完成构建后，即可离线运行 Qwen3-0.6B，进行流式、多轮对话。[查看简体中文快速入门 →](README.zh-CN.md)
 
-**Experimental:** [Qwen4 + Headroom on CPU](experiments/README.md) is a separate opt-in path. The default remains the verified Colibri/Qwen3-0.6B build.
+**Primary development:** [Qwen4 + Headroom on CPU](experiments/README.md) · [Architecture and gates](experiments/PLAN.md). Full Qwen4 inference is not yet validated. For the released Colibri/Qwen3-0.6B build, use the [stable Qwen3 branch](https://github.com/PCTEJA/CachePerch/tree/cacheperch/qwen3-cpu) or [v0.3.0](https://github.com/PCTEJA/CachePerch/releases/tag/v0.3.0). The C build and original client below still run Qwen3.
 
 ## Quickstart
 

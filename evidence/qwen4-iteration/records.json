@@ -1,0 +1,122 @@
+[
+  {
+    "facility_identifier": "F-00",
+    "scheduled_status": "open",
+    "division_name": "Documentation Operations",
+    "verification_method": "manual review"
+  },
+  {
+    "facility_identifier": "F-01",
+    "scheduled_status": "open",
+    "division_name": "Documentation Operations",
+    "verification_method": "manual review"
+  },
+  {
+    "facility_identifier": "F-02",
+    "scheduled_status": "open",
+    "division_name": "Documentation Operations",
+    "verification_method": "manual review"
+  },
+  {
+    "facility_identifier": "F-03",
+    "scheduled_status": "closed",
+    "division_name": "Documentation Operations",
+    "verification_method": "manual review"
+  },
+  {
+    "facility_identifier": "F-04",
+    "scheduled_status": "open",
+    "division_name": "Documentation Operations",
+    "verification_method": "manual review"
+  },
+  {
+    "facility_identifier": "F-05",
+    "scheduled_status": "open",
+    "division_name": "Documentation Operations",
+    "verification_method": "manual review"
+  },
+  {
+    "facility_identifier": "F-06",
+    "scheduled_status": "open",
+    "division_name": "Documentation Operations",
+    "verification_method": "manual review"
+  },
+  {
+    "facility_identifier": "F-07",
+    "scheduled_status": "open",
+    "division_name": "Documentation Operations",
+    "verification_method": "manual review"
+  },
+  {
+    "facility_identifier": "F-08",
+    "scheduled_status": "open",
+    "division_name": "Documentation Operations",
+    "verification_method": "manual review"
+  },
+  {
+    "facility_identifier": "F-09",
+    "scheduled_status": "open",
+    "division_name": "Documentation Operations",
+    "verification_method": "manual review"
+  },
+  {
+    "facility_identifier": "F-10",
+    "scheduled_status": "open",
+    "division_name": "Documentation Operations",
+    "verification_method": "manual review"
+  },
+  {
+    "facility_identifier": "F-11",
+    "scheduled_status": "open",
+    "division_name": "Documentation Operations",
+    "verification_method": "manual review"
+  },
+  {
+    "facility_identifier": "F-12",
+    "scheduled_status": "open",
+    "division_name": "Documentation Operations",
+    "verification_method": "manual review"
+  },
+  {
+    "facility_identifier": "F-13",
+    "scheduled_status": "open",
+    "division_name": "Documentation Operations",
+    "verification_method": "manual review"
+  },
+  {
+    "facility_identifier": "F-14",
+    "scheduled_status": "open",
+    "division_name": "Documentation Operations",
+    "verification_method": "manual review"
+  },
+  {
+    "facility_identifier": "F-15",
+    "scheduled_status": "open",
+    "division_name": "Documentation Operations",
+    "verification_method": "manual review"
+  },
+  {
+    "facility_identifier": "F-16",
+    "scheduled_status": "open",
+    "division_name": "Documentation Operations",
+    "verification_method": "manual review"
+  },
+  {
+    "facility_identifier": "F-17",
+    "scheduled_status": "open",
+    "division_name": "Documentation Operations",
+    "verification_method": "manual review"
+  },
+  {
+    "facility_identifier": "F-18",
+    "scheduled_status": "open",
+    "division_name": "Documentation Operations",
+    "verification_method": "manual review"
+  },
+  {
+    "facility_identifier": "F-19",
+    "scheduled_status": "open",
+    "division_name": "Documentation Operations",
+    "verification_method": "manual review"
+  }
+]
