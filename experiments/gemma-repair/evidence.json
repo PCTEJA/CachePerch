@@ -1,0 +1,294 @@
+{
+  "environment": {
+    "architecture": "Linux x86_64",
+    "host_cpu": "AMD EPYC 9V74",
+    "threads": 4,
+    "ipv4_nonloopback_routes": 0,
+    "ipv6_nonloopback_routes": 0
+  },
+  "model": {
+    "revision": "675cff42a74c774d6cb76f76d8eacb49b48c9b93",
+    "sha256": "fa401b55b07ee70a54c6dae3903c783a6e65064312529ea57175cb5f8dec6634",
+    "file_bytes": 3349516256
+  },
+  "runtime": "llama.cpp b13023 (7258196bf)",
+  "controls": {
+    "click": {
+      "before": 1,
+      "upstream_fix": 0
+    },
+    "pluggy": {
+      "before": 1,
+      "upstream_fix": 0
+    }
+  },
+  "patch_runs": [
+    {
+      "case": "pluggy",
+      "condition": "nearby",
+      "returncode": 0,
+      "wall_s": 7.875,
+      "max_rss_kib": 4580372,
+      "argv": [
+        "llama-completion",
+        "--offline",
+        "-m",
+        "gemma-4-E2B_q4_0-it.gguf",
+        "-ngl",
+        "0",
+        "-t",
+        "4",
+        "-tb",
+        "4",
+        "-c",
+        "4096",
+        "-no-cnv",
+        "--no-display-prompt",
+        "--temp",
+        "0",
+        "--seed",
+        "42",
+        "-n",
+        "640",
+        "--grammar-file",
+        "response.gbnf",
+        "-f",
+        "pluggy.nearby.formatted"
+      ],
+      "ipv4_route_count": 0,
+      "metrics": [
+        "sampling time =     131.78 ms",
+        "samplers time =       6.12 ms /  1020 tokens",
+        "load time =    1102.17 ms",
+        "prompt eval time =    3735.09 ms /   980 tokens (    3.81 ms per token,   262.38 tokens per second)",
+        "eval time =    2066.29 ms /    39 runs   (   52.98 ms per token,    18.87 tokens per second)",
+        "total time =    5941.02 ms /  1019 tokens",
+        "unaccounted time =       7.86 ms /   0.1 %      (total - sampling - prompt eval - eval) / (total)",
+        "graphs reused =         38",
+        "graph reallocs =          0    /     0        (same size) / (changed size)"
+      ],
+      "candidate": "rejected: returned original code unchanged",
+      "passing_patch": false
+    },
+    {
+      "case": "pluggy",
+      "condition": "handpicked",
+      "returncode": 0,
+      "wall_s": 8.237,
+      "max_rss_kib": 4580704,
+      "argv": [
+        "llama-completion",
+        "--offline",
+        "-m",
+        "gemma-4-E2B_q4_0-it.gguf",
+        "-ngl",
+        "0",
+        "-t",
+        "4",
+        "-tb",
+        "4",
+        "-c",
+        "4096",
+        "-no-cnv",
+        "--no-display-prompt",
+        "--temp",
+        "0",
+        "--seed",
+        "42",
+        "-n",
+        "640",
+        "--grammar-file",
+        "response.gbnf",
+        "-f",
+        "pluggy.handpicked.formatted"
+      ],
+      "ipv4_route_count": 0,
+      "metrics": [
+        "sampling time =     101.18 ms",
+        "samplers time =       4.51 ms /  1442 tokens",
+        "load time =     969.12 ms",
+        "prompt eval time =    4534.81 ms /  1409 tokens (    3.22 ms per token,   310.71 tokens per second)",
+        "eval time =    1691.36 ms /    32 runs   (   52.85 ms per token,    18.92 tokens per second)",
+        "total time =    6334.07 ms /  1441 tokens",
+        "unaccounted time =       6.72 ms /   0.1 %      (total - sampling - prompt eval - eval) / (total)",
+        "graphs reused =         31",
+        "graph reallocs =          0    /     0        (same size) / (changed size)"
+      ],
+      "candidate": "rejected: edit anchor has 2 matches",
+      "passing_patch": false
+    },
+    {
+      "case": "click",
+      "condition": "nearby",
+      "returncode": 0,
+      "wall_s": 11.052,
+      "max_rss_kib": 4578948,
+      "argv": [
+        "llama-completion",
+        "--offline",
+        "-m",
+        "gemma-4-E2B_q4_0-it.gguf",
+        "-ngl",
+        "0",
+        "-t",
+        "4",
+        "-tb",
+        "4",
+        "-c",
+        "4096",
+        "-no-cnv",
+        "--no-display-prompt",
+        "--temp",
+        "0",
+        "--seed",
+        "42",
+        "-n",
+        "640",
+        "--grammar-file",
+        "response.gbnf",
+        "-f",
+        "click.nearby.formatted"
+      ],
+      "ipv4_route_count": 0,
+      "metrics": [
+        "sampling time =      85.66 ms",
+        "samplers time =      14.14 ms /  1251 tokens",
+        "load time =     949.58 ms",
+        "prompt eval time =    3677.64 ms /  1139 tokens (    3.23 ms per token,   309.71 tokens per second)",
+        "eval time =    5537.22 ms /   111 runs   (   49.88 ms per token,    20.05 tokens per second)",
+        "total time =    9314.31 ms /  1250 tokens",
+        "unaccounted time =      13.80 ms /   0.1 %      (total - sampling - prompt eval - eval) / (total)",
+        "graphs reused =        110",
+        "graph reallocs =          0    /     0        (same size) / (changed size)"
+      ],
+      "candidate": "rejected: returned original code unchanged",
+      "passing_patch": false
+    },
+    {
+      "case": "click",
+      "condition": "handpicked",
+      "returncode": 0,
+      "wall_s": 12.573,
+      "max_rss_kib": 4580456,
+      "argv": [
+        "llama-completion",
+        "--offline",
+        "-m",
+        "gemma-4-E2B_q4_0-it.gguf",
+        "-ngl",
+        "0",
+        "-t",
+        "4",
+        "-tb",
+        "4",
+        "-c",
+        "4096",
+        "-no-cnv",
+        "--no-display-prompt",
+        "--temp",
+        "0",
+        "--seed",
+        "42",
+        "-n",
+        "640",
+        "--grammar-file",
+        "response.gbnf",
+        "-f",
+        "click.handpicked.formatted"
+      ],
+      "ipv4_route_count": 0,
+      "metrics": [
+        "sampling time =     134.85 ms",
+        "samplers time =       7.04 ms /  2600 tokens",
+        "load time =     898.66 ms",
+        "prompt eval time =    8121.00 ms /  2551 tokens (    3.18 ms per token,   314.12 tokens per second)",
+        "eval time =    2674.59 ms /    48 runs   (   55.72 ms per token,    17.95 tokens per second)",
+        "total time =   10939.30 ms /  2599 tokens",
+        "unaccounted time =       8.86 ms /   0.1 %      (total - sampling - prompt eval - eval) / (total)",
+        "graphs reused =         46",
+        "graph reallocs =          0    /     0        (same size) / (changed size)"
+      ],
+      "candidate": "rejected: Python syntax error at line 136",
+      "passing_patch": false
+    }
+  ],
+  "diagnosis_runs": [
+    {
+      "case": "pluggy",
+      "answer": "Here is the explanation of the regression based on the provided evidence:\n\n*   **Function Responsible:** `Result.get_result()` in `pluggy/src/pluggy/_result.py`.\n*   **Mechanism:** The function captures the stored exception (`self._exception`) and raises it using `exc.with_traceback(exc.__traceback__)`. When this method is called repeatedly (as seen in the loop), it recursively wraps the existing traceback with the current call's traceback, leading to the observed growth in traceback length.\n*   **Where to Look Next:** The maintainer should investigate the logic within `Result.get_result()` and how it handles exception propagation and traceback management, specifically focusing on the use of `exc.with_traceback()`.",
+      "returncode": 0,
+      "wall_s": 14.256,
+      "max_rss_kib": 4543032,
+      "root_cause_correct": true
+    },
+    {
+      "case": "click",
+      "answer": "Here is the analysis of the regression:\n\n*   **Function Responsible:** The `process` function decorated with `@cli.result_callback()` is responsible for iterating over the file handle and printing the input.\n*   **Mechanism:** The failure occurs because the file handle (`f`) passed to `process` is being read as a stream that immediately raises an `EOFError` when it runs out of input, which is then caught and re-raised as a `click.exceptions.Abort` (via `click.exceptions.Abort` being raised from `click.exceptions.EOFError`). This causes the `CliRunner` to exit with an error code, leading to the final `AssertionError`.\n*   **Where to Look Next:** The maintainer should investigate the interaction between `click.File(\"r\")` and how the `click.testing.CliRunner`",
+      "returncode": 0,
+      "wall_s": 18.873,
+      "max_rss_kib": 4543032,
+      "root_cause_correct": false
+    }
+  ],
+  "locator": {
+    "pluggy": [
+      {
+        "path": "src/pluggy/_result.py",
+        "line": 100,
+        "function": "get_result"
+      },
+      {
+        "path": "src/pluggy/_result.py",
+        "line": 62,
+        "function": "from_call"
+      }
+    ],
+    "click": [
+      {
+        "path": "src/click/testing.py",
+        "line": 132,
+        "function": "__next__"
+      },
+      {
+        "path": "src/click/core.py",
+        "line": 1383,
+        "function": "main"
+      },
+      {
+        "path": "src/click/core.py",
+        "line": 1829,
+        "function": "invoke"
+      },
+      {
+        "path": "src/click/core.py",
+        "line": 1819,
+        "function": "_process_result"
+      },
+      {
+        "path": "src/click/core.py",
+        "line": 814,
+        "function": "invoke"
+      },
+      {
+        "path": "src/click/testing.py",
+        "line": 134,
+        "function": "__next__"
+      },
+      {
+        "path": "src/click/core.py",
+        "line": 1396,
+        "function": "main"
+      },
+      {
+        "path": "src/click/testing.py",
+        "line": 505,
+        "function": "invoke"
+      },
+      {
+        "path": "src/click/core.py",
+        "line": 1426,
+        "function": "main"
+      }
+    ]
+  }
+}

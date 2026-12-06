@@ -1,0 +1,4 @@
+root ::= "{" ws "\"edits\"" ws ":" ws "[" ws (edit (ws "," ws edit)*)? ws "]" ws "}"
+edit ::= "{" ws "\"old\"" ws ":" ws string ws "," ws "\"new\"" ws ":" ws string ws "}"
+string ::= "\"" ([^"\\\x00-\x1f] | "\\" (["\\/bfnrt] | "u" [a-fA-F0-9] [a-fA-F0-9] [a-fA-F0-9] [a-fA-F0-9]))* "\""
+ws ::= [ \t\n\r]*
