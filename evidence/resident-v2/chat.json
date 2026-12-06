@@ -1,0 +1,29 @@
+{
+  "prompt": "What is the capital of Japan? Give only the city name. /no_think",
+  "answer": "<think>\n\n</think>\n\nTokyo",
+  "metrics": {
+    "load_s": 0.39194520004093647,
+    "request_s": 0.5041518000070937,
+    "accepted_s": 0.00021219998598098755,
+    "first_text_s": 0.3434521000017412,
+    "prompt_tokens": 25,
+    "generated_tokens": 6,
+    "engine_decode_tok_s": 37.31,
+    "engine_decode_s": 0.160815,
+    "chunk_gaps_s": [
+      0.02684489998500794,
+      0.02667620003921911,
+      0.027638699975796044,
+      0.026306600018870085,
+      0.026542400009930134
+    ],
+    "output_sha256": "ad22dc0c449b4bce2f74ec5f441cad38199f6e3c11d8206c0909e0f1e8c7f415",
+    "limited": false
+  },
+  "switches": [
+    "--group-projections",
+    "--heap-bpe"
+  ],
+  "engine_sha256": "49228d2c33d52a3a498d032c9250e623a5d84f7ff8482db13142e2b79863d3f0",
+  "model_sha256": "b7b25e3da47d2ed5dadb412377bf82f29414b379c87e6404e808dd29f1cf06bd"
+}

@@ -1,0 +1,48 @@
+name: CPU correctness
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      checkpoint:
+        description: Download and verify the pinned Qwen checkpoint
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  cpu:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        native: ['OFF', 'ON']
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Prepare optional model
+        if: github.event_name == 'workflow_dispatch' && inputs.checkpoint
+        run: |
+          curl --fail --location --retry 3 -o "$RUNNER_TEMP/model.gguf" 'https://huggingface.co/unsloth/Qwen3-0.6B-GGUF/resolve/233b3855f89029f46416b3e8fe5970c79b2ad25d/Qwen3-0.6B-Q4_0.gguf'
+          echo "b7b25e3da47d2ed5dadb412377bf82f29414b379c87e6404e808dd29f1cf06bd  $RUNNER_TEMP/model.gguf" | sha256sum -c -
+          echo "TEST_MODEL=$RUNNER_TEMP/model.gguf" >> "$GITHUB_ENV"
+      - name: Build and test
+        env:
+          CACHEPERCH_PROJECTIONS: '1'
+          CACHEPERCH_HEAP_BPE: '1'
+        run: |
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCACHEPERCH_NATIVE=${{ matrix.native }} -DCACHEPERCH_TEST_MODEL="${TEST_MODEL:-}"
+          cmake --build build --parallel 2
+          ctest --test-dir build --output-on-failure
+          python3 tests/stage_push.py
+          if [ -n "${TEST_MODEL:-}" ]; then
+            python3 tools/check_native.py --compare projections --engine build/qwen36 --model "$TEST_MODEL" --out "$RUNNER_TEMP/oracle.json"
+          fi
+      - name: Exercise the native probe inside a one-GiB container
+        run: |
+          set +e
+          docker run --rm --memory=1g --memory-swap=1g -v "$PWD/build:/build:ro" ubuntu:24.04 /build/cacheperch-preflight --weights-mib 1024 --kv-mib 64 --scratch-mib 128 --gateway-mib 0 --reserve-mib 256 > /tmp/fit.json
+          rc=$?
+          set -e
+          test "$rc" -eq 2
+          python3 -c "import json; d=json.load(open('/tmp/fit.json')); assert d['status']=='insufficient' and d['effective_available_upper_bound_bytes'] <= 2**30, d"

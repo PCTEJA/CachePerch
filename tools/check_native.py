@@ -9,6 +9,7 @@ from pathlib import Path
 import re
 import subprocess
 import tempfile
+from bench import digest
 
 
 def run(args, env, expected=0):
@@ -34,6 +35,7 @@ def main():
     p.add_argument("--compare", choices=("wait", "projections"), default="wait")
     a=p.parse_args()
     records=[]
+    identity = {"model_sha256": digest(a.model), "engine_sha256": digest(a.engine)}
     with tempfile.TemporaryDirectory() as directory:
         root=Path(directory)
         for threads in (1,2,4):
@@ -77,7 +79,7 @@ def main():
                     diff=max(abs(x-y) for x,y in zip(logits,previous))
                 if measured!=base_ids or (diff is not None and diff>1e-5):
                     raise ValueError("Token IDs or logits differ beyond the 1e-5 absolute tolerance.")
-                records.append(dict(threads=threads,policy=policy,greedy_ids=measured,
+                records.append(dict(**identity,threads=threads,policy=policy,greedy_ids=measured,
                                    logit_floats=len(logits),logit_sha256=hashlib.sha256(buf).hexdigest(),
                                    dispatch=dispatch, max_absolute_difference=diff))
                 previous=logits

@@ -1,0 +1,48 @@
+[
+  {
+    "condition": "short",
+    "complete_process_s": 1.0331131999846548,
+    "engine_counters": [
+      "TTFT: 0.234 s (time to first token)",
+      "[timers] decode: 15 tokens  (shared/router are subsets of moe_total)",
+      "[timers]   deltanet         0.0 ms      0.00 ms/token",
+      "[timers]   attention      172.2 ms     11.48 ms/token",
+      "[timers]   moe_total      164.9 ms     11.00 ms/token",
+      "[timers]   (shared)       164.4 ms     10.96 ms/token",
+      "[timers]   (router)         0.0 ms      0.00 ms/token",
+      "[timers]   lm_head         61.6 ms      4.11 ms/token",
+      "[timers]   TOTAL          398.7 ms     26.58 ms/token",
+      "[timers]   step() total: 26.7 ms/token (outside the phases: 0.1)",
+      "[timers] prefill: 18 tokens  dn=0 attn=120 moe=107(sh=107 rt=0) head=4 ms",
+      "PEAK RSS: 0.52 GB",
+      "Speed: 25.12 tok/s (0.6s for 16 tokens)"
+    ],
+    "prompt_sha256": "cef1a60a69ae856d959cce9f0f97a408419a86de581d487e9779c1fa35ffe638",
+    "prefill_tokens": 18,
+    "prefill_counted_phase_ms": 231.0,
+    "counted_prefill_tok_s": 77.92207792207792
+  },
+  {
+    "condition": "long",
+    "complete_process_s": 2.217844199971296,
+    "engine_counters": [
+      "TTFT: 1.383 s (time to first token)",
+      "[timers] decode: 15 tokens  (shared/router are subsets of moe_total)",
+      "[timers]   deltanet         0.0 ms      0.00 ms/token",
+      "[timers]   attention      194.9 ms     12.99 ms/token",
+      "[timers]   moe_total      163.6 ms     10.91 ms/token",
+      "[timers]   (shared)       163.1 ms     10.88 ms/token",
+      "[timers]   (router)         0.0 ms      0.00 ms/token",
+      "[timers]   lm_head         64.4 ms      4.29 ms/token",
+      "[timers]   TOTAL          422.9 ms     28.19 ms/token",
+      "[timers]   step() total: 28.3 ms/token (outside the phases: 0.1)",
+      "[timers] prefill: 105 tokens  dn=0 attn=751 moe=618(sh=617 rt=0) head=4 ms",
+      "PEAK RSS: 0.53 GB",
+      "Speed: 8.84 tok/s (1.8s for 16 tokens)"
+    ],
+    "prompt_sha256": "378c63ce138493c62137bc55bc578d3478e511505bda6bf6485baf8e40990266",
+    "prefill_tokens": 105,
+    "prefill_counted_phase_ms": 1373.0,
+    "counted_prefill_tok_s": 76.4748725418791
+  }
+]

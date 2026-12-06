@@ -11,7 +11,7 @@ CachePerch builds Colibri's native CPU engine and uses DeepSeek Harness's rule f
 
 Each non-directory archive entry has one row with its revision, path, status, reason, size, and ZIP CRC. Partially traced files keep the “not read” status and have a reason identifying the reviewed sections. The archive names, SHA-256 hashes and exact counts are in [upstream-lock.json](upstream-lock.json). The [ledger](audit-coverage.tsv) covers both full trees. Reproduce it with `python tools/audit_archives.py /path/to/inputs`. Supply the original named archives, or directories with the matching archive stems. The original archives give the strongest validation.
 
-The full Colibri snapshot, Apache-2.0 license, NOTICE and third-party notices are under `upstream/colibri`. The specific DeepSeek stream source and MIT notice are under `upstream/deepseek-harness`. The rest of the DeepSeek tree can be located by path and revision in the ledger. CachePerch introduced separate native and Python files. The imported engine source is unchanged.
+The Colibri snapshot, Apache-2.0 license, NOTICE and third-party notices are under `upstream/colibri`. The resident CPU branch adds two headers and call sites in `qwen36.c`. The unmodified Colibri import is available at Git commit `d245d87`. All nine DeepSeek source paths cited below and its MIT license are under `upstream/deepseek-harness`. The ledger identifies the rest of the upstream tree by path and revision.
 
 ## Colibri
 

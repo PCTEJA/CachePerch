@@ -1,0 +1,131 @@
+[
+  {
+    "model_sha256": "b7b25e3da47d2ed5dadb412377bf82f29414b379c87e6404e808dd29f1cf06bd",
+    "engine_sha256": "abbd465770ab36d2f8a3785853617697abbb92844f18bf115d7e2957c08cc719",
+    "threads": 1,
+    "policy": "stock",
+    "greedy_ids": [
+      151667,
+      198,
+      32313,
+      11,
+      279,
+      1196,
+      4588,
+      752
+    ],
+    "logit_floats": 1215488,
+    "logit_sha256": "1dd247670f871a11308436b7748789898f15e55b473f497b64f0cbe587fc5f8f",
+    "dispatch": [],
+    "max_absolute_difference": null
+  },
+  {
+    "model_sha256": "b7b25e3da47d2ed5dadb412377bf82f29414b379c87e6404e808dd29f1cf06bd",
+    "engine_sha256": "abbd465770ab36d2f8a3785853617697abbb92844f18bf115d7e2957c08cc719",
+    "threads": 1,
+    "policy": "grouped",
+    "greedy_ids": [
+      151667,
+      198,
+      32313,
+      11,
+      279,
+      1196,
+      4588,
+      752
+    ],
+    "logit_floats": 1215488,
+    "logit_sha256": "1dd247670f871a11308436b7748789898f15e55b473f497b64f0cbe587fc5f8f",
+    "dispatch": [
+      "[cacheperch] grouped=3 activation_rows=1 input=1024 layout=Q4_0",
+      "[cacheperch] grouped=2 activation_rows=1 input=1024 layout=Q4_0"
+    ],
+    "max_absolute_difference": 0.0
+  },
+  {
+    "model_sha256": "b7b25e3da47d2ed5dadb412377bf82f29414b379c87e6404e808dd29f1cf06bd",
+    "engine_sha256": "abbd465770ab36d2f8a3785853617697abbb92844f18bf115d7e2957c08cc719",
+    "threads": 2,
+    "policy": "stock",
+    "greedy_ids": [
+      151667,
+      198,
+      32313,
+      11,
+      279,
+      1196,
+      4588,
+      752
+    ],
+    "logit_floats": 1215488,
+    "logit_sha256": "1dd247670f871a11308436b7748789898f15e55b473f497b64f0cbe587fc5f8f",
+    "dispatch": [],
+    "max_absolute_difference": null
+  },
+  {
+    "model_sha256": "b7b25e3da47d2ed5dadb412377bf82f29414b379c87e6404e808dd29f1cf06bd",
+    "engine_sha256": "abbd465770ab36d2f8a3785853617697abbb92844f18bf115d7e2957c08cc719",
+    "threads": 2,
+    "policy": "grouped",
+    "greedy_ids": [
+      151667,
+      198,
+      32313,
+      11,
+      279,
+      1196,
+      4588,
+      752
+    ],
+    "logit_floats": 1215488,
+    "logit_sha256": "1dd247670f871a11308436b7748789898f15e55b473f497b64f0cbe587fc5f8f",
+    "dispatch": [
+      "[cacheperch] grouped=3 activation_rows=1 input=1024 layout=Q4_0",
+      "[cacheperch] grouped=2 activation_rows=1 input=1024 layout=Q4_0"
+    ],
+    "max_absolute_difference": 0.0
+  },
+  {
+    "model_sha256": "b7b25e3da47d2ed5dadb412377bf82f29414b379c87e6404e808dd29f1cf06bd",
+    "engine_sha256": "abbd465770ab36d2f8a3785853617697abbb92844f18bf115d7e2957c08cc719",
+    "threads": 4,
+    "policy": "stock",
+    "greedy_ids": [
+      151667,
+      198,
+      32313,
+      11,
+      279,
+      1196,
+      4588,
+      752
+    ],
+    "logit_floats": 1215488,
+    "logit_sha256": "1dd247670f871a11308436b7748789898f15e55b473f497b64f0cbe587fc5f8f",
+    "dispatch": [],
+    "max_absolute_difference": null
+  },
+  {
+    "model_sha256": "b7b25e3da47d2ed5dadb412377bf82f29414b379c87e6404e808dd29f1cf06bd",
+    "engine_sha256": "abbd465770ab36d2f8a3785853617697abbb92844f18bf115d7e2957c08cc719",
+    "threads": 4,
+    "policy": "grouped",
+    "greedy_ids": [
+      151667,
+      198,
+      32313,
+      11,
+      279,
+      1196,
+      4588,
+      752
+    ],
+    "logit_floats": 1215488,
+    "logit_sha256": "1dd247670f871a11308436b7748789898f15e55b473f497b64f0cbe587fc5f8f",
+    "dispatch": [
+      "[cacheperch] grouped=3 activation_rows=1 input=1024 layout=Q4_0",
+      "[cacheperch] grouped=2 activation_rows=1 input=1024 layout=Q4_0"
+    ],
+    "max_absolute_difference": 0.0
+  }
+]

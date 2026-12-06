@@ -1,0 +1,13 @@
+{
+  "windows_x64": "Built portable and host-tuned MinGW GCC 13.2 Release targets with static Windows runtimes. Both real-model CTest logs are included.",
+  "external_llama": {
+    "version": "0.4.0-dev (build 1, commit 5d806aa25), Clang 18.1.8 for Windows AMD64, Ollama-distributed llama-server.exe",
+    "observed": "The server loaded the pinned model with two threads and one 1024-token slot and announced a loopback listener. The client was denied access to that socket (WinError 10013).",
+    "matched_requests": 0,
+    "throughput_comparison": null
+  },
+  "linux": "WSL enumeration returned Wsl/E_ACCESSDENIED. No Linux hardware or cgroup execution is claimed. Linux CI and a one-GiB constrained probe are supplied.",
+  "git_publication": "Local stage commits and tags only. No GitHub remote was configured. Rehearsing a local Git transport in this Windows environment hit Git for Windows sh.exe NtCreateDirectoryObject 0xC0000022. tests/stage_push.py reproduces the local-only rehearsal on an unrestricted host.",
+  "moe": "The pinned dense checkpoint has zero experts. No routed disk trace or physical SSD speed result was produced.",
+  "cache_state": "OS page cache uncontrolled. Process-to-READY observations cannot establish a disk-cold load."
+}

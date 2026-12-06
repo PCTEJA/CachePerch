@@ -176,6 +176,8 @@ def main():
     p.add_argument("--ctx",type=int,default=1024)
     p.add_argument("--max-tokens",type=int,default=64)
     p.add_argument("--stats",action="store_true")
+    p.add_argument("--group-projections", action="store_true", help="Try grouped resident Q4_0 projections.")
+    p.add_argument("--heap-bpe", action="store_true", help="Use the indexed merge heap for long tokenizer pieces.")
     p.add_argument("--budget-mib",type=int,nargs=5,metavar=("WEIGHTS","KV","SCRATCH","GATEWAY","RESERVE"),
                    help="Run the native capacity check before loading. A known shortage stops this launch.")
     a=p.parse_args()
@@ -190,7 +192,12 @@ def main():
         check=subprocess.run([executable(a.bin_dir,"cacheperch-preflight"),*args],capture_output=True,text=True)
         print((check.stdout or check.stderr).strip(),file=sys.stderr)
         if check.returncode not in (0,3): return check.returncode
-    with Engine(executable(a.bin_dir,"qwen36"),a.model,a.threads,a.ctx) as e:
+    engine = Engine(executable(a.bin_dir,"qwen36"),a.model,a.threads,a.ctx)
+    if a.group_projections:
+        engine.env["CACHEPERCH_PROJECTIONS"] = "1"
+    if a.heap_bpe:
+        engine.env["CACHEPERCH_HEAP_BPE"] = "1"
+    with engine as e:
         history=[]
         while True:
             try: question=a.question if a.mode=="ask" else input("> ")

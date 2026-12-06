@@ -1,0 +1,79 @@
+{
+  "pairs": 45,
+  "criteria": {
+    "primary_latency": false,
+    "other_latencies": false,
+    "peak_memory": true,
+    "equivalence": true
+  },
+  "peak_engine_bytes": {
+    "stock": 569151488,
+    "grouped": 569393152
+  },
+  "cells": [
+    {
+      "threads": 1,
+      "workload": "short",
+      "stock_s": 0.8451590000186116,
+      "grouped_s": 0.9563093999749981,
+      "change_pct": 13.15141883999802
+    },
+    {
+      "threads": 1,
+      "workload": "long",
+      "stock_s": 2.7020678999833763,
+      "grouped_s": 2.852774400031194,
+      "change_pct": 5.577450516648574
+    },
+    {
+      "threads": 1,
+      "workload": "followup",
+      "stock_s": 1.128641700022854,
+      "grouped_s": 1.2854959999676794,
+      "change_pct": 13.897616926758015
+    },
+    {
+      "threads": 2,
+      "workload": "short",
+      "stock_s": 0.7401042000274174,
+      "grouped_s": 0.7250250999932177,
+      "change_pct": -2.0374293286865575
+    },
+    {
+      "threads": 2,
+      "workload": "long",
+      "stock_s": 2.1636943999910727,
+      "grouped_s": 2.0854998999857344,
+      "change_pct": -3.613934574386335
+    },
+    {
+      "threads": 2,
+      "workload": "followup",
+      "stock_s": 0.9848488999996334,
+      "grouped_s": 0.9387452999944799,
+      "change_pct": -4.681286642567272
+    },
+    {
+      "threads": 4,
+      "workload": "short",
+      "stock_s": 0.7864946000045165,
+      "grouped_s": 0.7199047000030987,
+      "change_pct": -8.466669701360374
+    },
+    {
+      "threads": 4,
+      "workload": "long",
+      "stock_s": 2.0649421000271104,
+      "grouped_s": 2.0024412000202574,
+      "change_pct": -3.0267628330127305
+    },
+    {
+      "threads": 4,
+      "workload": "followup",
+      "stock_s": 0.9266616000095382,
+      "grouped_s": 0.9219701000256464,
+      "change_pct": -0.5062797448220135
+    }
+  ],
+  "decision": "retain_stock"
+}

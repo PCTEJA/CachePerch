@@ -1,0 +1,31 @@
+[OUTPUT] 
+Internal ctest changing into directory: C:/Users/pctej/Documents/ChatGPT/cacheperch/CachePerch/build-portable-v2
+
+[HANDLER_OUTPUT] 
+Test project C:/Users/pctej/Documents/ChatGPT/cacheperch/CachePerch/build-portable-v2
+
+    Start 1: bpe-heap
+1/9 Test #1: bpe-heap .........................   Passed    0.42 sec
+    Start 2: grouped-projections
+2/9 Test #2: grouped-projections ..............   Passed    0.22 sec
+    Start 3: capacity
+3/9 Test #3: capacity .........................   Passed    0.07 sec
+    Start 4: prefetch-ring
+4/9 Test #4: prefetch-ring ....................   Passed    0.53 sec
+    Start 5: sampler
+5/9 Test #5: sampler ..........................   Passed   50.66 sec
+    Start 6: release-gate
+6/9 Test #6: release-gate .....................   Passed    0.53 sec
+    Start 7: cli-and-cgroups
+7/9 Test #7: cli-and-cgroups ..................   Passed    1.06 sec
+    Start 8: client-protocol
+8/9 Test #8: client-protocol ..................   Passed    0.33 sec
+    Start 9: pinned-checkpoint
+9/9 Test #9: pinned-checkpoint ................   Passed   39.21 sec
+
+100% tests passed, 0 tests failed out of 9
+
+Label Time Summary:
+model    =  39.21 sec*proc (1 test)
+
+Total Test time (real) =  93.09 sec
