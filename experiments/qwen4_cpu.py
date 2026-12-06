@@ -126,6 +126,7 @@ class LocalServer(AbstractContextManager):
                    "cache_prompt": False, "max_tokens": cap, "temperature": 0, "seed": 1}
         conn = self.connect(self.timeout)
         start, first, usage, timings, finished = time.perf_counter(), None, {}, {}, False
+        finish_reason = None
         try:
             conn.request("POST", "/v1/chat/completions", json.dumps(request), self.headers())
             response = conn.getresponse()
@@ -148,19 +149,21 @@ class LocalServer(AbstractContextManager):
                 usage = chunk.get("usage") or usage
                 timings = chunk.get("timings") or timings
                 for choice in chunk.get("choices", []):
+                    finish_reason = choice.get("finish_reason") or finish_reason
                     piece = choice.get("delta", {}).get("content")
                     if piece:
                         if first is None:
                             first = now - start
                         emit(piece)
-            if not finished:
+            if not finished or not finish_reason:
                 raise RuntimeError("Incomplete llama-server event stream.")
             return {"server_load_s": self.load_s, "compression_s": preparation_s,
                     "request_ttft_s": first, "ready_to_first_text_s":
                     None if first is None else preparation_s + first,
                     "request_s": time.perf_counter() - start,
                     "prompt_tokens": usage.get("prompt_tokens"),
-                    "generated_tokens": usage.get("completion_tokens"), "timings": timings}
+                    "generated_tokens": usage.get("completion_tokens"), "finish_reason": finish_reason,
+                    "timings": timings}
         finally:
             conn.close()
 
@@ -192,7 +195,7 @@ def main():
             or (args.compress == "headroom" and not args.attachment)):
         p.error("Specify a server, question, valid CPU/context/output settings and attachment for compression.")
     try:
-        model = model_path(args.model_dir)
+        model = model_path(args.model_dir, verify=args.stats)
         server = args.llama_server.resolve(strict=True)
         check_server(server)
         original = ""
@@ -205,13 +208,16 @@ def main():
         with LocalServer(server, model, args.threads, args.ctx, args.timeout) as runner:
             t0 = time.perf_counter()
             if args.compress == "headroom":
+                os.environ["HEADROOM_TELEMETRY_DISABLED"] = "1"
+                os.environ["HF_HUB_OFFLINE"] = "1"
                 attachment, changed = prepare(original, headroom_transform())
             else:
                 attachment, changed = original, 0
             elapsed = time.perf_counter() - t0
-            stats = runner.ask(args.question, attachment, args.max_tokens,
-                               lambda piece: print(piece, end="", flush=True), elapsed)
-        print()
+            buffered = []
+            emit = buffered.append if args.stats else lambda piece: print(piece, end="", flush=True)
+            stats = runner.ask(args.question, attachment, args.max_tokens, emit, elapsed)
+        print("".join(buffered))
         if args.stats:
             stats.update(compressed_blocks=changed, original_context_bytes=len(original.encode("utf-8")),
                          sent_context_bytes=len(attachment.encode("utf-8")))

@@ -139,10 +139,11 @@ def prepare(text, transform, limit=16384):
                     changed += 1
             except Exception:
                 pass  # A failed optional transform cannot lose a chunk.
-        result.append(candidate)
+        result.append({"format": "typed-csv" if candidate != raw else "json",
+                       "data": candidate})
     if not changed:
         return text, 0
-    blocks = "\n\n".join(f"Record block {i}:\n{block}" for i, block in enumerate(result, 1))
+    blocks = json.dumps(result, ensure_ascii=False, separators=(",", ":"))
     if len(blocks.encode("utf-8")) >= len(text.encode("utf-8")):
         return text, 0
     return blocks, changed

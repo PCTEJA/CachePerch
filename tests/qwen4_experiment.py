@@ -1,11 +1,12 @@
 """No checkpoints, downloads or optional dependencies required."""
 from hashlib import sha256
+import io
 import json
 from pathlib import Path
 import sys
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "experiments"))
 import context
@@ -28,7 +29,10 @@ class TestExperiment(unittest.TestCase):
         result, count = context.prepare(source, transform, 1024)
         self.assertGreater(count, 1)
         self.assertEqual(calls, rows)
-        self.assertIn("79,東京", result)
+        blocks = json.loads(result)
+        self.assertEqual(len(blocks), count)
+        self.assertTrue(all(b["format"] == "typed-csv" for b in blocks))
+        self.assertIn("79,東京", blocks[-1]["data"])
         self.assertLess(len(result.encode()), len(source.encode()))
 
     def test_invalid_or_unsafe_falls_back(self):
@@ -63,6 +67,29 @@ class TestExperiment(unittest.TestCase):
                 path.write_bytes(b"FAKE")
                 with self.assertRaisesRegex(ValueError, "SHA-256 mismatch"):
                     cpu.model_path(Path(tmp), True)
+
+    def test_stream_records_token_limit_and_requires_finish_reason(self):
+        runner = cpu.LocalServer(Path("unused"), Path("unused"))
+        runner.load_s = 0
+        response = Mock(status=200)
+        client = Mock()
+        client.getresponse.return_value = response
+        payload = {"choices": [{"delta": {"content": "token"}, "finish_reason": None}]}
+        end = {"choices": [{"delta": {}, "finish_reason": "length"}],
+               "usage": {"prompt_tokens": 5, "completion_tokens": 1}}
+        def stream(events):
+            return io.BytesIO(b"".join(b"data: " + json.dumps(e).encode() + b"\n"
+                                      for e in events) + b"data: [DONE]\n")
+        with patch.object(runner, "connect", return_value=client):
+            response.readline = stream([payload, end]).readline
+            got = []
+            stats = runner.ask("question", "attachment", 1, got.append)
+            self.assertEqual(got, ["token"])
+            self.assertEqual(stats["finish_reason"], "length")
+            self.assertEqual(stats["prompt_tokens"], 5)
+            response.readline = stream([payload]).readline
+            with self.assertRaisesRegex(RuntimeError, "Incomplete"):
+                runner.ask("question", "", 1, got.append)
 
     def test_server_child_does_not_inherit_flags(self):
         with patch.dict(cpu.os.environ, {"LLAMA_ARG_AGENT":"1", "HTTP_PROXY":"http://example.org",

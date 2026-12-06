@@ -32,8 +32,8 @@ It does not modify model weights, expert routing, or the KV cache.
    python experiments/qwen4_cpu.py --model-dir /data/qwen4 --verify
    ```
 
-   The launch checks shard presence and size; it does not rehash 32.9 GB on
-   each run. Use a fresh verification whenever the files change.
+   Normal launch checks presence and size. `--stats` also verifies hashes
+   before starting the server, outside the timed run.
 3. Only if you want compression, install `headroom-ai==0.45.0` in a separate
    Python >=3.11 virtual environment before going offline. No ML extra is used.
    The uncompressed launcher needs only Python's standard library.
@@ -62,7 +62,7 @@ uses strict-lossless Headroom table mode, with feedback recording disabled.
 CachePerch independently checks every field of every row in order for the
 supported flat string, integer and boolean table formats. Unsupported formats,
 invalid or oversized individual chunks, failures, marker output and
-non-saving transformations fall back to original records. The original
+non-saving transformations fall back to original records. Tagged JSON blocks escape embedded delimiter text. The original
 attachment file is never modified. Lossless records do **not** guarantee
 equivalent model answers. Arbitrary prose, code, chat history and system
 prompts are deliberately not transformed.
@@ -73,7 +73,8 @@ prompts are deliberately not transformed.
   same checkpoint, attachment, prompt, CPU threads, context, output cap,
   and SSD cache state. Repeat in both orders. Collect prompt tokens,
   compressor time, request TTFT, combined preparation + TTFT, decode rate,
-  peak memory and SSD read bytes. Server load time is reported separately.
+  peak memory and SSD read bytes. Server load time and the stop reason are reported separately. Stats mode
+  buffers output so terminal rendering does not enter the timed request.
 - Check exact answers and cited record IDs, including records near chunk
   boundaries. Test cold and warm separately, report median and p95, and
   include retrieval accuracy, regressions and jobs that do not fit.
