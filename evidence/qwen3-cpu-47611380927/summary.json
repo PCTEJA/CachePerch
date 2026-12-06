@@ -1,0 +1,161 @@
+{
+  "tested_commit": "c17f1d165026693db37085cef48ed14ed237c7e2",
+  "workflow_run": 47611380927,
+  "date_utc": "2026-12-06",
+  "builds": {
+    "portable": {
+      "tests_passed": 10,
+      "memory_limit_bytes": 1073741824,
+      "memory_peak_bytes": 576614400,
+      "oom_kills": 0,
+      "chat": {
+        "model_sha256": "b7b25e3da47d2ed5dadb412377bf82f29414b379c87e6404e808dd29f1cf06bd",
+        "threads": 2,
+        "context": 1024,
+        "cap": 96,
+        "turns": [
+          "<think>\n\n</think>\n\nTokyo",
+          "<think>\n\nJapan",
+          "<think>\n\n</think>\n\nTokyo"
+        ],
+        "process_address_space_limit_bytes": {
+          "soft": null,
+          "hard": null
+        },
+        "stats": [
+          {
+            "load_s": 0.240538024999978,
+            "request_s": 6.189896453000017,
+            "accepted_s": 0.00010023100000466911,
+            "first_text_s": 3.359366773000005,
+            "prompt_tokens": 25,
+            "generated_tokens": 6,
+            "engine_decode_tok_s": 2.12,
+            "engine_decode_s": 2.830625,
+            "chunk_gaps_s": [
+              0.46918923800001266,
+              0.48078648099999555,
+              0.4691280509999842,
+              0.4689435209999999,
+              0.47241825900002254
+            ],
+            "output_sha256": "ad22dc0c449b4bce2f74ec5f441cad38199f6e3c11d8206c0909e0f1e8c7f415",
+            "limited": false
+          },
+          {
+            "load_s": 0.240538024999978,
+            "request_s": 5.232301550999978,
+            "accepted_s": 0.00015180299999428826,
+            "first_text_s": 3.7941801589999784,
+            "prompt_tokens": 58,
+            "generated_tokens": 3,
+            "engine_decode_tok_s": 2.086,
+            "engine_decode_s": 1.438164,
+            "chunk_gaps_s": [
+              0.47994489900000303,
+              0.4802780110000242
+            ],
+            "output_sha256": "75b89e7f216539f78683627463dfc2ea9b6939efb63a8656d5a5914f0569024f",
+            "limited": false
+          },
+          {
+            "load_s": 0.240538024999978,
+            "request_s": 3.2847562219999986,
+            "accepted_s": 0.0001247710000029656,
+            "first_text_s": 0.4659403440000176,
+            "prompt_tokens": 25,
+            "generated_tokens": 6,
+            "engine_decode_tok_s": 2.128,
+            "engine_decode_s": 2.818901,
+            "chunk_gaps_s": [
+              0.468885250999989,
+              0.46730434099998774,
+              0.46595809800001575,
+              0.47450881199998207,
+              0.46614987400002406
+            ],
+            "output_sha256": "ad22dc0c449b4bce2f74ec5f441cad38199f6e3c11d8206c0909e0f1e8c7f415",
+            "limited": false
+          }
+        ]
+      }
+    },
+    "host_tuned": {
+      "tests_passed": 10,
+      "memory_limit_bytes": 1073741824,
+      "memory_peak_bytes": 607846400,
+      "oom_kills": 0,
+      "chat": {
+        "model_sha256": "b7b25e3da47d2ed5dadb412377bf82f29414b379c87e6404e808dd29f1cf06bd",
+        "threads": 2,
+        "context": 1024,
+        "cap": 96,
+        "turns": [
+          "<think>\n\n</think>\n\nTokyo",
+          "<think>\n\nJapan",
+          "<think>\n\n</think>\n\nTokyo"
+        ],
+        "process_address_space_limit_bytes": {
+          "soft": null,
+          "hard": null
+        },
+        "stats": [
+          {
+            "load_s": 0.39594554199999266,
+            "request_s": 0.22247099999999875,
+            "accepted_s": 0.0002070680000088032,
+            "first_text_s": 0.13328400299999998,
+            "prompt_tokens": 25,
+            "generated_tokens": 6,
+            "engine_decode_tok_s": 67.271,
+            "engine_decode_s": 0.089191,
+            "chunk_gaps_s": [
+              0.01768415100001164,
+              0.01408760699999334,
+              0.014747897999995985,
+              0.014131841999997619,
+              0.014063050000004296
+            ],
+            "output_sha256": "ad22dc0c449b4bce2f74ec5f441cad38199f6e3c11d8206c0909e0f1e8c7f415",
+            "limited": false
+          },
+          {
+            "load_s": 0.39594554199999266,
+            "request_s": 0.1939587350000096,
+            "accepted_s": 0.00019940600000722952,
+            "first_text_s": 0.15020637200001374,
+            "prompt_tokens": 58,
+            "generated_tokens": 3,
+            "engine_decode_tok_s": 68.522,
+            "engine_decode_s": 0.043782,
+            "chunk_gaps_s": [
+              0.014998058999992736,
+              0.014103470999998535
+            ],
+            "output_sha256": "75b89e7f216539f78683627463dfc2ea9b6939efb63a8656d5a5914f0569024f",
+            "limited": false
+          },
+          {
+            "load_s": 0.39594554199999266,
+            "request_s": 0.0994188229999935,
+            "accepted_s": 0.00021327700000028926,
+            "first_text_s": 0.014601419999991094,
+            "prompt_tokens": 25,
+            "generated_tokens": 6,
+            "engine_decode_tok_s": 70.716,
+            "engine_decode_s": 0.084847,
+            "chunk_gaps_s": [
+              0.014058113000004369,
+              0.014140143999995303,
+              0.014014168000002769,
+              0.014033666000003109,
+              0.014193343999991725
+            ],
+            "output_sha256": "ad22dc0c449b4bce2f74ec5f441cad38199f6e3c11d8206c0909e0f1e8c7f415",
+            "limited": false
+          }
+        ]
+      }
+    }
+  }
+}

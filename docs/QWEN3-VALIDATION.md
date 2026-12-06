@@ -50,6 +50,17 @@ reports 550/580 MiB whole-container peaks on two specific Linux hosts;
 the Windows results used a specific [MinGW GCC 13.2/i7-1165G7 setup](RESULTS.md).
 Do not mix those memory measurements or treat them as guaranteed minimum RAM.
 
+## Publication audit evidence
+
+[Linux checkpoint run 47611380927](https://github.com/PCTEJA/CachePerch/actions/runs/47611380927)
+tested source commit `c17f1d165026693db37085cef48ed14ed237c7e2`. The portable
+and host-tuned builds passed all 10 suites. Both completed offline chat and
+reset in separate 1 GiB containers with zero OOM kills. Observed whole-container
+peaks were 576,614,400 bytes (portable) and 607,846,400 bytes (host-tuned).
+See the [checked transcript and summary](../evidence/qwen3-cpu-47611380927/summary.json).
+These are observations under the recorded settings, not minimum-RAM guarantees.
+No new timing benchmark or Windows validation was performed in this audit.
+
 ## If a step does not pass
 
 - Model missing or invalid: run the verifier with `--fetch` or explicitly

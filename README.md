@@ -6,7 +6,7 @@
   <p><strong>Local Qwen chat on a CPU. No server to run.</strong></p>
 
   <p>
-    <a href="https://github.com/PCTEJA/CachePerch/actions/runs/47593744404"><img alt="Historical Linux checkpoint validation" src="https://img.shields.io/badge/Linux_checkpoint-validation-1f9d81"></a>
+    <a href="https://github.com/PCTEJA/CachePerch/actions/runs/47611380927"><img alt="Stable Qwen3 Linux checkpoint validation" src="https://img.shields.io/badge/Linux_checkpoint-validation-1f9d81"></a>
     <a href="docs/GITHUB-CPU-VALIDATION.md"><img alt="Offline chat verified in a 1 GiB container" src="https://img.shields.io/badge/offline_chat-1_GiB_container-167d9a"></a>
     <a href="LICENSE"><img alt="Apache 2.0 license" src="https://img.shields.io/badge/license-Apache_2.0-556270"></a>
   </p>
