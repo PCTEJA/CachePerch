@@ -1,0 +1,71 @@
+{
+  "model_sha256": "b7b25e3da47d2ed5dadb412377bf82f29414b379c87e6404e808dd29f1cf06bd",
+  "threads": 2,
+  "context": 1024,
+  "cap": 96,
+  "turns": [
+    "<think>\n\n</think>\n\nTokyo",
+    "<think>\n\nJapan",
+    "<think>\n\n</think>\n\nTokyo"
+  ],
+  "process_address_space_limit_bytes": {
+    "soft": 1073741824,
+    "hard": 1073741824
+  },
+  "stats": [
+    {
+      "load_s": 0.4427643189999344,
+      "request_s": 4.007186283999999,
+      "accepted_s": 0.00029584399999293964,
+      "first_text_s": 2.1352183829999376,
+      "prompt_tokens": 25,
+      "generated_tokens": 6,
+      "engine_decode_tok_s": 3.2,
+      "engine_decode_s": 1.875264,
+      "chunk_gaps_s": [
+        0.3009077049998723,
+        0.32019040700015466,
+        0.33760144899997613,
+        0.29851807299996835,
+        0.3016469799999868
+      ],
+      "output_sha256": "ad22dc0c449b4bce2f74ec5f441cad38199f6e3c11d8206c0909e0f1e8c7f415",
+      "limited": false
+    },
+    {
+      "load_s": 0.4427643189999344,
+      "request_s": 3.3698679270000866,
+      "accepted_s": 0.00044659300010607694,
+      "first_text_s": 2.411363571000038,
+      "prompt_tokens": 58,
+      "generated_tokens": 3,
+      "engine_decode_tok_s": 3.127,
+      "engine_decode_s": 0.959243,
+      "chunk_gaps_s": [
+        0.3125612920000549,
+        0.32275148899998385
+      ],
+      "output_sha256": "75b89e7f216539f78683627463dfc2ea9b6939efb63a8656d5a5914f0569024f",
+      "limited": false
+    },
+    {
+      "load_s": 0.4427643189999344,
+      "request_s": 2.12845599100001,
+      "accepted_s": 0.00034894500004156725,
+      "first_text_s": 0.29722413600006803,
+      "prompt_tokens": 25,
+      "generated_tokens": 6,
+      "engine_decode_tok_s": 3.276,
+      "engine_decode_s": 1.831295,
+      "chunk_gaps_s": [
+        0.29958867300001657,
+        0.30757218400003694,
+        0.30794585199987523,
+        0.31006202000003213,
+        0.3071914229999493
+      ],
+      "output_sha256": "ad22dc0c449b4bce2f74ec5f441cad38199f6e3c11d8206c0909e0f1e8c7f415",
+      "limited": false
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+Internal ctest changing into directory: build-stage-2
+Test project build-stage-2
+    Start 1: bpe-heap
+1/1 Test #1: bpe-heap .........................   Passed    0.15 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.15 sec

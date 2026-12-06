@@ -1,0 +1,14 @@
+Internal ctest changing into directory: build-san
+Test project build-san
+    Start 1: bpe-heap
+1/4 Test #1: bpe-heap .........................   Passed    0.84 sec
+    Start 2: grouped-projections
+2/4 Test #2: grouped-projections ..............   Passed    0.01 sec
+    Start 3: capacity
+3/4 Test #3: capacity .........................   Passed    0.00 sec
+    Start 4: prefetch-ring
+4/4 Test #4: prefetch-ring ....................   Passed    0.41 sec
+
+100% tests passed, 0 tests failed out of 4
+
+Total Test time (real) =   1.27 sec

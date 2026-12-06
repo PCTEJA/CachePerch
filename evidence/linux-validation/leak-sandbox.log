@@ -1,0 +1,36 @@
+Internal ctest changing into directory: build-san
+Test project build-san
+    Start 1: bpe-heap
+1/4 Test #1: bpe-heap .........................***Failed    0.62 sec
+==132==LeakSanitizer has encountered a fatal error.
+==132==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==132==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+    Start 2: grouped-projections
+2/4 Test #2: grouped-projections ..............***Failed    0.01 sec
+==134==LeakSanitizer has encountered a fatal error.
+==134==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==134==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+    Start 3: capacity
+3/4 Test #3: capacity .........................***Failed    0.00 sec
+==137==LeakSanitizer has encountered a fatal error.
+==137==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==137==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+    Start 4: prefetch-ring
+4/4 Test #4: prefetch-ring ....................***Failed    0.41 sec
+==139==LeakSanitizer has encountered a fatal error.
+==139==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==139==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+
+0% tests passed, 4 tests failed out of 4
+
+Total Test time (real) =   1.05 sec
+
+The following tests FAILED:
+	  1 - bpe-heap (Failed)
+	  2 - grouped-projections (Failed)
+	  3 - capacity (Failed)
+	  4 - prefetch-ring (Failed)

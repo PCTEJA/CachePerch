@@ -31,18 +31,44 @@ jobs:
           CACHEPERCH_PROJECTIONS: '1'
           CACHEPERCH_HEAP_BPE: '1'
         run: |
+          set -euo pipefail
+          mkdir -p evidence-ci
+          { uname -smr; gcc --version; cmake --version; lscpu; } > evidence-ci/host.txt
           cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCACHEPERCH_NATIVE=${{ matrix.native }} -DCACHEPERCH_TEST_MODEL="${TEST_MODEL:-}"
           cmake --build build --parallel 2
-          ctest --test-dir build --output-on-failure
-          python3 tests/stage_push.py
+          ctest --test-dir build --output-on-failure | tee evidence-ci/ctest.log
+          python3 tests/stage_push.py 2>&1 | tee evidence-ci/stage-push.log
           if [ -n "${TEST_MODEL:-}" ]; then
-            python3 tools/check_native.py --compare projections --engine build/qwen36 --model "$TEST_MODEL" --out "$RUNNER_TEMP/oracle.json"
+            python3 tools/check_native.py --compare projections --engine build/qwen36 --model "$TEST_MODEL" --out evidence-ci/oracle.json
           fi
       - name: Exercise the native probe inside a one-GiB container
         run: |
           set +e
-          docker run --rm --memory=1g --memory-swap=1g -v "$PWD/build:/build:ro" ubuntu:24.04 /build/cacheperch-preflight --weights-mib 1024 --kv-mib 64 --scratch-mib 128 --gateway-mib 0 --reserve-mib 256 > /tmp/fit.json
+          docker run --rm --network=none --memory=1g --memory-swap=1g -v "$PWD/build:/build:ro" ubuntu:24.04 /build/cacheperch-preflight --weights-mib 1024 --kv-mib 64 --scratch-mib 128 --gateway-mib 0 --reserve-mib 256 > evidence-ci/preflight.json
           rc=$?
           set -e
           test "$rc" -eq 2
-          python3 -c "import json; d=json.load(open('/tmp/fit.json')); assert d['status']=='insufficient' and d['effective_available_upper_bound_bytes'] <= 2**30, d"
+          python3 -c "import json; d=json.load(open('evidence-ci/preflight.json')); assert d['status']=='insufficient' and d['effective_available_upper_bound_bytes'] <= 2**30, d"
+      - name: Run a real chat with one GiB and no network
+        if: github.event_name == 'workflow_dispatch' && inputs.checkpoint
+        run: |
+          set -euo pipefail
+          image=python:3.12-slim-trixie
+          docker pull "$image"
+          docker image inspect "$image" --format '{{json .RepoDigests}}' > evidence-ci/container-image.json
+          docker run --rm --network=none --memory=1g --memory-swap=1g --user "$(id -u):$(id -g)" \
+            -e PYTHONDONTWRITEBYTECODE=1 -v "$PWD:/checkout:ro" -v "$TEST_MODEL:/checkpoint.gguf:ro" \
+            -v "$PWD/evidence-ci:/evidence" "$image" sh -ec '
+              cat /sys/fs/cgroup/memory.max > /evidence/memory.max
+              test "$(cat /evidence/memory.max)" = 1073741824
+              python /checkout/tools/check_chat.py --bin-dir /checkout/build --model /checkpoint.gguf --out /evidence/chat.json
+              cat /sys/fs/cgroup/memory.peak > /evidence/memory.peak
+              cat /sys/fs/cgroup/memory.events > /evidence/memory.events
+              grep -Eq "^oom_kill 0$" /evidence/memory.events
+            '
+      - name: Upload CPU validation evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: cpu-native-${{ matrix.native }}
+          path: evidence-ci/
