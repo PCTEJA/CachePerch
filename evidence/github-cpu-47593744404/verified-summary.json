@@ -1,0 +1,28 @@
+{
+  "OFF": {
+    "limit_bytes": 1073741824,
+    "peak_bytes": 576585728,
+    "oom_kill": 0
+  },
+  "ON": {
+    "limit_bytes": 1073741824,
+    "peak_bytes": 607924224,
+    "oom_kill": 0
+  },
+  "portable": {
+    "decision": "eligible_for_replication",
+    "criteria": {
+      "primary_latency": true,
+      "other_latencies": true,
+      "peak_memory": true,
+      "equivalence": true
+    },
+    "primary": {
+      "threads": 2,
+      "workload": "short",
+      "stock_s": 11.16276655799993,
+      "grouped_s": 9.715623529000027,
+      "change_pct": -12.964017669641148
+    }
+  }
+}

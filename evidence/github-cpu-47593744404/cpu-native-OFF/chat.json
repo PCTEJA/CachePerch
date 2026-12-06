@@ -1,0 +1,71 @@
+{
+  "model_sha256": "b7b25e3da47d2ed5dadb412377bf82f29414b379c87e6404e808dd29f1cf06bd",
+  "threads": 2,
+  "context": 1024,
+  "cap": 96,
+  "turns": [
+    "<think>\n\n</think>\n\nTokyo",
+    "<think>\n\nJapan",
+    "<think>\n\n</think>\n\nTokyo"
+  ],
+  "process_address_space_limit_bytes": {
+    "soft": null,
+    "hard": null
+  },
+  "stats": [
+    {
+      "load_s": 0.2576299430000404,
+      "request_s": 7.6910331619999965,
+      "accepted_s": 0.0001550130000396166,
+      "first_text_s": 4.305773712000018,
+      "prompt_tokens": 25,
+      "generated_tokens": 6,
+      "engine_decode_tok_s": 1.772,
+      "engine_decode_s": 3.385977,
+      "chunk_gaps_s": [
+        0.5638409169999932,
+        0.5556219430000056,
+        0.5679470549999905,
+        0.5570424759999923,
+        0.5742169819999958
+      ],
+      "output_sha256": "ad22dc0c449b4bce2f74ec5f441cad38199f6e3c11d8206c0909e0f1e8c7f415",
+      "limited": false
+    },
+    {
+      "load_s": 0.2576299430000404,
+      "request_s": 6.502148159000001,
+      "accepted_s": 0.0008876979999854484,
+      "first_text_s": 4.762758915000006,
+      "prompt_tokens": 58,
+      "generated_tokens": 3,
+      "engine_decode_tok_s": 1.724,
+      "engine_decode_s": 1.740413,
+      "chunk_gaps_s": [
+        0.5779998830000181,
+        0.5809996009999736
+      ],
+      "output_sha256": "75b89e7f216539f78683627463dfc2ea9b6939efb63a8656d5a5914f0569024f",
+      "limited": false
+    },
+    {
+      "load_s": 0.2576299430000404,
+      "request_s": 3.9446010789999946,
+      "accepted_s": 0.00013087700000369296,
+      "first_text_s": 0.5663921490000234,
+      "prompt_tokens": 25,
+      "generated_tokens": 6,
+      "engine_decode_tok_s": 1.776,
+      "engine_decode_s": 3.378256,
+      "chunk_gaps_s": [
+        0.5569496189999654,
+        0.5663229950000073,
+        0.5576888720000284,
+        0.5665350929999704,
+        0.558238192000033
+      ],
+      "output_sha256": "ad22dc0c449b4bce2f74ec5f441cad38199f6e3c11d8206c0909e0f1e8c7f415",
+      "limited": false
+    }
+  ]
+}

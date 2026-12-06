@@ -1,0 +1,28 @@
+{
+  "kind": "checkpoint",
+  "comparison": "projections",
+  "engine_sha256": "22187509584eaac3330fe9a8f85f0159945f988dd43ca69150b88d004277bc3a",
+  "model_sha256": "b7b25e3da47d2ed5dadb412377bf82f29414b379c87e6404e808dd29f1cf06bd",
+  "model": "model.gguf",
+  "engine": "qwen36",
+  "system": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "processor": "x86_64",
+  "threads": [
+    1,
+    2,
+    4
+  ],
+  "context": 1024,
+  "output_cap": 16,
+  "repeats": 5,
+  "sampler": "greedy; top_p=1; SEED=1",
+  "slot": 0,
+  "prompt_sha256": [
+    "455151fa4fded9d973f6b1d1b2de649b989d0804713c4ad327efe1a560693cd1",
+    "dce506655dd68527ca8277b0739013049786ab017db6a586eeac04e3a3f19f79",
+    "42c64287b260212bccf01fe821a71d4f9c31aaa6998b1870877dc900b968f4a4"
+  ],
+  "affinity": "OS default, inherited by each member of each pair",
+  "page_cache": "No OS cache flush; process start to READY includes loading",
+  "peak_scope": "engine only; Win32 peak working set or Linux VmHWM"
+}

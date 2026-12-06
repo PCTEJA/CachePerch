@@ -26,7 +26,9 @@ absolute difference 0) for all three team sizes. For a durable separate timing
 run, dispatch the CPU correctness workflow with both `checkpoint` and
 `portable_benchmark` enabled. The portable job runs the full matrix against
 its own stock arm and attaches all observations, both oracle arms and the
-gate result. Do not infer a portable latency result from the tuned matrix.
+gate result. Do not infer a portable latency result from the tuned matrix. The
+[verified hosted portable result](GITHUB-CPU-VALIDATION.md) is
+`eligible_for_replication`, not a reason to change stock defaults.
 
 ## Tokenizer result
 
