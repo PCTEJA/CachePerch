@@ -27,9 +27,8 @@ jobs:
       - name: Prepare optional model
         if: github.event_name == 'workflow_dispatch' && inputs.checkpoint
         run: |
-          curl --fail --location --retry 3 -o "$RUNNER_TEMP/model.gguf" 'https://huggingface.co/unsloth/Qwen3-0.6B-GGUF/resolve/233b3855f89029f46416b3e8fe5970c79b2ad25d/Qwen3-0.6B-Q4_0.gguf'
-          echo "b7b25e3da47d2ed5dadb412377bf82f29414b379c87e6404e808dd29f1cf06bd  $RUNNER_TEMP/model.gguf" | sha256sum -c -
-          echo "TEST_MODEL=$RUNNER_TEMP/model.gguf" >> "$GITHUB_ENV"
+          model="$(python3 tools/model_setup.py --fetch --path "$RUNNER_TEMP/model.gguf")"
+          printf 'TEST_MODEL=%s\n' "$model" >> "$GITHUB_ENV"
       - name: Build and test
         env:
           CACHEPERCH_PROJECTIONS: '1'

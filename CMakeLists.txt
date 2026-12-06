@@ -69,7 +69,7 @@ if(BUILD_TESTING)
   endif()
   add_test(NAME sampler COMMAND test-sampler)
   set(CACHEPERCH_TEST_MODEL "" CACHE FILEPATH "Opt in to a local pinned Qwen3-0.6B integration test")
-  find_package(Python3 COMPONENTS Interpreter)
+  find_package(Python3 3.10 COMPONENTS Interpreter)
   if(CACHEPERCH_TEST_MODEL AND NOT Python3_Interpreter_FOUND)
     message(FATAL_ERROR "The opt-in model test requires Python 3")
   endif()
@@ -83,6 +83,8 @@ if(BUILD_TESTING)
       $<TARGET_FILE:cacheperch-preflight> $<TARGET_FILE:probe-fixture>)
     add_test(NAME client-protocol COMMAND ${Python3_EXECUTABLE}
       ${CMAKE_CURRENT_SOURCE_DIR}/tests/client.py)
+    add_test(NAME checkpoint-setup COMMAND ${Python3_EXECUTABLE}
+      ${CMAKE_CURRENT_SOURCE_DIR}/tests/model_setup.py)
     if(CACHEPERCH_TEST_MODEL)
       add_test(NAME pinned-checkpoint COMMAND ${Python3_EXECUTABLE}
         ${CMAKE_CURRENT_SOURCE_DIR}/tests/checkpoint.py

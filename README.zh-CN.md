@@ -9,30 +9,35 @@ CachePerch 使用 Colibri 的 C 推理引擎，在 x86‑64 CPU 上运行固定�
 
 ## Linux 快速入门
 
-准备 Git、Python 3.10 或更新版本、CMake、Ninja，以及支持 OpenMP 和 pthreads 的 GCC 工具链：
+准备 Git、Python 3.10 或更新版本、CMake 3.20 或更新版本、Ninja，以及支持 OpenMP 和 pthreads 的 GCC 工具链：
 
 ```bash
-git clone https://github.com/PCTEJA/CachePerch.git
+git clone --branch cacheperch/qwen3-cpu https://github.com/PCTEJA/CachePerch.git
 cd CachePerch
 cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
 cmake --build build --parallel 2
 ctest --test-dir build --output-on-failure
 ```
 
-将[固定版本的 GGUF 文件](https://huggingface.co/unsloth/Qwen3-0.6B-GGUF/resolve/233b3855f89029f46416b3e8fe5970c79b2ad25d/Qwen3-0.6B-Q4_0.gguf?download=true)保存到仓库根目录下的 `models/`，校验后运行：
+通过内置工具下载并校验固定的 GGUF。已有文件时只校验，不覆盖；校验失败请停止运行。
 
 ```bash
-model="$(realpath models/Qwen3-0.6B-Q4_0.gguf)"
-printf '%s  %s\n' b7b25e3da47d2ed5dadb412377bf82f29414b379c87e6404e808dd29f1cf06bd "$model" | sha256sum -c -
+model="$(python3 tools/model_setup.py --fetch)" || exit 1
+cmake -S . -B build -DCACHEPERCH_TEST_MODEL="$model" || exit 1
+ctest --test-dir build --output-on-failure || exit 1
 python3 cacheperch.py chat --model "$model" --threads 2 --ctx 1024 --max-tokens 96
 ```
+
+`Q4_0` 指 Qwen3 权重的 4 位量化格式，不是 Qwen4。此分支验证 Qwen3-0.6B；
+[Qwen4 研究分支](https://github.com/PCTEJA/CachePerch/tree/cacheperch/qwen4-headroom)
+单独维护，尚未验证完整模型推理。
 
 输入 `/reset` 清空对话，输入 `/exit` 退出。加上 `--stats` 可查看耗时和 token 数量。Windows 用户请参考[英文版 Windows 步骤](README.md#quickstart)。模型权重需单独下载，许可见[模型卡](https://huggingface.co/Qwen/Qwen3-0.6B)。
 
 ## 实测结果与适用范围
 
-- **1 GiB 容器内离线对话：** 两个 Linux 构建均通过 9 项测试，完成实际多轮对话和重置验证，无内存溢出终止。整个容器的峰值内存约为 **550 MiB（通用构建）** 和 **580 MiB（针对主机优化的构建）**，并不代表其他模型或上下文长度的内存需求。
+- **1 GiB 容器内离线对话：** 历史测试中，两个 Linux 构建均通过 9 项测试，完成实际多轮对话和重置验证，无内存溢出终止。整个容器的峰值内存约为 **550 MiB（通用构建）** 和 **580 MiB（针对主机优化的构建）**，并不代表其他模型或上下文长度的内存需求。
 - **分组投影：** GitHub 托管运行器上的通用构建通过了全部 45 对输出一致性检查；双线程短请求中位数从 **11.163 秒降至 9.716 秒**。另一台机器上针对主机优化的构建未获得同样的收益，因此仍默认使用原始实现。
 - **实验选项：** `--group-projections` 和 `--heap-bpe` 默认关闭。当前验证使用的是稠密模型，不能据此推断路由式 MoE 或磁盘预取性能。
 
-[验证报告](docs/GITHUB-CPU-VALIDATION.md) · [原始数据](evidence/github-cpu-47593744404) · [实验与算法说明](docs/ALGORITHMS-AND-RESEARCH.md) · [源码许可证](LICENSE)
+[当前校验指南](docs/QWEN3-VALIDATION.md) · [历史验证报告](docs/GITHUB-CPU-VALIDATION.md) · [原始数据](evidence/github-cpu-47593744404) · [实验与算法说明](docs/ALGORITHMS-AND-RESEARCH.md) · [源码许可证](LICENSE)
