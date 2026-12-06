@@ -1,7 +1,5 @@
 <div align="center">
-  <img src="docs/assets/cacheperch-banner.png" width="960" alt="CachePerch wordmark beside a pixel-art kingfisher perched on CPU cache blocks">
-
-  <h1>CachePerch</h1>
+  <h1><img src="docs/assets/cacheperch-banner.png" width="560" alt="CachePerch"></h1>
 
   <p><strong>Local Qwen chat on a CPU. No server to run.</strong></p>
 

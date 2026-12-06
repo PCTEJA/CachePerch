@@ -1,6 +1,5 @@
 <div align="center">
-  <img src="docs/assets/cacheperch-banner.png" width="960" alt="CachePerch 像素风标志：一只翠鸟停在 CPU 缓存方块上">
-  <h1>CachePerch · 简体中文</h1>
+  <h1><img src="docs/assets/cacheperch-banner.png" width="560" alt="CachePerch · 简体中文"></h1>
   <p><strong>在 CPU 上运行本地 Qwen 对话，无需启动服务器。</strong></p>
   <p><a href="README.md">English</a> · <a href="docs/GITHUB-CPU-VALIDATION.md">验证报告（英文）</a> · <a href="01-ARCHITECTURE.md">架构（英文）</a></p>
 </div>
