@@ -1,0 +1,377 @@
+{
+  "profile": "qwen3-dense-smoke",
+  "quality_gate": "passed",
+  "answers_identical": true,
+  "median_batch_wall_s": {
+    "separate": 2.0640263259997482,
+    "resident": 1.1447749250000925
+  },
+  "trials": [
+    {
+      "pair": 1,
+      "mode": "separate",
+      "starts": 2,
+      "batch_wall_s": 2.511176983000041,
+      "correct": true,
+      "records": [
+        {
+          "id": "tokyo",
+          "status": "ok",
+          "answer": "Japan",
+          "metrics": {
+            "server_load_s": 1.2129595379997227,
+            "compression_s": 0,
+            "request_ttft_s": 0.176333569000235,
+            "ready_to_first_text_s": 0.176333569000235,
+            "request_s": 0.19170719000021563,
+            "prompt_tokens": 24,
+            "generated_tokens": 2,
+            "finish_reason": "stop",
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 24,
+              "prompt_ms": 172.305,
+              "prompt_per_token_ms": 7.179375,
+              "prompt_per_second": 139.28789065900583,
+              "predicted_n": 2,
+              "predicted_ms": 17.462,
+              "predicted_per_token_ms": 17.462,
+              "predicted_per_second": 57.267208796243274
+            }
+          }
+        },
+        {
+          "id": "rome",
+          "status": "ok",
+          "answer": "Rome is the capital of Italy.",
+          "metrics": {
+            "server_load_s": 0.6046902210000553,
+            "compression_s": 0,
+            "request_ttft_s": 0.18956640000033076,
+            "ready_to_first_text_s": 0.18956640000033076,
+            "request_s": 0.32242735199997696,
+            "prompt_tokens": 24,
+            "generated_tokens": 9,
+            "finish_reason": "stop",
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 24,
+              "prompt_ms": 187.696,
+              "prompt_per_token_ms": 7.820666666666667,
+              "prompt_per_second": 127.86633705566449,
+              "predicted_n": 9,
+              "predicted_ms": 132.676,
+              "predicted_per_token_ms": 16.5845,
+              "predicted_per_second": 60.29726551900872
+            }
+          }
+        }
+      ]
+    },
+    {
+      "pair": 1,
+      "mode": "resident",
+      "starts": 1,
+      "batch_wall_s": 0.9558565199999975,
+      "correct": true,
+      "records": [
+        {
+          "id": "tokyo",
+          "status": "ok",
+          "answer": "Japan",
+          "metrics": {
+            "server_load_s": 0.45323197600009735,
+            "compression_s": 0,
+            "request_ttft_s": 0.11891926500038608,
+            "ready_to_first_text_s": 0.11891926500038608,
+            "request_s": 0.13393436700016537,
+            "prompt_tokens": 24,
+            "generated_tokens": 2,
+            "finish_reason": "stop",
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 24,
+              "prompt_ms": 117.15,
+              "prompt_per_token_ms": 4.8812500000000005,
+              "prompt_per_second": 204.86555697823303,
+              "predicted_n": 2,
+              "predicted_ms": 14.996,
+              "predicted_per_token_ms": 14.996,
+              "predicted_per_second": 66.68444918644971
+            }
+          }
+        },
+        {
+          "id": "rome",
+          "status": "ok",
+          "answer": "Rome is the capital of Italy.",
+          "metrics": {
+            "server_load_s": 0.45323197600009735,
+            "compression_s": 0,
+            "request_ttft_s": 0.12390067100022861,
+            "ready_to_first_text_s": 0.12390067100022861,
+            "request_s": 0.2905948080001508,
+            "prompt_tokens": 24,
+            "generated_tokens": 9,
+            "finish_reason": "stop",
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 24,
+              "prompt_ms": 121.265,
+              "prompt_per_token_ms": 5.052708333333333,
+              "prompt_per_second": 197.91366016575267,
+              "predicted_n": 9,
+              "predicted_ms": 166.564,
+              "predicted_per_token_ms": 20.8205,
+              "predicted_per_second": 48.02958622511467
+            }
+          }
+        }
+      ]
+    },
+    {
+      "pair": 2,
+      "mode": "resident",
+      "starts": 1,
+      "batch_wall_s": 1.3721425859998817,
+      "correct": true,
+      "records": [
+        {
+          "id": "tokyo",
+          "status": "ok",
+          "answer": "Japan",
+          "metrics": {
+            "server_load_s": 0.9135860789997423,
+            "compression_s": 0,
+            "request_ttft_s": 0.11964000199986913,
+            "ready_to_first_text_s": 0.11964000199986913,
+            "request_s": 0.13733853600024304,
+            "prompt_tokens": 24,
+            "generated_tokens": 2,
+            "finish_reason": "stop",
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 24,
+              "prompt_ms": 117.594,
+              "prompt_per_token_ms": 4.89975,
+              "prompt_per_second": 204.09204551252617,
+              "predicted_n": 2,
+              "predicted_ms": 15.739,
+              "predicted_per_token_ms": 15.739,
+              "predicted_per_second": 63.53643814727746
+            }
+          }
+        },
+        {
+          "id": "rome",
+          "status": "ok",
+          "answer": "Rome is the capital of Italy.",
+          "metrics": {
+            "server_load_s": 0.9135860789997423,
+            "compression_s": 0,
+            "request_ttft_s": 0.11073482599977069,
+            "ready_to_first_text_s": 0.11073482599977069,
+            "request_s": 0.24724746099991535,
+            "prompt_tokens": 24,
+            "generated_tokens": 9,
+            "finish_reason": "stop",
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 24,
+              "prompt_ms": 107.778,
+              "prompt_per_token_ms": 4.49075,
+              "prompt_per_second": 222.67995323720982,
+              "predicted_n": 9,
+              "predicted_ms": 136.523,
+              "predicted_per_token_ms": 17.065375,
+              "predicted_per_second": 58.598184921222064
+            }
+          }
+        }
+      ]
+    },
+    {
+      "pair": 2,
+      "mode": "separate",
+      "starts": 2,
+      "batch_wall_s": 1.7112546049997945,
+      "correct": true,
+      "records": [
+        {
+          "id": "tokyo",
+          "status": "ok",
+          "answer": "Japan",
+          "metrics": {
+            "server_load_s": 0.6050328430001173,
+            "compression_s": 0,
+            "request_ttft_s": 0.15889529300011418,
+            "ready_to_first_text_s": 0.15889529300011418,
+            "request_s": 0.1808994480002184,
+            "prompt_tokens": 24,
+            "generated_tokens": 2,
+            "finish_reason": "stop",
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 24,
+              "prompt_ms": 156.871,
+              "prompt_per_token_ms": 6.536291666666667,
+              "prompt_per_second": 152.99194879869447,
+              "predicted_n": 2,
+              "predicted_ms": 22.088,
+              "predicted_per_token_ms": 22.088,
+              "predicted_per_second": 45.273451647953635
+            }
+          }
+        },
+        {
+          "id": "rome",
+          "status": "ok",
+          "answer": "Rome is the capital of Italy.",
+          "metrics": {
+            "server_load_s": 0.45422300499967605,
+            "compression_s": 0,
+            "request_ttft_s": 0.1229505969999991,
+            "ready_to_first_text_s": 0.1229505969999991,
+            "request_s": 0.29235894200019175,
+            "prompt_tokens": 24,
+            "generated_tokens": 9,
+            "finish_reason": "stop",
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 24,
+              "prompt_ms": 121.224,
+              "prompt_per_token_ms": 5.051,
+              "prompt_per_second": 197.98059790140567,
+              "predicted_n": 9,
+              "predicted_ms": 169.334,
+              "predicted_per_token_ms": 21.16675,
+              "predicted_per_second": 47.24390848854926
+            }
+          }
+        }
+      ]
+    },
+    {
+      "pair": 3,
+      "mode": "separate",
+      "starts": 2,
+      "batch_wall_s": 2.0640263259997482,
+      "correct": true,
+      "records": [
+        {
+          "id": "tokyo",
+          "status": "ok",
+          "answer": "Japan",
+          "metrics": {
+            "server_load_s": 0.6055948060002265,
+            "compression_s": 0,
+            "request_ttft_s": 0.13674959999980274,
+            "ready_to_first_text_s": 0.13674959999980274,
+            "request_s": 0.15339541299999837,
+            "prompt_tokens": 24,
+            "generated_tokens": 2,
+            "finish_reason": "stop",
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 24,
+              "prompt_ms": 134.615,
+              "prompt_per_token_ms": 5.608958333333334,
+              "prompt_per_second": 178.28622367492477,
+              "predicted_n": 2,
+              "predicted_ms": 16.562,
+              "predicted_per_token_ms": 16.562,
+              "predicted_per_second": 60.37918125830213
+            }
+          }
+        },
+        {
+          "id": "rome",
+          "status": "ok",
+          "answer": "Rome is the capital of Italy.",
+          "metrics": {
+            "server_load_s": 0.9212803759996859,
+            "compression_s": 0,
+            "request_ttft_s": 0.11524838100012857,
+            "ready_to_first_text_s": 0.11524838100012857,
+            "request_s": 0.2551123610001014,
+            "prompt_tokens": 24,
+            "generated_tokens": 9,
+            "finish_reason": "stop",
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 24,
+              "prompt_ms": 113.338,
+              "prompt_per_token_ms": 4.722416666666667,
+              "prompt_per_second": 211.75598651820218,
+              "predicted_n": 9,
+              "predicted_ms": 139.891,
+              "predicted_per_token_ms": 17.486375,
+              "predicted_per_second": 57.187381604249026
+            }
+          }
+        }
+      ]
+    },
+    {
+      "pair": 3,
+      "mode": "resident",
+      "starts": 1,
+      "batch_wall_s": 1.1447749250000925,
+      "correct": true,
+      "records": [
+        {
+          "id": "tokyo",
+          "status": "ok",
+          "answer": "Japan",
+          "metrics": {
+            "server_load_s": 0.6058990119995542,
+            "compression_s": 0,
+            "request_ttft_s": 0.1617777310002566,
+            "ready_to_first_text_s": 0.1617777310002566,
+            "request_s": 0.17874737700003607,
+            "prompt_tokens": 24,
+            "generated_tokens": 2,
+            "finish_reason": "stop",
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 24,
+              "prompt_ms": 159.767,
+              "prompt_per_token_ms": 6.656958333333333,
+              "prompt_per_second": 150.2187560635175,
+              "predicted_n": 2,
+              "predicted_ms": 16.636,
+              "predicted_per_token_ms": 16.636,
+              "predicted_per_second": 60.11060351045925
+            }
+          }
+        },
+        {
+          "id": "rome",
+          "status": "ok",
+          "answer": "Rome is the capital of Italy.",
+          "metrics": {
+            "server_load_s": 0.6058990119995542,
+            "compression_s": 0,
+            "request_ttft_s": 0.12102025400008642,
+            "ready_to_first_text_s": 0.12102025400008642,
+            "request_s": 0.29532274400025926,
+            "prompt_tokens": 24,
+            "generated_tokens": 9,
+            "finish_reason": "stop",
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 24,
+              "prompt_ms": 118.407,
+              "prompt_per_token_ms": 4.933625,
+              "prompt_per_second": 202.6907192986901,
+              "predicted_n": 9,
+              "predicted_ms": 174.177,
+              "predicted_per_token_ms": 21.772125,
+              "predicted_per_second": 45.93028930340975
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

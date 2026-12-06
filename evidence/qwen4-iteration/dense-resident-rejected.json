@@ -1,0 +1,377 @@
+{
+  "profile": "qwen3-dense-smoke",
+  "quality_gate": "failed",
+  "answers_identical": true,
+  "median_batch_wall_s": {
+    "separate": 2.1389422190000005,
+    "resident": 1.743189221999728
+  },
+  "trials": [
+    {
+      "pair": 1,
+      "mode": "separate",
+      "starts": 2,
+      "batch_wall_s": 2.1389422190000005,
+      "correct": false,
+      "records": [
+        {
+          "id": "tokyo",
+          "status": "ok",
+          "answer": "Japan",
+          "metrics": {
+            "server_load_s": 0.9165507830002753,
+            "compression_s": 0,
+            "request_ttft_s": 0.12467455600017274,
+            "ready_to_first_text_s": 0.12467455600017274,
+            "request_s": 0.1413081810001131,
+            "prompt_tokens": 24,
+            "generated_tokens": 2,
+            "finish_reason": "stop",
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 24,
+              "prompt_ms": 122.427,
+              "prompt_per_token_ms": 5.101125000000001,
+              "prompt_per_second": 196.03518831630277,
+              "predicted_n": 2,
+              "predicted_ms": 16.572,
+              "predicted_per_token_ms": 16.572,
+              "predicted_per_second": 60.34274680183442
+            }
+          }
+        },
+        {
+          "id": "paris",
+          "status": "ok",
+          "answer": "No, Paris is not the capital of France. The capital of France is **Paris, France**.",
+          "metrics": {
+            "server_load_s": 0.4534655769998608,
+            "compression_s": 0,
+            "request_ttft_s": 0.1534192770000118,
+            "ready_to_first_text_s": 0.1534192770000118,
+            "request_s": 0.49849255799972525,
+            "prompt_tokens": 23,
+            "generated_tokens": 22,
+            "finish_reason": "stop",
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 23,
+              "prompt_ms": 151.666,
+              "prompt_per_token_ms": 6.594173913043478,
+              "prompt_per_second": 151.6490182374428,
+              "predicted_n": 22,
+              "predicted_ms": 345.027,
+              "predicted_per_token_ms": 16.42985714285714,
+              "predicted_per_second": 60.86480188506987
+            }
+          }
+        }
+      ]
+    },
+    {
+      "pair": 1,
+      "mode": "resident",
+      "starts": 1,
+      "batch_wall_s": 1.863979967999967,
+      "correct": false,
+      "records": [
+        {
+          "id": "tokyo",
+          "status": "ok",
+          "answer": "Japan",
+          "metrics": {
+            "server_load_s": 0.9180401650000931,
+            "compression_s": 0,
+            "request_ttft_s": 0.18866511400028685,
+            "ready_to_first_text_s": 0.18866511400028685,
+            "request_s": 0.21032611400005408,
+            "prompt_tokens": 24,
+            "generated_tokens": 2,
+            "finish_reason": "stop",
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 24,
+              "prompt_ms": 186.451,
+              "prompt_per_token_ms": 7.768791666666666,
+              "prompt_per_second": 128.72014631189964,
+              "predicted_n": 2,
+              "predicted_ms": 21.746,
+              "predicted_per_token_ms": 21.746,
+              "predicted_per_second": 45.985468591924956
+            }
+          }
+        },
+        {
+          "id": "paris",
+          "status": "ok",
+          "answer": "No, Paris is not the capital of France. The capital of France is **Paris, France**.",
+          "metrics": {
+            "server_load_s": 0.9180401650000931,
+            "compression_s": 0,
+            "request_ttft_s": 0.18921031700028834,
+            "ready_to_first_text_s": 0.18921031700028834,
+            "request_s": 0.6205536910001683,
+            "prompt_tokens": 23,
+            "generated_tokens": 22,
+            "finish_reason": "stop",
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 23,
+              "prompt_ms": 174.653,
+              "prompt_per_token_ms": 7.593608695652174,
+              "prompt_per_second": 131.68969327752745,
+              "predicted_n": 22,
+              "predicted_ms": 435.211,
+              "predicted_per_token_ms": 20.724333333333334,
+              "predicted_per_second": 48.252456854261496
+            }
+          }
+        }
+      ]
+    },
+    {
+      "pair": 2,
+      "mode": "resident",
+      "starts": 1,
+      "batch_wall_s": 1.743189221999728,
+      "correct": false,
+      "records": [
+        {
+          "id": "tokyo",
+          "status": "ok",
+          "answer": "Japan",
+          "metrics": {
+            "server_load_s": 0.9193007369999577,
+            "compression_s": 0,
+            "request_ttft_s": 0.1428543609999906,
+            "ready_to_first_text_s": 0.1428543609999906,
+            "request_s": 0.16464203400028055,
+            "prompt_tokens": 24,
+            "generated_tokens": 2,
+            "finish_reason": "stop",
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 24,
+              "prompt_ms": 140.747,
+              "prompt_per_token_ms": 5.864458333333334,
+              "prompt_per_second": 170.51873219322613,
+              "predicted_n": 2,
+              "predicted_ms": 21.702,
+              "predicted_per_token_ms": 21.702,
+              "predicted_per_second": 46.07870242373974
+            }
+          }
+        },
+        {
+          "id": "paris",
+          "status": "ok",
+          "answer": "No, Paris is not the capital of France. The capital of France is **Paris, France**.",
+          "metrics": {
+            "server_load_s": 0.9193007369999577,
+            "compression_s": 0,
+            "request_ttft_s": 0.19357900699969832,
+            "ready_to_first_text_s": 0.19357900699969832,
+            "request_s": 0.5944428479997441,
+            "prompt_tokens": 23,
+            "generated_tokens": 22,
+            "finish_reason": "stop",
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 23,
+              "prompt_ms": 182.954,
+              "prompt_per_token_ms": 7.954521739130435,
+              "prompt_per_second": 125.71466051575806,
+              "predicted_n": 22,
+              "predicted_ms": 400.832,
+              "predicted_per_token_ms": 19.087238095238096,
+              "predicted_per_second": 52.391026664537755
+            }
+          }
+        }
+      ]
+    },
+    {
+      "pair": 2,
+      "mode": "separate",
+      "starts": 2,
+      "batch_wall_s": 2.071128588999727,
+      "correct": false,
+      "records": [
+        {
+          "id": "tokyo",
+          "status": "ok",
+          "answer": "Japan",
+          "metrics": {
+            "server_load_s": 0.6063930979998986,
+            "compression_s": 0,
+            "request_ttft_s": 0.1284441620000507,
+            "ready_to_first_text_s": 0.1284441620000507,
+            "request_s": 0.15013113300028635,
+            "prompt_tokens": 24,
+            "generated_tokens": 2,
+            "finish_reason": "stop",
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 24,
+              "prompt_ms": 126.369,
+              "prompt_per_token_ms": 5.265375,
+              "prompt_per_second": 189.9199962016001,
+              "predicted_n": 2,
+              "predicted_ms": 21.727,
+              "predicted_per_token_ms": 21.727,
+              "predicted_per_second": 46.02568233074055
+            }
+          }
+        },
+        {
+          "id": "paris",
+          "status": "ok",
+          "answer": "No, Paris is not the capital of France. The capital of France is **Paris, France**.",
+          "metrics": {
+            "server_load_s": 0.6087925580000046,
+            "compression_s": 0,
+            "request_ttft_s": 0.15977726299979622,
+            "ready_to_first_text_s": 0.15977726299979622,
+            "request_s": 0.5767837439998402,
+            "prompt_tokens": 23,
+            "generated_tokens": 22,
+            "finish_reason": "stop",
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 23,
+              "prompt_ms": 157.875,
+              "prompt_per_token_ms": 6.864130434782608,
+              "prompt_per_second": 145.6848772763262,
+              "predicted_n": 22,
+              "predicted_ms": 417.035,
+              "predicted_per_token_ms": 19.858809523809526,
+              "predicted_per_second": 50.35548575059647
+            }
+          }
+        }
+      ]
+    },
+    {
+      "pair": 3,
+      "mode": "separate",
+      "starts": 2,
+      "batch_wall_s": 2.172969901000215,
+      "correct": false,
+      "records": [
+        {
+          "id": "tokyo",
+          "status": "ok",
+          "answer": "Japan",
+          "metrics": {
+            "server_load_s": 0.45409227099980853,
+            "compression_s": 0,
+            "request_ttft_s": 0.13540600600026664,
+            "ready_to_first_text_s": 0.13540600600026664,
+            "request_s": 0.1540493340003195,
+            "prompt_tokens": 24,
+            "generated_tokens": 2,
+            "finish_reason": "stop",
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 24,
+              "prompt_ms": 132.906,
+              "prompt_per_token_ms": 5.53775,
+              "prompt_per_second": 180.5787549094849,
+              "predicted_n": 2,
+              "predicted_ms": 19.175,
+              "predicted_per_token_ms": 19.175,
+              "predicted_per_second": 52.15123859191656
+            }
+          }
+        },
+        {
+          "id": "paris",
+          "status": "ok",
+          "answer": "No, Paris is not the capital of France. The capital of France is **Paris, France**.",
+          "metrics": {
+            "server_load_s": 0.9183845590000601,
+            "compression_s": 0,
+            "request_ttft_s": 0.12301751899985902,
+            "ready_to_first_text_s": 0.12301751899985902,
+            "request_s": 0.5179812209999,
+            "prompt_tokens": 23,
+            "generated_tokens": 22,
+            "finish_reason": "stop",
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 23,
+              "prompt_ms": 120.768,
+              "prompt_per_token_ms": 5.250782608695652,
+              "prompt_per_second": 190.44780074191837,
+              "predicted_n": 22,
+              "predicted_ms": 394.923,
+              "predicted_per_token_ms": 18.805857142857143,
+              "predicted_per_second": 53.17492270645163
+            }
+          }
+        }
+      ]
+    },
+    {
+      "pair": 3,
+      "mode": "resident",
+      "starts": 1,
+      "batch_wall_s": 1.1956316610003341,
+      "correct": false,
+      "records": [
+        {
+          "id": "tokyo",
+          "status": "ok",
+          "answer": "Japan",
+          "metrics": {
+            "server_load_s": 0.4540768020001451,
+            "compression_s": 0,
+            "request_ttft_s": 0.15561402699995597,
+            "ready_to_first_text_s": 0.15561402699995597,
+            "request_s": 0.17121860999986893,
+            "prompt_tokens": 24,
+            "generated_tokens": 2,
+            "finish_reason": "stop",
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 24,
+              "prompt_ms": 153.513,
+              "prompt_per_token_ms": 6.396375,
+              "prompt_per_second": 156.33855113247736,
+              "predicted_n": 2,
+              "predicted_ms": 15.332,
+              "predicted_per_token_ms": 15.332,
+              "predicted_per_second": 65.22306287503261
+            }
+          }
+        },
+        {
+          "id": "paris",
+          "status": "ok",
+          "answer": "No, Paris is not the capital of France. The capital of France is **Paris, France**.",
+          "metrics": {
+            "server_load_s": 0.4540768020001451,
+            "compression_s": 0,
+            "request_ttft_s": 0.1232063580000613,
+            "ready_to_first_text_s": 0.1232063580000613,
+            "request_s": 0.5060351370002536,
+            "prompt_tokens": 23,
+            "generated_tokens": 22,
+            "finish_reason": "stop",
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 23,
+              "prompt_ms": 120.071,
+              "prompt_per_token_ms": 5.220478260869565,
+              "prompt_per_second": 191.55333094585703,
+              "predicted_n": 22,
+              "predicted_ms": 382.744,
+              "predicted_per_token_ms": 18.225904761904765,
+              "predicted_per_second": 54.8669606839036
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

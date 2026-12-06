@@ -81,6 +81,8 @@ if(BUILD_TESTING)
     add_test(NAME cli-and-cgroups COMMAND ${Python3_EXECUTABLE}
       ${CMAKE_CURRENT_SOURCE_DIR}/tests/integration.py
       $<TARGET_FILE:cacheperch-preflight> $<TARGET_FILE:probe-fixture>)
+    add_test(NAME qwen4-experiment COMMAND ${Python3_EXECUTABLE}
+      ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen4_experiment.py)
     add_test(NAME client-protocol COMMAND ${Python3_EXECUTABLE}
       ${CMAKE_CURRENT_SOURCE_DIR}/tests/client.py)
     if(CACHEPERCH_TEST_MODEL)
