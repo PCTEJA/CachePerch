@@ -181,6 +181,8 @@ def main():
     p.add_argument("--max-tokens", type=int, default=64)
     p.add_argument("--timeout", type=float, default=900)
     p.add_argument("--stats", action="store_true")
+    p.add_argument("--preverified-cold-trial", action="store_true",
+                   help="After --verify and making caches cold, skip rehashing the shards.")
     args = p.parse_args()
     if args.verify:
         try:
@@ -192,10 +194,11 @@ def main():
     if (not args.llama_server or not args.question or not 1 <= args.threads <= 64
             or not 256 <= args.ctx <= 32768 or not 1 <= args.max_tokens < args.ctx
             or not 0 < args.timeout <= 86400
+            or (args.preverified_cold_trial and not args.stats)
             or (args.compress == "headroom" and not args.attachment)):
         p.error("Specify a server, question, valid CPU/context/output settings and attachment for compression.")
     try:
-        model = model_path(args.model_dir, verify=args.stats)
+        model = model_path(args.model_dir, verify=args.stats and not args.preverified_cold_trial)
         server = args.llama_server.resolve(strict=True)
         check_server(server)
         original = ""
@@ -219,7 +222,8 @@ def main():
             stats = runner.ask(args.question, attachment, args.max_tokens, emit, elapsed)
         print("".join(buffered))
         if args.stats:
-            stats.update(compressed_blocks=changed, original_context_bytes=len(original.encode("utf-8")),
+            stats.update(shards_rehashed=not args.preverified_cold_trial,
+                         compressed_blocks=changed, original_context_bytes=len(original.encode("utf-8")),
                          sent_context_bytes=len(attachment.encode("utf-8")))
             print(json.dumps(stats), file=sys.stderr)
     except (OSError, ValueError, RuntimeError, HTTPException, ImportError,

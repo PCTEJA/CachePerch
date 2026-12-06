@@ -77,7 +77,10 @@ prompts are deliberately not transformed.
   buffers output so terminal rendering does not enter the timed request.
 - Check exact answers and cited record IDs, including records near chunk
   boundaries. Test cold and warm separately, report median and p95, and
-  include retrieval accuracy, regressions and jobs that do not fit.
+  include retrieval accuracy, regressions and jobs that do not fit. For a
+  genuinely cold run, verify with `--verify` first, establish the cold
+  cache state on a dedicated test host, then use `--stats` with
+  `--preverified-cold-trial` so hashing does not warm the model files again.
 - Compare Qwen4 against the same Qwen4 baseline before comparing against
   the smaller Qwen3. Compression targets prompt processing; it cannot
   remove the weight-storage or decode-compute cost of a 35B model.
