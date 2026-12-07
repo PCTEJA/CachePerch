@@ -5,11 +5,15 @@ colorFrom: gray
 colorTo: green
 sdk: static
 app_file: index.html
-pinned: false
+pinned: true
 short_description: Inspect Python traceback frames in your browser
 ---
 
 # CachePerch Trace Inspector
+
+[Open standalone](https://cacheperch-trace-inspector.netlify.app/) ·
+[Try a synthetic example](https://cacheperch-trace-inspector.netlify.app/#example-iterator) ·
+[Download offline HTML](https://huggingface.co/spaces/pcteja/cacheperch-trace-inspector/resolve/main/index.html?download=true)
 
 Paste a Python traceback, open a small text file, or try a synthetic example.
 The inspector lists unique Python frames and preserves source lines present in
