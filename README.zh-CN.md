@@ -8,7 +8,7 @@ CachePerch 使用 Colibri 的 C 推理引擎，在 x86‑64 CPU 上运行固定�
 
 ## 试用浏览器界面
 
-[**打开 Trace Inspector**](https://cacheperch-trace-inspector.netlify.app/) · [加载示例](https://cacheperch-trace-inspector.netlify.app/#example-iterator) · [Hugging Face Space](https://huggingface.co/spaces/pcteja/cacheperch-trace-inspector)
+[**打开 Trace Inspector**](https://cacheperch-trace-inspector.netlify.app/) · [加载示例](https://cacheperch-trace-inspector.netlify.app/#example-iterator) · [Hugging Face Space](https://huggingface.co/spaces/pcteja/cacheperch-trace-inspector) · [项目概览与模型（英文）](CachePerch-Overview.md)
 
 这是一个独立的只读工具，可在浏览器内查看 Python 堆栈帧并复制文件位置。无需安装，不上传源码，也不调用模型。它与下方的 Qwen 本地推理运行时独立。
 

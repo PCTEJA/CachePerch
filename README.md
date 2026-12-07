@@ -25,7 +25,7 @@ CachePerch builds on Colibri v2.3.0 and focuses on a reproducible, single-user d
 
 ## Try the browser UI
 
-[**Open Trace Inspector**](https://cacheperch-trace-inspector.netlify.app/) · [Load an example](https://cacheperch-trace-inspector.netlify.app/#example-iterator) · [Hugging Face Space](https://huggingface.co/spaces/pcteja/cacheperch-trace-inspector)
+[**Open Trace Inspector**](https://cacheperch-trace-inspector.netlify.app/) · [Load an example](https://cacheperch-trace-inspector.netlify.app/#example-iterator) · [Hugging Face Space](https://huggingface.co/spaces/pcteja/cacheperch-trace-inspector) · [Project overview and Hugging Face models](CachePerch-Overview.md)
 
 The read-only inspector lists Python traceback frames and lets you copy a file location. It runs in your browser: no source uploads, no model calls, and no install. It is separate from the Qwen runtime below.
 
