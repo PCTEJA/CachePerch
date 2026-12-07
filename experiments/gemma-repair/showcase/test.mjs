@@ -37,6 +37,17 @@ await get('copy-frame').click();
 assert.equal(clipboard, '/workspace/demo/src/lab/stream.py:11');
 get('growing').click();
 assert.equal(get('count').textContent, '3 frames');
+let prevented = false;
+const key = value => ({key:value,preventDefault:()=>{prevented=true;}});
+get('results').children[0].listeners.keydown(key('End'));
+assert.equal(prevented,true);
+assert.equal(get('results').children[2].attrs['aria-pressed'],'true');
+assert.equal(get('results').children[2].focused,true);
+get('results').children[2].listeners.keydown(key('ArrowUp'));
+assert.equal(get('results').children[1].tabIndex,0);
+get('results').children[1].listeners.keydown(key('Home'));
+assert.equal(get('results').children[0].attrs['aria-pressed'],'true');
+
 const winTrace = String.raw`  File "C:\DEV\demo\logic.py", line 3, in call
     print("<b>not a DOM element</b>")
   File "c:\dev\demonstration\bad.py", line 8, in handled

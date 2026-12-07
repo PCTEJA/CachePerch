@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; img-src data:; object-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-7TK5un+AmxCSZVrte2LQWYkcq22KnJRbDJ8kT869JYc='; style-src 'sha256-x76dQmf2xjCiJRKpaH+aZF1hq15oXPHD11CnKXO9dEw='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; img-src data:; object-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-AsWikkY1tyvgnlJY+AHmqzki8OWz2yzdfUYX441qikc='; style-src 'sha256-HMws2Kn3uI5ahASfECoJtXkkyWp/msWW/YnEsYSO/Sc='">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
@@ -230,6 +230,11 @@ textarea,.frame,.source,dl {font-variant-ligatures:none;font-size:14px}
   .copy-row {gap:5px}
   .detail {margin-top:8px;padding-top:8px}
 }
+
+.navigator-head {display:flex;align-items:center;gap:8px}
+.navigator-keys {font:11px var(--mono);color:var(--muted)}
+@media(pointer:coarse) {.navigator-keys {display:none}}
+@media(max-width:340px) {.navigator-keys {display:none}}
 </style>
 </head>
 <body>
@@ -285,7 +290,7 @@ textarea,.frame,.source,dl {font-variant-ligatures:none;font-size:14px}
         <span id="count" class="count">0 frames</span>
       </div>
       <p id="filter-note" class="filter-note"></p>
-      <h3 class="micro navigator-head" id="nav-label">Frame navigator</h3>
+      <div class="navigator-head"><h3 class="micro" id="nav-label">Frame navigator</h3><span class="navigator-keys" aria-hidden="true">↑ ↓ to browse</span></div>
       <div id="results" class="frames" role="group" aria-labelledby="nav-label"></div>
       <section class="detail" aria-labelledby="detail-heading">
         <div class="copy-row">
@@ -294,6 +299,7 @@ textarea,.frame,.source,dl {font-variant-ligatures:none;font-size:14px}
         </div>
         <div id="frame-detail"></div>
         <p id="copy-status" class="status" role="status" aria-live="polite"></p>
+        <a class="jump-frames" href="#trace-input">Back to traceback ↑</a>
       </section>
     </section>
   </div>
@@ -374,7 +380,10 @@ function reset(message) {
 function choose(index) {
   selected = index; copyVersion++;
   const frame = frames[index];
-  Array.from($('results').children).forEach((btn,i) => btn.setAttribute('aria-pressed',String(i === index)));
+  Array.from($('results').children).forEach((btn,i) => {
+    btn.setAttribute('aria-pressed',String(i === index));
+    btn.tabIndex = i === index ? 0 : -1;
+  });
   const dl = node('dl');
   for (const [label,value] of [['Path',frame.path],['Line',frame.line],['Symbol',frame.symbol || '(not provided)']])
     dl.append(node('dt',label),node('dd',value));
@@ -433,6 +442,17 @@ function inspect() {
     btn.append(node('span',String(i+1).padStart(2,'0'),'idx'),node('span',frame.symbol || leaf,'symbol'),node('span',leaf+':'+frame.line,'loc'));
     btn.setAttribute('aria-label',`Frame ${i+1}, ${frame.symbol || 'symbol unavailable'}, ${frame.path}, line ${frame.line}`);
     btn.addEventListener('click',() => choose(i));
+    btn.addEventListener('keydown',event => {
+      let next = i;
+      if (event.key === 'ArrowDown') next = Math.min(i + 1, frames.length - 1);
+      else if (event.key === 'ArrowUp') next = Math.max(i - 1, 0);
+      else if (event.key === 'Home') next = 0;
+      else if (event.key === 'End') next = frames.length - 1;
+      else return;
+      event.preventDefault();
+      choose(next);
+      $('results').children[next].focus();
+    });
     $('results').append(btn);
   });
   $('count').textContent = frames.length + (frames.length === 1 ? ' frame' : ' frames');
