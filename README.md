@@ -23,6 +23,12 @@ CachePerch builds on Colibri v2.3.0 and focuses on a reproducible, single-user d
 
 > **中文简介**：CachePerch 是一个面向 x86‑64 CPU 的本地推理项目。下载模型并完成构建后，即可离线运行 Qwen3-0.6B，进行流式、多轮对话。[查看简体中文快速入门 →](README.zh-CN.md)
 
+## Try the browser UI
+
+[**Open Trace Inspector**](https://cacheperch-trace-inspector.netlify.app/) · [Load an example](https://cacheperch-trace-inspector.netlify.app/#example-iterator) · [Hugging Face Space](https://huggingface.co/spaces/pcteja/cacheperch-trace-inspector)
+
+The read-only inspector lists Python traceback frames and lets you copy a file location. It runs in your browser: no source uploads, no model calls, and no install. It is separate from the Qwen runtime below.
+
 ## Quickstart
 
 ### 1. Build the runtime
