@@ -39,7 +39,7 @@ a wrong answer, or lost conversation history fails the check.
 | Check | What passing establishes | What it does not establish |
 | --- | --- | --- |
 | Standard CTest (9 suites with Python 3.10+) | Engine fixtures, memory preflight, client protocol, release gate, and checkpoint setup behavior without model weights | Real model generation |
-| CTest with `CACHEPERCH_TEST_MODEL` (10 suites) | The exact model passes the C loader check and produces a completed answer containing Tokyo at 2 threads, 1,024 context tokens, and a 96-token cap | Broad model accuracy, every GCC/CPU, or a memory ceiling |
+| CTest with `CACHEPERCH_TEST_MODEL` (10 suites) | The exact model passes the C loader check and produces a completed answer containing Tokyo at 2 threads, 1,024 context tokens, and a 96-token cap. A separate 256-token CLI probe verifies recovery after a rejected turn and compares default prompt growth with `--keep-turns 1`. | Broad model accuracy, every GCC/CPU, a memory ceiling, or a latency improvement |
 | Standalone chat check | Actual CLI follow-up and reset behavior under this specific prompt sequence | Network isolation unless you disable networking independently |
 | Manual Linux CI checkpoint job | Adds tests with the real checkpoint to both builds and runs chat in a 1 GiB container with networking disabled | A Windows test, universal 1 GiB support, or real MoE/disk-prefetch results |
 

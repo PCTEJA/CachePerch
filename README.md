@@ -105,6 +105,10 @@ python3 cacheperch.py chat --model "$model" --threads 2 --ctx 1024 --max-tokens 
 
 On Windows, use `python` in place of `python3`. The checkpoint test requires a completed reply containing **Tokyo**. The [full chat check](docs/QWEN3-VALIDATION.md#verify-chat-and-reset) also tests the follow-up and reset. In chat, try asking which country it’s in. Use `/reset` to clear the conversation and `/exit` to quit. Add `--stats` for timing and token counts on stderr. A small output cap can cut off a reply.
 
+**Keep a long chat within a small context.** Chat keeps all completed exchanges by default. If a new question doesn't fit, the session stays open and keeps its history. Use `/drop` to remove the oldest question-and-answer pair, or `/reset` to clear all history, then resend. Shorten a question that still won't fit on its own.
+
+For tasks that don't need the entire conversation, add `--keep-turns 2` to the chat command to carry only the last two completed exchanges into the next question. Use `--keep-turns 0` for independent prompts. This can reduce the prompt token count; it does not change `--ctx`, compress model weights, or guarantee faster replies. Older exchanges outside the window are no longer available to the model.
+
 <details>
 <summary><strong>Before loading on a memory-limited machine</strong></summary>
 

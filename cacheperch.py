@@ -15,6 +15,10 @@ import time
 MAX_PAYLOAD = 1024 * 1024
 
 
+class ContextExceeded(RuntimeError):
+    """The rendered prompt exceeds the input budget; no answer was started."""
+
+
 def render(turns):
     return "".join(f"<|im_start|>{role}\n{text}<|im_end|>\n" for role, text in turns) + "<|im_start|>assistant\n"
 
@@ -112,7 +116,9 @@ class Engine:
 
     def ask(self, prompt, cap, emit=None):
         payload = prompt.encode("utf8")
-        if not 0 < len(payload) <= MAX_PAYLOAD or "\x00" in prompt or not 1 <= cap <= 4096:
+        if len(payload) > MAX_PAYLOAD:
+            raise ContextExceeded("The rendered prompt exceeds the 1 MiB input limit.")
+        if not payload or "\x00" in prompt or not 1 <= cap <= 4096:
             raise ValueError("Use a nonempty UTF-8 prompt up to 1 MiB and an output cap of 1–4096.")
         self.request_id += 1
         ident = str(self.request_id).encode("ascii")
@@ -135,6 +141,9 @@ class Engine:
             if len(f)<2 or f[1]!=ident:
                 raise RuntimeError("Response belongs to a different request.")
             if f[0] == b"ERROR":
+                if accepted is None and f[2:3] == [b"CONTEXT_EXCEEDED"]:
+                    detail = b" ".join(f[3:]).decode("ascii", "replace")
+                    raise ContextExceeded(f"No room for an answer in this context ({detail}).")
                 raise RuntimeError("Engine refused the request: "+b" ".join(f[2:]).decode("utf8","replace"))
             if f[0] == b"ACCEPT":
                 accepted=ts
@@ -166,6 +175,46 @@ class Engine:
                 return "".join(texts),metrics
 
 
+def conversation(engine, *, cap, interactive, question=None, stats=False, keep_turns=None):
+    history = []
+    while True:
+        try:
+            current = input("> ") if interactive else question
+        except EOFError:
+            return
+        if interactive and current == "/exit":
+            return
+        if interactive and current == "/reset":
+            history.clear()
+            continue
+        if interactive and current == "/drop":
+            if history:
+                del history[:2]
+                print("Dropped the oldest exchange. Send your question again.", file=sys.stderr)
+            else:
+                print("There are no saved exchanges to drop.", file=sys.stderr)
+            continue
+        if not current.strip():
+            continue
+        turns = history + [("user", current)]
+        try:
+            answer, metrics = engine.ask(render(turns), cap, lambda s: print(s, end="", flush=True))
+        except ContextExceeded as exc:
+            if not interactive:
+                raise
+            hint = " Use /drop or /reset and resend." if history else " Shorten your question and resend."
+            print(f"CachePerch: {exc}{hint}", file=sys.stderr)
+            continue
+        print()
+        if stats:
+            print(json.dumps(dict(load_s=engine.load_s, **metrics)), file=sys.stderr)
+        if not interactive:
+            return
+        history = turns + [("assistant", answer)]
+        if keep_turns is not None:
+            history = history[-2 * keep_turns:] if keep_turns else []
+
+
 def main():
     p=argparse.ArgumentParser(description="Stream a local Qwen3 answer on the CPU.")
     p.add_argument("mode",choices=("ask","chat"))
@@ -176,6 +225,8 @@ def main():
     p.add_argument("--ctx",type=int,default=1024)
     p.add_argument("--max-tokens",type=int,default=64)
     p.add_argument("--stats",action="store_true")
+    p.add_argument("--keep-turns", type=int, metavar="N",
+                   help="In chat, send only the last N complete exchanges (0 sends no history).")
     p.add_argument("--group-projections", action="store_true", help="Try grouped resident Q4_0 projections.")
     p.add_argument("--heap-bpe", action="store_true", help="Use the indexed merge heap for long tokenizer pieces.")
     p.add_argument("--budget-mib",type=int,nargs=5,metavar=("WEIGHTS","KV","SCRATCH","GATEWAY","RESERVE"),
@@ -186,6 +237,8 @@ def main():
     if a.mode == "ask" and not (a.question and a.question.strip()):
         p.error("ask needs a nonempty question")
     if a.mode=="chat" and a.question is not None: p.error("chat takes questions on stdin")
+    if a.keep_turns is not None and (a.mode != "chat" or a.keep_turns < 0):
+        p.error("--keep-turns is a nonnegative integer for chat only")
     if a.budget_mib:
         names=["weights","kv","scratch","gateway","reserve"]
         args=[v for name,n in zip(names,a.budget_mib) for v in (f"--{name}-mib",str(n))]
@@ -198,22 +251,8 @@ def main():
     if a.heap_bpe:
         engine.env["CACHEPERCH_HEAP_BPE"] = "1"
     with engine as e:
-        history=[]
-        while True:
-            try: question=a.question if a.mode=="ask" else input("> ")
-            except EOFError: break
-            if a.mode=="chat" and question=="/exit": break
-            if a.mode=="chat" and question=="/reset":
-                history.clear()
-                continue
-            if not question.strip(): continue
-            turns=history+[("user",question)]
-            answer,m=e.ask(render(turns),a.max_tokens,lambda s: print(s,end="",flush=True))
-            print()
-            if a.stats:
-                print(json.dumps(dict(load_s=e.load_s,**m)),file=sys.stderr)
-            if a.mode=="ask": break
-            history=turns+[("assistant",answer)]
+        conversation(e, cap=a.max_tokens, interactive=a.mode == "chat",
+                     question=a.question, stats=a.stats, keep_turns=a.keep_turns)
     return 0
 
 
